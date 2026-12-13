@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -20,7 +21,13 @@ SEEN_FILE = Path("seen_urls.json")
 HTML_FILE = Path("index.html")
 API_KEY = os.environ["GEMINI_API_KEY"]
 PRIMARY_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
-FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
+FALLBACK_MODELS = [
+    m.strip()
+    for m in os.environ.get(
+        "GEMINI_FALLBACK_MODELS", "gemini-3.7-flash,gemini-3.5-flash-lite"
+    ).split(",")
+    if m.strip()
+]
 
 
 def fetch_recent_items(max_per_feed: int = 8) -> list[dict]:
@@ -92,27 +99,32 @@ def _post_generate(model_name: str, prompt: str) -> str:
 
 
 def call_gemini(prompt: str) -> str:
-    models_to_try = [PRIMARY_MODEL]
-    if FALLBACK_MODEL and FALLBACK_MODEL not in models_to_try:
-        models_to_try.append(FALLBACK_MODEL)
+    models_to_try = []
+    for m in [PRIMARY_MODEL, *FALLBACK_MODELS]:
+        if m not in models_to_try:
+            models_to_try.append(m)
 
     last_error = None
-    for idx, model_name in enumerate(models_to_try):
-        try:
-            text = _post_generate(model_name, prompt)
-            print(f"Generated response using model: {model_name}")
-            return text
-        except urllib.error.HTTPError as exc:
-            body = exc.read().decode("utf-8", errors="replace")
-            last_error = f"Gemini API error ({model_name}): HTTP {exc.code} {exc.reason} — {body}"
-            print(last_error)
-            if exc.code == 404 and idx + 1 < len(models_to_try):
-                print(f"Retrying with fallback model: {models_to_try[idx + 1]}")
-                continue
-            models = list_available_models()
-            raise RuntimeError(f"{last_error} | Available models: {models}") from exc
+    for model_name in models_to_try:
+        for attempt in range(1, 3):
+            try:
+                text = _post_generate(model_name, prompt)
+                print(f"Generated response using model: {model_name}")
+                return text
+            except urllib.error.HTTPError as exc:
+                body = exc.read().decode("utf-8", errors="replace")
+                last_error = (
+                    f"Gemini API error ({model_name}, attempt {attempt}): "
+                    f"HTTP {exc.code} {exc.reason} — {body}"
+                )
+                print(last_error)
+                if exc.code in (429, 500, 503) and attempt < 2:
+                    time.sleep(5 * attempt)
+                    continue
+                break
 
-    raise RuntimeError(last_error or "Unknown Gemini API error")
+    models = list_available_models()
+    raise RuntimeError(f"{last_error} | Available models: {models}")
 
 
 def main() -> None:

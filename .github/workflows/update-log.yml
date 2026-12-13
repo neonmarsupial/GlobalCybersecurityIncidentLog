@@ -1,0 +1,40 @@
+name: Update Incident Log
+
+on:
+  schedule:
+    - cron: "0 13 * * *" # Runs daily at 13:00 UTC (7:00 AM CST)
+  workflow_dispatch: # Lets you trigger a run manually anytime
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch feeds and update index.html
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python update_log.py
+
+      - name: Commit and push updates
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html seen_urls.json
+            git commit -m "chore: update cybersecurity incident log"
+            git push
+          else
+            echo "No changes to commit."
+          fi

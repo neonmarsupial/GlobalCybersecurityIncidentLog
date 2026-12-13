@@ -19,7 +19,8 @@ FEEDS = [
 SEEN_FILE = Path("seen_urls.json")
 HTML_FILE = Path("index.html")
 API_KEY = os.environ["GEMINI_API_KEY"]
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+PRIMARY_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
 
 
 def fetch_recent_items(max_per_feed: int = 8) -> list[dict]:
@@ -60,10 +61,10 @@ def list_available_models() -> list[str]:
         return [f"<could not list models: {exc}>"]
 
 
-def call_gemini(prompt: str) -> str:
+def _post_generate(model_name: str, prompt: str) -> str:
     endpoint = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{MODEL}:generateContent?key={API_KEY}"
+        f"{model_name}:generateContent?key={API_KEY}"
     )
     payload = json.dumps(
         {
@@ -77,16 +78,8 @@ def call_gemini(prompt: str) -> str:
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        models = list_available_models()
-        raise RuntimeError(
-            f"Gemini API error ({MODEL}): HTTP {exc.code} {exc.reason} — {body} | "
-            f"Available models: {models}"
-        ) from exc
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
 
     candidates = data.get("candidates") or []
     if not candidates:
@@ -96,6 +89,30 @@ def call_gemini(prompt: str) -> str:
     if not text.strip():
         raise RuntimeError(f"Gemini returned empty text: {json.dumps(data)}")
     return text
+
+
+def call_gemini(prompt: str) -> str:
+    models_to_try = [PRIMARY_MODEL]
+    if FALLBACK_MODEL and FALLBACK_MODEL not in models_to_try:
+        models_to_try.append(FALLBACK_MODEL)
+
+    last_error = None
+    for idx, model_name in enumerate(models_to_try):
+        try:
+            text = _post_generate(model_name, prompt)
+            print(f"Generated response using model: {model_name}")
+            return text
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")
+            last_error = f"Gemini API error ({model_name}): HTTP {exc.code} {exc.reason} — {body}"
+            print(last_error)
+            if exc.code == 404 and idx + 1 < len(models_to_try):
+                print(f"Retrying with fallback model: {models_to_try[idx + 1]}")
+                continue
+            models = list_available_models()
+            raise RuntimeError(f"{last_error} | Available models: {models}") from exc
+
+    raise RuntimeError(last_error or "Unknown Gemini API error")
 
 
 def main() -> None:
@@ -132,7 +149,7 @@ Current index.html:
 
     seen.update(item["link"] for item in fresh)
     SEEN_FILE.write_text(json.dumps(sorted(seen), indent=2) + "\n", encoding="utf-8")
-    print(f"Processed {len(fresh)} new feed items using {MODEL}.")
+    print(f"Processed {len(fresh)} new feed items.")
 
 
 if __name__ == "__main__":

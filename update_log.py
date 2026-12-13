@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -12,7 +13,7 @@ FEEDS = [
     "https://securityaffairs.com/feed",
     "https://www.darkreading.com/rss.xml",
     "https://www.helpnetsecurity.com/feed/",
-    "https://feeds.arstechnica.com/arstechnica/security",
+    "https://feeds.arstechnica.com/arstechnica/index",
 ]
 
 SEEN_FILE = Path("seen_urls.json")
@@ -66,13 +67,27 @@ def call_gemini(prompt: str) -> str:
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    return data["candidates"][0]["content"]["parts"][0]["text"]
+    try:
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(
+            f"Gemini API error ({MODEL}): HTTP {exc.code} {exc.reason} — {body}"
+        ) from exc
+
+    candidates = data.get("candidates") or []
+    if not candidates:
+        raise RuntimeError(f"Gemini returned no candidates: {json.dumps(data)}")
+    parts = candidates[0].get("content", {}).get("parts") or []
+    text = "".join(part.get("text", "") for part in parts if "text" in part)
+    if not text.strip():
+        raise RuntimeError(f"Gemini returned empty text: {json.dumps(data)}")
+    return text
 
 
 def main() -> None:
-    seen = set(json.loads(SEEN_FILE.read_text())) if SEEN_FILE.exists() else set()
+    seen = set(json.loads(SEEN_FILE.read_text(encoding="utf-8"))) if SEEN_FILE.exists() else set()
     fresh = [item for item in fetch_recent_items() if item["link"] not in seen]
 
     if not fresh:
@@ -96,7 +111,7 @@ Current index.html:
 {current_html}
 """
     updated_html = call_gemini(prompt).strip()
-    updated_html = re.sub(r"^```html\s*|\s*```$", "", updated_html)
+    updated_html = re.sub(r"^```(?:html)?\s*|\s*```$", "", updated_html, flags=re.IGNORECASE).strip()
 
     if "Global Cybersecurity Incident Log" in updated_html and "</html>" in updated_html:
         HTML_FILE.write_text(updated_html + "\n", encoding="utf-8")
@@ -105,7 +120,7 @@ Current index.html:
 
     seen.update(item["link"] for item in fresh)
     SEEN_FILE.write_text(json.dumps(sorted(seen), indent=2) + "\n", encoding="utf-8")
-    print(f"Processed {len(fresh)} new feed items.")
+    print(f"Processed {len(fresh)} new feed items using {MODEL}.")
 
 
 if __name__ == "__main__":

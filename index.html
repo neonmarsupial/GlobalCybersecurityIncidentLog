@@ -94,64 +94,14 @@
     grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
     gap: 6px;
     margin-bottom: 14px;
-  }
-
-  .weekday-row {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 5px;
-    margin-bottom: 5px;
-  }
-
-  .weekday {
-    text-align: center;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-    padding: 3px 0;
-  }
-
-  .month-grid {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 5px;
     align-items: start;
   }
 
   .day-box {
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--accent-border);
     border-radius: 7px;
     overflow: hidden;
-    min-height: 0;
-  }
-
-  .day-box.empty {
-    background: transparent;
-    border: 1px dashed var(--border-soft);
-    min-height: 26px;
-  }
-
-  .day-box.quiet {
-    background: var(--surface-muted);
-    border-color: var(--border-soft);
-  }
-
-  .day-box.has-events {
-    border-color: var(--accent-border);
-  }
-
-  .day-static {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 4px 8px;
-    min-height: 26px;
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--text-muted);
   }
 
   .day-toggle {
@@ -296,15 +246,9 @@
   }
 
   @media (max-width: 900px) {
-    .weekday-row {
-      display: none;
-    }
-    .month-grid {
+    .compact-grid {
       grid-template-columns: 1fr;
       gap: 5px;
-    }
-    .day-box.empty {
-      display: none;
     }
   }
 </style>
@@ -320,16 +264,7 @@
     <section class="compact-grid" id="earlier-schedule" aria-label="September to November 2026 security breaches"></section>
 
     <h2 class="section-heading">December 2026</h2>
-    <div class="weekday-row" aria-hidden="true">
-      <div class="weekday">Sun</div>
-      <div class="weekday">Mon</div>
-      <div class="weekday">Tue</div>
-      <div class="weekday">Wed</div>
-      <div class="weekday">Thu</div>
-      <div class="weekday">Fri</div>
-      <div class="weekday">Sat</div>
-    </div>
-    <section class="month-grid" id="december-grid" aria-label="December 2026 security breaches"></section>
+    <section class="compact-grid" id="december-grid" aria-label="December 2026 security breaches"></section>
   </div>
 
 <script>
@@ -491,8 +426,7 @@
     }
   ];
 
-  // December 2026 starts on Tuesday (index 2) and has 31 days.
-  // /* AUTO-DEC-EVENTS-START */ and /* AUTO-DEC-EVENTS-END */ mark where update_log.py inserts new entries.
+  // Active December 2026 dates only; update_log.py appends into matching day arrays.
   const decEvents = {
     3: [
       {
@@ -1002,15 +936,7 @@
 
   function makeDayBox(label, events) {
     const box = document.createElement("div");
-    box.className = events && events.length ? "day-box has-events" : "day-box quiet";
-
-    if (!events || !events.length) {
-      const staticRow = document.createElement("div");
-      staticRow.className = "day-static";
-      staticRow.textContent = label;
-      box.appendChild(staticRow);
-      return box;
-    }
+    box.className = "day-box";
 
     const btn = document.createElement("button");
     btn.type = "button";
@@ -1056,19 +982,20 @@
   }
 
   const earlierContainer = document.getElementById("earlier-schedule");
-  earlierDates.forEach((d) => {
-    earlierContainer.appendChild(makeDayBox(d.label, d.events));
-  });
+  earlierDates
+    .filter((d) => Array.isArray(d.events) && d.events.length > 0)
+    .forEach((d) => {
+      earlierContainer.appendChild(makeDayBox(d.label, d.events));
+    });
 
   const decContainer = document.getElementById("december-grid");
-  for (let i = 0; i < 2; i++) {
-    const pad = document.createElement("div");
-    pad.className = "day-box empty";
-    decContainer.appendChild(pad);
-  }
-  for (let day = 1; day <= 31; day++) {
-    decContainer.appendChild(makeDayBox(`Dec ${day}`, decEvents[day] || []));
-  }
+  Object.keys(decEvents)
+    .map(Number)
+    .filter((day) => Array.isArray(decEvents[day]) && decEvents[day].length > 0)
+    .sort((a, b) => a - b)
+    .forEach((day) => {
+      decContainer.appendChild(makeDayBox(`Dec ${day}`, decEvents[day]));
+    });
 
   const masterBtn = document.getElementById("toggle-all");
 

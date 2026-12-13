@@ -1,3 +1,4 @@
+import html
 import json
 import os
 import re
@@ -28,6 +29,9 @@ FALLBACK_MODELS = [
     ).split(",")
     if m.strip()
 ]
+
+START_MARKER = "<!-- AUTO-UPDATED INCIDENTS START -->"
+END_MARKER = "<!-- AUTO-UPDATED INCIDENTS END -->"
 
 
 def fetch_recent_items(max_per_feed: int = 6) -> list[dict]:
@@ -123,39 +127,79 @@ def call_gemini(prompt: str) -> str:
     raise RuntimeError(last_error or "Unknown Gemini API error")
 
 
-def build_incident_cards_html(incidents: list[dict]) -> str:
-    blocks = ['\n<!-- AUTO-UPDATED INCIDENTS START -->\n<section class="auto-incidents">\n<h2>Recent Automated Feed Incidents</h2>']
+def _safe_url(url: str) -> str:
+    cleaned = url.strip()
+    if cleaned.startswith(("https://", "http://")):
+        return html.escape(cleaned, quote=True)
+    return "#"
+
+
+def render_incident_articles(incidents: list[dict]) -> list[str]:
+    articles = []
     for inc in incidents:
-        title = str(inc.get("title", "")).strip()
-        date_str = str(inc.get("date", "")).strip()
-        summary = str(inc.get("summary", "")).strip()
-        services = str(inc.get("services", "Not specified")).strip()
-        duration = str(inc.get("duration", "Not specified")).strip()
-        impact = str(inc.get("impact", "Not specified")).strip()
+        title = html.escape(str(inc.get("title", "")).strip())
+        date_str = html.escape(str(inc.get("date", "")).strip())
+        summary = html.escape(str(inc.get("summary", "")).strip())
+        services = html.escape(str(inc.get("services", "Not specified")).strip())
+        duration = html.escape(str(inc.get("duration", "Not specified")).strip())
+        impact = html.escape(str(inc.get("impact", "Not specified")).strip())
         links = inc.get("links") or []
 
         link_items = "".join(
-            f'<li><a href="{lk.get("url", "#")}" target="_blank" rel="noopener noreferrer">{lk.get("label", "Source")}</a></li>'
+            f'<li><a href="{_safe_url(lk.get("url", ""))}" target="_blank" rel="noopener noreferrer">'
+            f'{html.escape(str(lk.get("label", "Source")).strip())}</a></li>'
             for lk in links
             if isinstance(lk, dict) and lk.get("url")
         )
-        further_html = f"<ul>{link_items}</ul>" if link_items else ""
+        further_html = f"\n  <ul class=\"further-reading\">{link_items}</ul>" if link_items else ""
 
-        blocks.append(
-            f"""
-<article class="incident-entry">
+        articles.append(
+            f"""<article class="incident-entry">
   <h3>{title} <span>({date_str})</span></h3>
   <p>{summary}</p>
   <ul>
     <li><strong>Services:</strong> {services}</li>
     <li><strong>Duration:</strong> {duration}</li>
     <li><strong>Impact:</strong> {impact}</li>
-  </ul>
-  {further_html}
+  </ul>{further_html}
 </article>"""
         )
-    blocks.append("\n</section>\n<!-- AUTO-UPDATED INCIDENTS END -->\n")
-    return "".join(blocks)
+    return articles
+
+
+def insert_appended_incidents(current_html: str, new_articles: list[str]) -> str:
+    appended_chunk = "\n" + "\n".join(new_articles) + "\n"
+
+    if START_MARKER in current_html and END_MARKER in current_html:
+        start_idx = current_html.index(START_MARKER) + len(START_MARKER)
+        end_idx = current_html.index(END_MARKER, start_idx)
+        existing_block = current_html[start_idx:end_idx]
+
+        # If </section> is inside the block, insert new articles right before </section>
+        close_sec_idx = existing_block.rfind("</section>")
+        if close_sec_idx != -1:
+            updated_block = (
+                existing_block[:close_sec_idx].rstrip()
+                + appended_chunk
+                + existing_block[close_sec_idx:]
+            )
+        else:
+            updated_block = existing_block.rstrip() + appended_chunk
+
+        return current_html[:start_idx] + updated_block + current_html[end_idx:]
+
+    section_html = (
+        f"\n{START_MARKER}\n"
+        f'<section class="auto-incidents">\n'
+        f"<h2>Recent Automated Feed Incidents</h2>"
+        f"{appended_chunk}"
+        f"</section>\n"
+        f"{END_MARKER}\n"
+    )
+    if "</body>" in current_html:
+        return current_html.replace("</body>", f"{section_html}</body>", 1)
+
+    raise RuntimeError("Could not find markers or </body> in index.html.")
 
 
 def main() -> None:
@@ -193,22 +237,11 @@ Items:
         return
 
     current_html = HTML_FILE.read_text(encoding="utf-8")
-    new_section = build_incident_cards_html(incidents)
-
-    if "<!-- AUTO-UPDATED INCIDENTS START -->" in current_html and "<!-- AUTO-UPDATED INCIDENTS END -->" in current_html:
-        updated_html = re.sub(
-            r"<!-- AUTO-UPDATED INCIDENTS START -->.*?<!-- AUTO-UPDATED INCIDENTS END -->",
-            new_section.strip(),
-            current_html,
-            flags=re.DOTALL,
-        )
-    elif "</body>" in current_html:
-        updated_html = current_html.replace("</body>", f"{new_section}</body>", 1)
-    else:
-        raise RuntimeError("Could not find </body> in index.html.")
+    new_articles = render_incident_articles(incidents)
+    updated_html = insert_appended_incidents(current_html, new_articles)
 
     HTML_FILE.write_text(updated_html, encoding="utf-8")
-    print(f"Added {len(incidents)} qualifying incidents to index.html.")
+    print(f"Appended {len(new_articles)} qualifying incidents to index.html.")
 
 
 if __name__ == "__main__":

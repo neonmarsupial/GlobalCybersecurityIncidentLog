@@ -922,15 +922,19 @@
     return svg;
   }
 
+  function hasAnyExpanded() {
+    const dayOpen = Array.from(document.querySelectorAll(".day-toggle")).some(
+      (b) => b.getAttribute("aria-expanded") === "true"
+    );
+    const evOpen = Array.from(document.querySelectorAll(".event-toggle")).some(
+      (b) => b.getAttribute("aria-expanded") === "true"
+    );
+    return dayOpen || evOpen;
+  }
+
   function syncMasterButton() {
     const master = document.getElementById("toggle-all");
-    const dayBtns = Array.from(document.querySelectorAll(".day-toggle"));
-    const evBtns = Array.from(document.querySelectorAll(".event-toggle"));
-    const allOpen =
-      dayBtns.length > 0 &&
-      dayBtns.every((b) => b.getAttribute("aria-expanded") === "true") &&
-      evBtns.every((b) => b.getAttribute("aria-expanded") === "true");
-    master.setAttribute("aria-pressed", String(allOpen));
+    master.setAttribute("aria-pressed", String(hasAnyExpanded()));
   }
 
   function makeEventNode(ev) {
@@ -1072,16 +1076,17 @@
 
   document.getElementById("toggle-all").addEventListener("click", (e) => {
     const master = e.currentTarget;
-    const expand = master.getAttribute("aria-pressed") !== "true";
-    master.setAttribute("aria-pressed", String(expand));
+    // Collapse first whenever any date or event is open; otherwise expand all.
+    const shouldExpand = !hasAnyExpanded();
     document.querySelectorAll(".day-toggle").forEach((btn) => {
-      btn.setAttribute("aria-expanded", String(expand));
-      if (btn.nextElementSibling) btn.nextElementSibling.hidden = !expand;
+      btn.setAttribute("aria-expanded", String(shouldExpand));
+      if (btn.nextElementSibling) btn.nextElementSibling.hidden = !shouldExpand;
     });
     document.querySelectorAll(".event-toggle").forEach((btn) => {
-      btn.setAttribute("aria-expanded", String(expand));
-      if (btn.nextElementSibling) btn.nextElementSibling.hidden = !expand;
+      btn.setAttribute("aria-expanded", String(shouldExpand));
+      if (btn.nextElementSibling) btn.nextElementSibling.hidden = !shouldExpand;
     });
+    master.setAttribute("aria-pressed", String(shouldExpand));
   });
 </script>
 </body>

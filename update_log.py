@@ -1,4 +1,3 @@
-import html
 import json
 import os
 import re
@@ -29,9 +28,6 @@ FALLBACK_MODELS = [
     ).split(",")
     if m.strip()
 ]
-
-START_MARKER = "<!-- AUTO-UPDATED INCIDENTS START -->"
-END_MARKER = "<!-- AUTO-UPDATED INCIDENTS END -->"
 
 
 def fetch_recent_items(max_per_feed: int = 6) -> list[dict]:
@@ -130,76 +126,75 @@ def call_gemini(prompt: str) -> str:
 def _safe_url(url: str) -> str:
     cleaned = url.strip()
     if cleaned.startswith(("https://", "http://")):
-        return html.escape(cleaned, quote=True)
+        return cleaned
     return "#"
 
 
-def render_incident_articles(incidents: list[dict]) -> list[str]:
-    articles = []
-    for inc in incidents:
-        title = html.escape(str(inc.get("title", "")).strip())
-        date_str = html.escape(str(inc.get("date", "")).strip())
-        summary = html.escape(str(inc.get("summary", "")).strip())
-        services = html.escape(str(inc.get("services", "Not specified")).strip())
-        duration = html.escape(str(inc.get("duration", "Not specified")).strip())
-        impact = html.escape(str(inc.get("impact", "Not specified")).strip())
-        links = inc.get("links") or []
+def normalize_incident(inc: dict) -> dict | None:
+    day = inc.get("day")
+    if isinstance(day, str) and day.isdigit():
+        day = int(day)
+    if not isinstance(day, int) or day < 1 or day > 31:
+        return None
 
-        link_items = "".join(
-            f'<li><a href="{_safe_url(lk.get("url", ""))}" target="_blank" rel="noopener noreferrer">'
-            f'{html.escape(str(lk.get("label", "Source")).strip())}</a></li>'
-            for lk in links
-            if isinstance(lk, dict) and lk.get("url")
-        )
-        further_html = f"\n  <ul class=\"further-reading\">{link_items}</ul>" if link_items else ""
+    title = str(inc.get("title", "")).strip()
+    summary = str(inc.get("summary", "")).strip()
+    if not title or not summary:
+        return None
 
-        articles.append(
-            f"""<article class="incident-entry">
-  <h3>{title} <span>({date_str})</span></h3>
-  <p>{summary}</p>
-  <ul>
-    <li><strong>Services:</strong> {services}</li>
-    <li><strong>Duration:</strong> {duration}</li>
-    <li><strong>Impact:</strong> {impact}</li>
-  </ul>{further_html}
-</article>"""
-        )
-    return articles
+    links = []
+    for lk in inc.get("links") or []:
+        if isinstance(lk, dict) and lk.get("url"):
+            links.append(
+                {
+                    "label": str(lk.get("label", "Source")).strip() or "Source",
+                    "url": _safe_url(str(lk.get("url", ""))),
+                }
+            )
+    if len(links) < 2:
+        links.append({"label": "BleepingComputer", "url": "https://www.bleepingcomputer.com/"})
+
+    return {
+        "day": day,
+        "event": {
+            "title": title,
+            "summary": summary,
+            "services": str(inc.get("services", "Not specified")).strip() or "Not specified",
+            "duration": str(inc.get("duration", "Not specified")).strip() or "Not specified",
+            "impact": str(inc.get("impact", "Not specified")).strip() or "Not specified",
+            "links": links[:2],
+        },
+    }
 
 
-def insert_appended_incidents(current_html: str, new_articles: list[str]) -> str:
-    appended_chunk = "\n" + "\n".join(new_articles) + "\n"
+def append_to_dec_events(current_html: str, normalized_items: list[dict]) -> str:
+    by_day: dict[int, list[dict]] = {}
+    for entry in normalized_items:
+        by_day.setdefault(entry["day"], []).append(entry["event"])
 
-    if START_MARKER in current_html and END_MARKER in current_html:
-        start_idx = current_html.index(START_MARKER) + len(START_MARKER)
-        end_idx = current_html.index(END_MARKER, start_idx)
-        existing_block = current_html[start_idx:end_idx]
-
-        # If </section> is inside the block, insert new articles right before </section>
-        close_sec_idx = existing_block.rfind("</section>")
-        if close_sec_idx != -1:
-            updated_block = (
-                existing_block[:close_sec_idx].rstrip()
-                + appended_chunk
-                + existing_block[close_sec_idx:]
+    updated_html = current_html
+    for day, new_events in sorted(by_day.items()):
+        events_json = ",\n        ".join(json.dumps(ev, ensure_ascii=False) for ev in new_events)
+        day_pattern = rf"(^\s*{day}\s*:\s*\[)(.*?)(\n\s*\],?)"
+        match = re.search(day_pattern, updated_html, flags=re.MULTILINE | re.DOTALL)
+        if match:
+            existing_body = match.group(2).rstrip()
+            sep = ",\n        " if existing_body.strip() else "\n        "
+            replacement = f"{match.group(1)}{existing_body}{sep}{events_json}{match.group(3)}"
+            updated_html = (
+                updated_html[: match.start()] + replacement + updated_html[match.end() :]
             )
         else:
-            updated_block = existing_block.rstrip() + appended_chunk
+            dec_match = re.search(r"(const decEvents = \{\n)", updated_html)
+            if not dec_match:
+                raise RuntimeError("Could not locate decEvents in index.html.")
+            new_day_block = f"    {day}: [\n        {events_json}\n      ],\n"
+            insert_at = dec_match.end()
+            updated_html = (
+                updated_html[:insert_at] + new_day_block + updated_html[insert_at:]
+            )
 
-        return current_html[:start_idx] + updated_block + current_html[end_idx:]
-
-    section_html = (
-        f"\n{START_MARKER}\n"
-        f'<section class="auto-incidents">\n'
-        f"<h2>Recent Automated Feed Incidents</h2>"
-        f"{appended_chunk}"
-        f"</section>\n"
-        f"{END_MARKER}\n"
-    )
-    if "</body>" in current_html:
-        return current_html.replace("</body>", f"{section_html}</body>", 1)
-
-    raise RuntimeError("Could not find markers or </body> in index.html.")
+    return updated_html
 
 
 def main() -> None:
@@ -214,34 +209,35 @@ def main() -> None:
     prompt = f"""Filter these cybersecurity news items and return ONLY a JSON array of confirmed cybersecurity breaches, active zero-day exploitations, ransomware attacks, or major infrastructure cyberattacks (exclude non-malicious outages, product deals, webinars, and opinion pieces). If none qualify, return [].
 
 Each object in the JSON array must have:
+- "day": integer day of December 2026 (1-31) based on when the incident occurred or was reported
 - "title": concise incident title
-- "date": publication or incident date string
 - "summary": 1-2 sentence factual summary
 - "services": affected systems/services
 - "duration": reported timeline/duration
 - "impact": reported impact or record/host count
-- "links": array of 1-2 objects {{"label": "Source name", "url": "https://..."}} from the provided items
+- "links": array of 2 objects {{"label": "Source name", "url": "https://..."}} from the provided items
 
 Items:
 {json.dumps(fresh[:25], indent=2)}
 """
     raw_json = call_gemini(prompt).strip()
     raw_json = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_json, flags=re.IGNORECASE).strip()
-    incidents = json.loads(raw_json)
+    raw_incidents = json.loads(raw_json)
 
     seen.update(item["link"] for item in fresh)
     SEEN_FILE.write_text(json.dumps(sorted(seen), indent=2) + "\n", encoding="utf-8")
 
-    if not incidents:
-        print("No qualifying cyber incidents found; index.html unchanged.")
+    normalized = [
+        item for inc in raw_incidents if isinstance(inc, dict) and (item := normalize_incident(inc))
+    ]
+    if not normalized:
+        print("No qualifying December calendar incidents found; index.html unchanged.")
         return
 
     current_html = HTML_FILE.read_text(encoding="utf-8")
-    new_articles = render_incident_articles(incidents)
-    updated_html = insert_appended_incidents(current_html, new_articles)
-
+    updated_html = append_to_dec_events(current_html, normalized)
     HTML_FILE.write_text(updated_html, encoding="utf-8")
-    print(f"Appended {len(new_articles)} qualifying incidents to index.html.")
+    print(f"Added {len(normalized)} calendar incidents to index.html.")
 
 
 if __name__ == "__main__":

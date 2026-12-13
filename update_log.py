@@ -19,7 +19,7 @@ FEEDS = [
 SEEN_FILE = Path("seen_urls.json")
 HTML_FILE = Path("index.html")
 API_KEY = os.environ["GEMINI_API_KEY"]
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen")
 
 
 def fetch_recent_items(max_per_feed: int = 8) -> list[dict]:

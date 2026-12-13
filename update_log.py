@@ -20,17 +20,17 @@ FEEDS = [
 SEEN_FILE = Path("seen_urls.json")
 HTML_FILE = Path("index.html")
 API_KEY = os.environ["GEMINI_API_KEY"]
-PRIMARY_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+PRIMARY_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 FALLBACK_MODELS = [
     m.strip()
     for m in os.environ.get(
-        "GEMINI_FALLBACK_MODELS", "gemini-3.7-flash,gemini-3.5-flash-lite"
+        "GEMINI_FALLBACK_MODELS", "gemini-3.7-flash,gemini-3.8-flash"
     ).split(",")
     if m.strip()
 ]
 
 
-def fetch_recent_items(max_per_feed: int = 8) -> list[dict]:
+def fetch_recent_items(max_per_feed: int = 6) -> list[dict]:
     items = []
     for url in FEEDS:
         req = urllib.request.Request(url, headers={"User-Agent": "IncidentLogBot/1.0"})
@@ -52,20 +52,10 @@ def fetch_recent_items(max_per_feed: int = 8) -> list[dict]:
                         "title": title,
                         "link": link,
                         "pubDate": pub_date,
-                        "summary": desc[:500],
+                        "summary": desc[:400],
                     }
                 )
     return items
-
-
-def list_available_models() -> list[str]:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={API_KEY}"
-    try:
-        with urllib.request.urlopen(url, timeout=20) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
-        return [m.get("name", "") for m in payload.get("models", [])]
-    except Exception as exc:
-        return [f"<could not list models: {exc}>"]
 
 
 def _post_generate(model_name: str, prompt: str) -> str:
@@ -76,7 +66,10 @@ def _post_generate(model_name: str, prompt: str) -> str:
     payload = json.dumps(
         {
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.1},
+            "generationConfig": {
+                "temperature": 0.1,
+                "responseMimeType": "application/json",
+            },
         }
     ).encode("utf-8")
     req = urllib.request.Request(
@@ -85,7 +78,7 @@ def _post_generate(model_name: str, prompt: str) -> str:
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=90) as resp:
+    with urllib.request.urlopen(req, timeout=180) as resp:
         data = json.loads(resp.read().decode("utf-8"))
 
     candidates = data.get("candidates") or []
@@ -101,7 +94,7 @@ def _post_generate(model_name: str, prompt: str) -> str:
 def call_gemini(prompt: str) -> str:
     models_to_try = []
     for m in [PRIMARY_MODEL, *FALLBACK_MODELS]:
-        if m not in models_to_try:
+        if m and m not in models_to_try:
             models_to_try.append(m)
 
     last_error = None
@@ -111,57 +104,111 @@ def call_gemini(prompt: str) -> str:
                 text = _post_generate(model_name, prompt)
                 print(f"Generated response using model: {model_name}")
                 return text
-            except urllib.error.HTTPError as exc:
-                body = exc.read().decode("utf-8", errors="replace")
-                last_error = (
-                    f"Gemini API error ({model_name}, attempt {attempt}): "
-                    f"HTTP {exc.code} {exc.reason} — {body}"
-                )
+            except (urllib.error.HTTPError, TimeoutError, urllib.error.URLError) as exc:
+                if isinstance(exc, urllib.error.HTTPError):
+                    body = exc.read().decode("utf-8", errors="replace")
+                    detail = f"HTTP {exc.code} {exc.reason} — {body}"
+                    retryable = exc.code in (429, 500, 503, 504)
+                else:
+                    detail = str(exc)
+                    retryable = True
+
+                last_error = f"Gemini API error ({model_name}, attempt {attempt}): {detail}"
                 print(last_error)
-                if exc.code in (429, 500, 503) and attempt < 2:
+                if retryable and attempt < 2:
                     time.sleep(5 * attempt)
                     continue
                 break
 
-    models = list_available_models()
-    raise RuntimeError(f"{last_error} | Available models: {models}")
+    raise RuntimeError(last_error or "Unknown Gemini API error")
+
+
+def build_incident_cards_html(incidents: list[dict]) -> str:
+    blocks = ['\n<!-- AUTO-UPDATED INCIDENTS START -->\n<section class="auto-incidents">\n<h2>Recent Automated Feed Incidents</h2>']
+    for inc in incidents:
+        title = str(inc.get("title", "")).strip()
+        date_str = str(inc.get("date", "")).strip()
+        summary = str(inc.get("summary", "")).strip()
+        services = str(inc.get("services", "Not specified")).strip()
+        duration = str(inc.get("duration", "Not specified")).strip()
+        impact = str(inc.get("impact", "Not specified")).strip()
+        links = inc.get("links") or []
+
+        link_items = "".join(
+            f'<li><a href="{lk.get("url", "#")}" target="_blank" rel="noopener noreferrer">{lk.get("label", "Source")}</a></li>'
+            for lk in links
+            if isinstance(lk, dict) and lk.get("url")
+        )
+        further_html = f"<ul>{link_items}</ul>" if link_items else ""
+
+        blocks.append(
+            f"""
+<article class="incident-entry">
+  <h3>{title} <span>({date_str})</span></h3>
+  <p>{summary}</p>
+  <ul>
+    <li><strong>Services:</strong> {services}</li>
+    <li><strong>Duration:</strong> {duration}</li>
+    <li><strong>Impact:</strong> {impact}</li>
+  </ul>
+  {further_html}
+</article>"""
+        )
+    blocks.append("\n</section>\n<!-- AUTO-UPDATED INCIDENTS END -->\n")
+    return "".join(blocks)
 
 
 def main() -> None:
     seen = set(json.loads(SEEN_FILE.read_text(encoding="utf-8"))) if SEEN_FILE.exists() else set()
-    fresh = [item for item in fetch_recent_items() if item["link"] not in seen]
+    all_items = fetch_recent_items()
+    fresh = [item for item in all_items if item["link"] not in seen]
 
     if not fresh:
         print("No unseen feed items.")
         return
 
-    current_html = HTML_FILE.read_text(encoding="utf-8")
-    prompt = f"""You maintain the single-file HTML page Global Cybersecurity Incident Log.
-Review the candidate news items below and add ONLY confirmed cybersecurity breaches, active zero-day exploitations, ransomware incidents, or major infrastructure cyberattacks (exclude non-malicious outages, product deals, webinars, and opinion pieces).
+    prompt = f"""Filter these cybersecurity news items and return ONLY a JSON array of confirmed cybersecurity breaches, active zero-day exploitations, ransomware attacks, or major infrastructure cyberattacks (exclude non-malicious outages, product deals, webinars, and opinion pieces). If none qualify, return [].
 
-Rules:
-1. Preserve the exact existing layout, CSS, centered masthead ("Global Cybersecurity Incident Log"), single synchronized Expand/Collapse toggle button, rotating inline SVG chevrons, monthly sections, and all existing entries.
-2. Match the existing collapsible date and nested event-summary structure (Services, Duration, Impact, threat actor attribution when reported, and a Further reading block with at least 2 non-partisan links per incident).
-3. If none of the candidate items qualify, return the existing HTML unchanged.
-4. Output ONLY raw HTML with no markdown code fences.
+Each object in the JSON array must have:
+- "title": concise incident title
+- "date": publication or incident date string
+- "summary": 1-2 sentence factual summary
+- "services": affected systems/services
+- "duration": reported timeline/duration
+- "impact": reported impact or record/host count
+- "links": array of 1-2 objects {{"label": "Source name", "url": "https://..."}} from the provided items
 
-Candidate items (JSON):
-{json.dumps(fresh, indent=2)}
-
-Current index.html:
-{current_html}
+Items:
+{json.dumps(fresh[:25], indent=2)}
 """
-    updated_html = call_gemini(prompt).strip()
-    updated_html = re.sub(r"^```(?:html)?\s*|\s*```$", "", updated_html, flags=re.IGNORECASE).strip()
-
-    if "Global Cybersecurity Incident Log" in updated_html and "</html>" in updated_html:
-        HTML_FILE.write_text(updated_html + "\n", encoding="utf-8")
-    else:
-        raise RuntimeError("Gemini output did not look like a complete index.html file.")
+    raw_json = call_gemini(prompt).strip()
+    raw_json = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_json, flags=re.IGNORECASE).strip()
+    incidents = json.loads(raw_json)
 
     seen.update(item["link"] for item in fresh)
     SEEN_FILE.write_text(json.dumps(sorted(seen), indent=2) + "\n", encoding="utf-8")
-    print(f"Processed {len(fresh)} new feed items.")
+
+    if not incidents:
+        print("No qualifying cyber incidents found; index.html unchanged.")
+        return
+
+    current_html = HTML_FILE.read_text(encoding="utf-8")
+    new_section = build_incident_cards_html(incidents)
+
+    if "<!-- AUTO-UPDATED INCIDENTS START -->" in current_html and "<!-- AUTO-UPDATED INCIDENTS END -->" in current_html:
+        updated_html = re.sub(
+            r"<!-- AUTO-UPDATED INCIDENTS START -->.*?<!-- AUTO-UPDATED INCIDENTS END -->",
+            new_section.strip(),
+            current_html,
+            flags=re.DOTALL,
+        )
+    elif "</body>" in current_html:
+        updated_html = current_html.replace("</body>", f"{new_section}</body>", 1)
+    else:
+        raise RuntimeError("Could not find </body> in index.html.")
+
+    HTML_FILE.write_text(updated_html, encoding="utf-8")
+    print(f"Added {len(incidents)} qualifying incidents to index.html.")
 
 
 if __name__ == "__main__":

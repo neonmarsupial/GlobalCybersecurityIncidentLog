@@ -19,7 +19,7 @@ FEEDS = [
 SEEN_FILE = Path("seen_urls.json")
 HTML_FILE = Path("index.html")
 API_KEY = os.environ["GEMINI_API_KEY"]
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
 
 def fetch_recent_items(max_per_feed: int = 8) -> list[dict]:
@@ -50,6 +50,16 @@ def fetch_recent_items(max_per_feed: int = 8) -> list[dict]:
     return items
 
 
+def list_available_models() -> list[str]:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={API_KEY}"
+    try:
+        with urllib.request.urlopen(url, timeout=20) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        return [m.get("name", "") for m in payload.get("models", [])]
+    except Exception as exc:
+        return [f"<could not list models: {exc}>"]
+
+
 def call_gemini(prompt: str) -> str:
     endpoint = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
@@ -72,8 +82,10 @@ def call_gemini(prompt: str) -> str:
             data = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")
+        models = list_available_models()
         raise RuntimeError(
-            f"Gemini API error ({MODEL}): HTTP {exc.code} {exc.reason} — {body}"
+            f"Gemini API error ({MODEL}): HTTP {exc.code} {exc.reason} — {body} | "
+            f"Available models: {models}"
         ) from exc
 
     candidates = data.get("candidates") or []

@@ -65,8 +65,21 @@
     color: var(--text);
   }
 
-  button.ctrl {
+  .masthead-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  button.ctrl,
+  a.donate-link {
     appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
     border: 1px solid var(--accent-border);
     background: var(--accent-bg);
     color: var(--accent-dark);
@@ -78,7 +91,8 @@
     transition: background 0.12s ease;
   }
 
-  button.ctrl:hover {
+  button.ctrl:hover,
+  a.donate-link:hover {
     background: #bae6fd;
   }
 
@@ -86,6 +100,63 @@
     background: var(--accent);
     border-color: var(--accent-dark);
     color: #ffffff;
+  }
+
+  .donate-box {
+    width: 100%;
+    max-width: 680px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.76rem;
+    color: var(--text);
+  }
+
+  .donate-copy {
+    margin: 0 0 6px;
+    color: var(--text-muted);
+  }
+
+  .btc-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btc-label {
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+
+  code.btc-address {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    color: var(--text);
+    word-break: break-all;
+  }
+
+  button.copy-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  button.copy-btn:hover {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent-dark);
   }
 
   .section-heading {
@@ -310,7 +381,20 @@
   <div class="app">
     <header class="masthead">
       <h1>Global Cybersecurity Incident Log</h1>
-      <button type="button" class="ctrl" id="toggle-all" aria-pressed="false">Expand/Collapse</button>
+      <div class="masthead-actions">
+        <button type="button" class="ctrl" id="toggle-all" aria-pressed="false">Expand/Collapse</button>
+        <a href="index.html" class="donate-link">Donate</a>
+      </div>
+      <div class="donate-box" id="donate-support" aria-label="Support and Bitcoin donation">
+        <p class="donate-copy">
+          Enjoying this log? You can support ongoing tracking and site upkeep with a Bitcoin donation.
+        </p>
+        <div class="btc-row">
+          <span class="btc-label">BTC Address:</span>
+          <code class="btc-address" id="btc-address">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code>
+          <button type="button" class="copy-btn" id="copy-btc">Copy</button>
+        </div>
+      </div>
     </header>
 
     <h2 class="section-heading">September 2026</h2>
@@ -1142,6 +1226,32 @@
       if (btn.nextElementSibling) btn.nextElementSibling.hidden = !expand;
     });
   });
+
+  const copyBtn = document.getElementById("copy-btc");
+  const btcEl = document.getElementById("btc-address");
+  if (copyBtn && btcEl) {
+    copyBtn.addEventListener("click", async () => {
+      const addr = btcEl.textContent.trim();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(addr);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = addr;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        copyBtn.textContent = "Copied";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy";
+        }, 1500);
+      } catch (_) {
+        copyBtn.textContent = "Copy";
+      }
+    });
+  }
 </script>
 </body>
 </html>

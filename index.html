@@ -414,6 +414,7 @@
 
 <script>
   const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+  const MAX_LINKS_PER_EVENT = 5;
 
   function isEventFresh(ev) {
     if (!ev || !ev.addedAt) return false;
@@ -422,11 +423,6 @@
     const elapsed = Date.now() - addedMs;
     return elapsed >= 0 && elapsed < TWENTY_FOUR_HOURS_MS;
   }
-
-  const defaultLinks = [
-    { label: "CISA Known Exploited Vulnerabilities Catalog", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" },
-    { label: "AP News — Technology & Cybersecurity", url: "https://apnews.com/hub/technology" }
-  ];
 
   const septemberDates = [
     {
@@ -563,6 +559,7 @@
   ];
 
   // Active December 2026 dates only; empty dates are skipped automatically.
+  // Each event accepts 0 to 5 specific article links (omit `links` when none are available).
   const decEvents = {
     3: [
       {
@@ -599,8 +596,7 @@
         duration: "Early December 2026 disclosure; updated count reported Dec 9, 2026.",
         impact: "Roughly 5 million customers and 335,000 current and former employees (~5.3 million total).",
         links: [
-          { label: "Security Affairs — Australia Post Data Breach", url: "https://securityaffairs.com/205106/data-breach/5-3-million-people-affected-by-australia-post-data-breach.html" },
-          { label: "AP News — Technology & Cybersecurity", url: "https://apnews.com/hub/technology" }
+          { label: "Security Affairs — Australia Post Data Breach", url: "https://securityaffairs.com/205106/data-breach/5-3-million-people-affected-by-australia-post-data-breach.html" }
         ]
       }
     ],
@@ -624,7 +620,8 @@
         impact: "More than 2,200 servers across over 2,000 organizations.",
         links: [
           { label: "SecurityWeek — Exploitation of NemesIIS Surges", url: "https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/" },
-          { label: "Help Net Security — NemesIIS Exploitation (CVE-2026-142748)", url: "https://www.helpnetsecurity.com/2026/12/10/nemesiis-cve-2026-142748-exploitation/" }
+          { label: "Help Net Security — NemesIIS Exploitation (CVE-2026-142748)", url: "https://www.helpnetsecurity.com/2026/12/10/nemesiis-cve-2026-142748-exploitation/" },
+          { label: "Dark Reading — NemesIIS Exploitation Surges", url: "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys" }
         ]
       }
     ],
@@ -666,7 +663,8 @@
         impact: "Subset of HCP Terraform cloud customers.",
         links: [
           { label: "Help Net Security — HCP Terraform Breached", url: "https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/" },
-          { label: "SecurityWeek — HashiCorp Restricts Releases", url: "https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/" }
+          { label: "SecurityWeek — HashiCorp Restricts Releases", url: "https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/" },
+          { label: "The Hacker News — HashiCorp Confirms HCP Terraform Breach", url: "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html" }
         ]
       },
       {
@@ -731,8 +729,7 @@
         duration: "Confirmed Dec 10, 2026; prior access duration undisclosed.",
         impact: "Account count not disclosed by Wizz Air.",
         links: [
-          { label: "Security Affairs — Wizz Air and Jet2 Confirm Breaches", url: "https://securityaffairs.com/205338/data-breach/ryanair-wasnt-alone-wizz-air-and-jet2-confirm-data-breaches.html" },
-          { label: "AP News — Technology & Cybersecurity", url: "https://apnews.com/hub/technology" }
+          { label: "Security Affairs — Wizz Air and Jet2 Confirm Breaches", url: "https://securityaffairs.com/205338/data-breach/ryanair-wasnt-alone-wizz-air-and-jet2-confirm-data-breaches.html" }
         ]
       },
       {
@@ -743,8 +740,7 @@
         duration: "Reported Dec 10, 2026; multi-day mitigation across states.",
         impact: "At least 17 U.S. states affected, with multiple states taking portals offline.",
         links: [
-          { label: "SecurityWeek — AI Attacks Hit 17+ States' Unemployment Systems", url: "https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/" },
-          { label: "AP News — Technology & Cybersecurity", url: "https://apnews.com/hub/technology" }
+          { label: "SecurityWeek — AI Attacks Hit 17+ States' Unemployment Systems", url: "https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/" }
         ]
       },
       {
@@ -829,8 +825,7 @@
         duration: "Multi-month espionage campaigns reported Dec 11, 2026.",
         impact: "Targeted telecom, aerospace, and other organizations in North America and Europe.",
         links: [
-          { label: "The Hacker News — SharePoint 0-Day Exploited Pre-Patch", url: "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html" },
-          { label: "CISA Known Exploited Vulnerabilities Catalog", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" }
+          { label: "The Hacker News — SharePoint 0-Day Exploited Pre-Patch", url: "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html" }
         ]
       },
       {
@@ -945,7 +940,10 @@
         summary: "Follow-on confirmation tied a small set of Virgin Atlantic bookings to the Dec 11 APEXX Global breach, with no payment data stolen.",
         services: "APEXX Global third-party payment processing flow.",
         duration: "Confirmed Dec 12, 2026 (same underlying APEXX incident).",
-        impact: "Roughly 100 Virgin Atlantic customers."
+        impact: "Roughly 100 Virgin Atlantic customers.",
+        links: [
+          { label: "Security Affairs — Ryanair Confirms 500,000 Exposed", url: "https://securityaffairs.com/205313/data-breach/ryanair-confirms-500000-passengers-exposed-in-breach-at-payment-firm-apexx.html" }
+        ]
       },
       {
         title: "Premier Inn Booking Data Access Incident",
@@ -981,8 +979,7 @@
         duration: "Reported Dec 13, 2026; prior access window undisclosed.",
         impact: "Vendor-credential scope; total affected customer count not released.",
         links: [
-          { label: "SecurityWeek — Avant Data Breach", url: "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/" },
-          { label: "AP News — Technology & Cybersecurity", url: "https://apnews.com/hub/technology" }
+          { label: "SecurityWeek — Avant Data Breach", url: "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/" }
         ]
       },
       {
@@ -992,11 +989,7 @@
         summary: "A weekend security breach hit investment platform AJ Bell, exposing data from a small number of clients.",
         services: "AJ Bell client data systems.",
         duration: "Occurred over the Dec 12–13, 2026 weekend; exact dwell window not shown in alert.",
-        impact: "Small number of clients affected; exact headcount not specified in alert.",
-        links: [
-          { label: "BleepingComputer — Cybersecurity Coverage", url: "https://www.bleepingcomputer.com/" },
-          { label: "SecurityWeek — Cybersecurity Coverage", url: "https://www.securityweek.com/" }
-        ]
+        impact: "Small number of clients affected; exact headcount not specified in alert."
       }
     ],
     14: [
@@ -1009,8 +1002,8 @@
         duration: "Reported active as of Dec 14, 2026.",
         impact: "Multi-server exposure; total compromised host count not specified in alert.",
         links: [
-          { label: "The Hacker News — Vite Exploitation Coverage", url: "https://thehackernews.com/" },
-          { label: "BleepingComputer — Cybersecurity Coverage", url: "https://www.bleepingcomputer.com/" }
+          { label: "CISA Alert — CVE-2026-140097 Added to KEV", url: "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog" },
+          { label: "Security Affairs — CISA Adds Vite Flaw to KEV", url: "https://securityaffairs.com/205403/security/u-s-cisa-adds-vite-flaw-to-its-known-exploited-vulnerabilities-catalog.html" }
         ]
       },
       {
@@ -1020,11 +1013,7 @@
         summary: "The UK announced sanctions against a Russian intelligence unit in response to a major cyberattack targeting an energy grid.",
         services: "Energy grid infrastructure.",
         duration: "Sanctions reported Dec 14, 2026; underlying attack dates not shown in alert.",
-        impact: "Major energy-grid cyberattack; specific outage figures not shown in alert.",
-        links: [
-          { label: "SecurityWeek — Cybersecurity Coverage", url: "https://www.securityweek.com/" },
-          { label: "Security Affairs — Cybersecurity Coverage", url: "https://securityaffairs.com/" }
-        ]
+        impact: "Major energy-grid cyberattack; specific outage figures not shown in alert."
       }
     ]
   };
@@ -1108,21 +1097,27 @@
     });
     details.appendChild(meta);
 
-    const linksWrap = document.createElement("div");
-    linksWrap.className = "reading-links";
-    const heading = document.createElement("strong");
-    heading.textContent = "Further reading:";
-    linksWrap.appendChild(heading);
+    const validLinks = Array.isArray(ev.links)
+      ? ev.links.filter((lnk) => lnk && typeof lnk.url === "string" && lnk.url.trim()).slice(0, MAX_LINKS_PER_EVENT)
+      : [];
 
-    (ev.links && ev.links.length >= 2 ? ev.links : defaultLinks).forEach((lnk) => {
-      const a = document.createElement("a");
-      a.href = lnk.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = lnk.label;
-      linksWrap.appendChild(a);
-    });
-    details.appendChild(linksWrap);
+    if (validLinks.length > 0) {
+      const linksWrap = document.createElement("div");
+      linksWrap.className = "reading-links";
+      const heading = document.createElement("strong");
+      heading.textContent = "Further reading:";
+      linksWrap.appendChild(heading);
+
+      validLinks.forEach((lnk) => {
+        const a = document.createElement("a");
+        a.href = lnk.url.trim();
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = (lnk.label && lnk.label.trim()) || lnk.url.trim();
+        linksWrap.appendChild(a);
+      });
+      details.appendChild(linksWrap);
+    }
 
     btn.addEventListener("click", () => {
       const open = btn.getAttribute("aria-expanded") === "true";

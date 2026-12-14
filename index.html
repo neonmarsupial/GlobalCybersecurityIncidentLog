@@ -102,9 +102,18 @@
     color: #ffffff;
   }
 
+  .page-footer {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+
   .donate-box {
-    width: 100%;
     max-width: 680px;
+    margin: 0 auto;
     background: var(--surface-muted);
     border: 1px solid var(--border-soft);
     border-radius: 8px;
@@ -385,16 +394,6 @@
         <button type="button" class="ctrl" id="toggle-all" aria-pressed="false">Expand/Collapse</button>
         <a href="index.html" class="donate-link">Donate</a>
       </div>
-      <div class="donate-box" id="donate-support" aria-label="Support and Bitcoin donation">
-        <p class="donate-copy">
-          Enjoying this log? You can support ongoing tracking and site upkeep with a Bitcoin donation.
-        </p>
-        <div class="btc-row">
-          <span class="btc-label">BTC Address:</span>
-          <code class="btc-address" id="btc-address">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code>
-          <button type="button" class="copy-btn" id="copy-btc">Copy</button>
-        </div>
-      </div>
     </header>
 
     <h2 class="section-heading">September 2026</h2>
@@ -408,6 +407,19 @@
 
     <h2 class="section-heading">December 2026</h2>
     <section class="compact-grid" id="december-grid" aria-label="December 2026 security breaches"></section>
+
+    <footer class="page-footer">
+      <div class="donate-box" id="donate-support" aria-label="Support and Bitcoin donation">
+        <p class="donate-copy">
+          Enjoying our work? You can support ongoing tracking and site upkeep with a Bitcoin donation.
+        </p>
+        <div class="btc-row">
+          <span class="btc-label">BTC Address:</span>
+          <code class="btc-address" id="btc-address">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code>
+          <button type="button" class="copy-btn" id="copy-btc">Copy</button>
+        </div>
+      </div>
+    </footer>
   </div>
 
 <script>

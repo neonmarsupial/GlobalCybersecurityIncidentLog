@@ -23,7 +23,6 @@ SEEN_FILE = Path("seen_urls.json")
 HTML_FILE = Path("index.html")
 API_KEY = os.environ["GEMINI_API_KEY"]
 
-# Less-congested alternatives from your key's available model list
 MODEL_CHAIN = list(
     dict.fromkeys(
         [
@@ -111,7 +110,7 @@ def _post_generate(model_name: str, prompt: str) -> str:
     return text
 
 
-def call_gemini(prompt: str) -> str:
+def call_gemini(prompt: str) -> tuple[str, str]:
     last_error = None
 
     for model_name in MODEL_CHAIN:
@@ -119,7 +118,7 @@ def call_gemini(prompt: str) -> str:
             try:
                 text = _post_generate(model_name, prompt)
                 print(f"Generated response using model: {model_name}", flush=True)
-                return text
+                return text, model_name
             except urllib.error.HTTPError as exc:
                 body = exc.read().decode("utf-8", errors="replace")
                 last_error = (
@@ -246,6 +245,7 @@ def main() -> None:
 
     if not fresh:
         print("No unseen feed items.", flush=True)
+        print("Summary: model=none (no unseen feed items)", flush=True)
         return
 
     batch_items = fresh[:25]
@@ -267,7 +267,7 @@ def main() -> None:
         + json.dumps(batch_items, ensure_ascii=False)
     )
 
-    raw_response = call_gemini(prompt)
+    raw_response, used_model = call_gemini(prompt)
     incidents = parse_json_array(raw_response)
 
     current_html = HTML_FILE.read_text(encoding="utf-8")
@@ -275,12 +275,13 @@ def main() -> None:
 
     if updated_html != current_html:
         HTML_FILE.write_text(updated_html, encoding="utf-8")
-        print(f"Inserted {len(incidents)} incident(s) into {HTML_FILE}.", flush=True)
+        status_note = f"inserted {len(incidents)} incident(s)"
     else:
-        print("No qualifying December incidents to insert.", flush=True)
+        status_note = "no qualifying December incidents to insert"
 
     seen.update(item["link"] for item in batch_items)
     SEEN_FILE.write_text(json.dumps(sorted(seen), indent=2) + "\n", encoding="utf-8")
+    print(f"Summary: model={used_model} | processed={len(batch_items)} | {status_note}", flush=True)
 
 
 if __name__ == "__main__":

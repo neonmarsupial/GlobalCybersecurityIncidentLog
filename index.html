@@ -65,14 +65,6 @@
     color: var(--text);
   }
 
-  .masthead-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
-
   button.ctrl,
   a.donate-link {
     appearance: none;
@@ -123,7 +115,7 @@
   }
 
   .donate-copy {
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     color: var(--text-muted);
   }
 
@@ -390,10 +382,7 @@
   <div class="app">
     <header class="masthead">
       <h1>Global Cybersecurity Incident Log</h1>
-      <div class="masthead-actions">
-        <button type="button" class="ctrl" id="toggle-all" aria-pressed="false">Expand/Collapse</button>
-        <a href="index.html" class="donate-link">Donate</a>
-      </div>
+      <button type="button" class="ctrl" id="toggle-all" aria-pressed="false">Expand/Collapse</button>
     </header>
 
     <h2 class="section-heading">September 2026</h2>
@@ -417,6 +406,7 @@
           <span class="btc-label">BTC Address:</span>
           <code class="btc-address" id="btc-address">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code>
           <button type="button" class="copy-btn" id="copy-btc">Copy</button>
+          <a href="index.html" class="donate-link">Donate</a>
         </div>
       </div>
     </footer>

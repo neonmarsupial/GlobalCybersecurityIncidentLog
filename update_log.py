@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import json
 import os
 import random
@@ -58,16 +59,35 @@ def parse_force_days() -> set[int]:
 def matches_force_day(item: dict, force_days: set[int]) -> bool:
     if not force_days:
         return False
+
     pub_date = (item.get("pubDate") or "").strip()
     if not pub_date:
         return False
-    # Match day-of-month in RSS pubDate strings like "Tue, 15 Dec 2026 ..." or "2026-12-15"
-    m_rfc = re.search(r"\b(\d{1,2})\s+Dec\b", pub_date, flags=re.IGNORECASE)
-    if m_rfc and int(m_rfc.group(1)) in force_days:
+
+    # 1. Parse standard RFC-2822 / ISO dates into UTC and check Dec 2026 day
+    try:
+        dt = parsedate_to_datetime(pub_date)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        dt_utc = dt.astimezone(timezone.utc)
+        if dt_utc.year == 2026 and dt_utc.month == 12 and dt_utc.day in force_days:
+            return True
+    except Exception:
+        pass
+
+    # 2. Fallback patterns for "17 Dec 2026", "Dec 17, 2026", or "2026-12-17"
+    m_dmy = re.search(r"\b(\d{1,2})\s+Dec(?:ember)?(?:\s+2026)?\b", pub_date, flags=re.IGNORECASE)
+    if m_dmy and int(m_dmy.group(1)) in force_days:
         return True
+
+    m_mdy = re.search(r"\bDec(?:ember)?\s+(\d{1,2})(?:,\s*2026)?\b", pub_date, flags=re.IGNORECASE)
+    if m_mdy and int(m_mdy.group(1)) in force_days:
+        return True
+
     m_iso = re.search(r"\b2026-12-(\d{2})\b", pub_date)
     if m_iso and int(m_iso.group(1)) in force_days:
         return True
+
     return False
 
 
@@ -208,7 +228,6 @@ def insert_december_events(html_text: str, new_incidents: list[dict], batch_date
         if not title:
             continue
 
-        # Avoid duplicating an event already present in decEvents under the same title
         if title in body:
             continue
 

@@ -1125,8 +1125,22 @@
           { label: "SQ Magazine — AI Hackers Target NASA & U.S. Agencies", url: "https://sqmagazine.co.uk/ai-hackers-target-nasa-us-agencies/" }
         ]
       }
+    ],
+    17: [
+      {
+        title: "Poland’s Płock Refinery Hit by Cyberattack, IT Systems and Gas Trading Disconnected",
+        threatActor: "Unknown",
+        addedDate: "2026-12-17",
+        summary: "Polish energy group Orlen was hit by a cyberattack on Thursday, forcing its Płock refinery to disconnect from IT systems and halting gas trading on Poland's power exchange.",
+        services: "Orlen Płock refinery IT systems and Polish power exchange gas trading platform.",
+        duration: "Discovered and reported Dec 17, 2026.",
+        impact: "Refinery IT disconnected, gas trading halted; full operational impact ongoing.",
+        links: [
+          { label: "Security Affairs — Poland’s Energy Sector Faces Another Cyberattack", url: "https://securityaffairs.com/205799/security/polands-energy-sector-faces-another-cyberattack-one-year-after-dynowiper.html" },
+          { label: "AP News — Technology & Cybersecurity", url: "https://apnews.com/hub/technology" }
+        ]
+      }
     ]
-    // TODO: Paste your copied 15: [ ... ], and 16: [ ... ] blocks from Git history here.
   };
 
   function parseTimestamp(val) {
@@ -1145,7 +1159,7 @@
   }
 
   function getEventStatus(ev, nowMs) {
-    const createdMs = parseTimestamp(ev.createdAt);
+    const createdMs = parseTimestamp(ev.createdAt || ev.addedDate);
     const updatedMs = parseTimestamp(ev.updatedAt);
 
     if (createdMs && nowMs - createdMs >= 0 && nowMs - createdMs < TWENTY_FOUR_HOURS_MS) {
@@ -1184,7 +1198,7 @@
 
   function makeEventNode(ev, nowMs) {
     const status = getEventStatus(ev, nowMs);
-    const createdMs = parseTimestamp(ev.createdAt);
+    const createdMs = parseTimestamp(ev.createdAt || ev.addedDate);
     const updatedMs = parseTimestamp(ev.updatedAt);
 
     const item = document.createElement("div");
@@ -1244,7 +1258,7 @@
     p.textContent = ev.summary;
     details.appendChild(p);
 
-    const actorValue = ev.actor && String(ev.actor).trim() ? ev.actor : "Unknown";
+    const actorValue = (ev.threatActor && String(ev.threatActor).trim()) ? ev.threatActor : ((ev.actor && String(ev.actor).trim()) ? ev.actor : "Unknown");
 
     const meta = document.createElement("ul");
     meta.className = "event-meta";

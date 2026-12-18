@@ -207,6 +207,14 @@ def _safe_url(url: str) -> str:
     return "#"
 
 
+def _as_text(value, default: str = "") -> str:
+    if isinstance(value, list):
+        text = ", ".join(str(x).strip() for x in value if str(x).strip())
+        return text or default
+    text = str(value or "").strip()
+    return text or default
+
+
 def insert_december_events(html_text: str, new_incidents: list[dict], batch_date: str) -> tuple[str, int]:
     dec_match = re.search(r"(const decEvents = \{)(.*?)(\n  \};)", html_text, flags=re.DOTALL)
     if not dec_match:
@@ -224,35 +232,35 @@ def insert_december_events(html_text: str, new_incidents: list[dict], batch_date
         if not isinstance(day, int) or not (1 <= day <= 31):
             continue
 
-        title = (inc.get("title") or "").strip()
+        title = _as_text(inc.get("title"))
         if not title:
             continue
 
         if title in body:
             continue
 
-        actor = (inc.get("actor") or "").strip() or "Unknown"
+        actor = _as_text(inc.get("actor"), "Unknown")
         links = []
         for lk in inc.get("links") or []:
             if isinstance(lk, dict) and lk.get("url"):
                 links.append(
                     {
-                        "label": (lk.get("label") or lk.get("url")).strip(),
+                        "label": _as_text(lk.get("label") or lk.get("url")),
                         "url": _safe_url(str(lk["url"])),
                     }
                 )
         if not links and inc.get("url"):
-            links.append({"label": inc.get("source") or "Source", "url": _safe_url(str(inc["url"]))})
+            links.append({"label": _as_text(inc.get("source"), "Source"), "url": _safe_url(str(inc["url"]))})
 
         by_day.setdefault(day, []).append(
             {
                 "title": title,
                 "actor": actor,
                 "addedOn": batch_date,
-                "summary": (inc.get("summary") or "").strip(),
-                "services": (inc.get("services") or "Not specified.").strip(),
-                "duration": (inc.get("duration") or "Not specified.").strip(),
-                "impact": (inc.get("impact") or "Not specified.").strip(),
+                "summary": _as_text(inc.get("summary")),
+                "services": _as_text(inc.get("services"), "Not specified."),
+                "duration": _as_text(inc.get("duration"), "Not specified."),
+                "impact": _as_text(inc.get("impact"), "Not specified."),
                 "links": links[:2],
             }
         )
@@ -316,13 +324,13 @@ def main() -> None:
         "Extract ONLY genuine, notable cybersecurity incidents, breaches, attacks, or actively "
         "exploited vulnerabilities from these feed items. Return ONLY a valid JSON array "
         "(no markdown fences, no commentary). Each object must have:\n"
-        '- "title": concise incident title\n'
+        '- "title": concise incident title (string)\n'
         '- "december_day": integer 1-31 if the incident occurred/was reported in December 2026, else null\n'
-        '- "actor": named threat group/nation-state/extortion group if reported, or "Unknown" if unknown/unattributed\n'
-        '- "summary": 1-2 sentence summary\n'
-        '- "services": affected systems/services\n'
-        '- "duration": timeframe/duration\n'
-        '- "impact": known impact/scope\n'
+        '- "actor": named threat group/nation-state/extortion group if reported, or "Unknown" if unknown/unattributed (string)\n'
+        '- "summary": 1-2 sentence summary (string)\n'
+        '- "services": affected systems/services (string, not a list)\n'
+        '- "duration": timeframe/duration (string)\n'
+        '- "impact": known impact/scope (string)\n'
         '- "links": array of 1-2 objects with {"label": "...", "url": "..."}\n\n'
         "Feed items:\n"
         + json.dumps(batch_items, ensure_ascii=False)

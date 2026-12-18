@@ -20,15 +20,44 @@
     --detail-bg: #f0f9ff;
     --badge-bg: #dbeafe;
     --badge-text: #1e40af;
-    --new-bg: #fef3c7;
-    --new-text: #92400e;
-    --new-border: #f59e0b;
+
+    /* Category Colors */
+    --cat-zeroday-bg: #fef3c7;
+    --cat-zeroday-text: #92400e;
+    --cat-zeroday-border: #f59e0b;
+
+    --cat-breach-bg: #e0f2fe;
+    --cat-breach-text: #075985;
+    --cat-breach-border: #38bdf8;
+
+    --cat-disruption-bg: #ede9fe;
+    --cat-disruption-text: #5b21b6;
+    --cat-disruption-border: #a78bfa;
+
+    --cat-advisory-bg: #e2e8f0;
+    --cat-advisory-text: #334155;
+    --cat-advisory-border: #94a3b8;
+
     --cat-ai-bg: #fae8ff;
     --cat-ai-text: #86198f;
     --cat-ai-border: #d946ef;
+
+    --new-bg: #fef3c7;
+    --new-text: #92400e;
+    --new-border: #f59e0b;
+
+    --updated-bg: #dcfce7;
+    --updated-text: #166534;
+    --updated-border: #22c55e;
+
+    --unverified-bg: #e2e8f0;
+    --unverified-text: #475569;
+    --unverified-border: #94a3b8;
   }
 
-  * { box-sizing: border-box; }
+  * {
+    box-sizing: border-box;
+  }
 
   html, body {
     margin: 0;
@@ -39,7 +68,11 @@
     line-height: 1.35;
   }
 
-  .app { max-width: 1440px; margin: 0 auto; padding: 12px 14px 28px; }
+  .app {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 14px 28px;
+  }
 
   .masthead {
     display: flex;
@@ -55,9 +88,20 @@
     text-align: center;
   }
 
-  .masthead h1 { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--text); }
+  .masthead h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+  }
 
-  .controls-row, .legend-bar {
+  .last-updated {
+    margin: -4px 0 0;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .controls-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -65,12 +109,8 @@
     gap: 8px;
   }
 
-  button.ctrl, a.donate-link, button.legend-btn {
+  button.ctrl {
     appearance: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
     border: 1px solid var(--accent-border);
     background: var(--accent-bg);
     color: var(--accent-dark);
@@ -82,17 +122,203 @@
     transition: background 0.12s ease;
   }
 
-  button.ctrl:hover, a.donate-link:hover, button.legend-btn:hover { background: #bae6fd; }
+  button.ctrl:hover {
+    background: #bae6fd;
+  }
 
-  button.ctrl[aria-pressed="true"], button.legend-btn[aria-pressed="true"] {
-    outline: 2px solid var(--accent-dark);
-    outline-offset: 1px;
+  button.ctrl[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent-dark);
+    color: #ffffff;
+  }
+
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 4px;
+  }
+
+  .legend-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-right: 2px;
+  }
+
+  .legend-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    opacity: 0.92;
+    transition: transform 0.1s ease, box-shadow 0.12s ease;
+  }
+
+  .legend-btn:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+
+  .legend-btn[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px #0f172a;
+    opacity: 1;
+  }
+
+  .cat-pill {
+    display: inline-block;
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    flex-shrink: 0;
+  }
+
+  .cat-zeroday {
+    background: var(--cat-zeroday-bg);
+    color: var(--cat-zeroday-text);
+    border-color: var(--cat-zeroday-border);
+  }
+
+  .cat-breach {
+    background: var(--cat-breach-bg);
+    color: var(--cat-breach-text);
+    border-color: var(--cat-breach-border);
+  }
+
+  .cat-disruption {
+    background: var(--cat-disruption-bg);
+    color: var(--cat-disruption-text);
+    border-color: var(--cat-disruption-border);
+  }
+
+  .cat-advisory {
+    background: var(--cat-advisory-bg);
+    color: var(--cat-advisory-text);
+    border-color: var(--cat-advisory-border);
   }
 
   .cat-ai {
     background: var(--cat-ai-bg);
     color: var(--cat-ai-text);
     border-color: var(--cat-ai-border);
+  }
+
+  .unverified-pill {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--unverified-bg);
+    color: var(--unverified-text);
+    border: 1px solid var(--unverified-border);
+    flex-shrink: 0;
+  }
+
+  .breaking-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+
+  .breaking-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .breaking-header h2 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+
+  .breaking-sub {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .breaking-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 8px;
+  }
+
+  .breaking-card {
+    appearance: none;
+    text-align: left;
+    background: var(--surface-muted);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+
+  .breaking-card:hover {
+    border-color: var(--accent);
+    background: var(--detail-bg);
+  }
+
+  .breaking-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .breaking-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .breaking-date {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .breaking-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.25;
+  }
+
+  .breaking-impact {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    line-height: 1.28;
   }
 
   .section-heading {
@@ -112,8 +338,21 @@
     align-items: start;
   }
 
-  .day-box { background: var(--surface); border: 1px solid var(--accent-border); border-radius: 7px; overflow: hidden; }
-  .day-box.has-new { border-color: var(--new-border); }
+  .day-box {
+    background: var(--surface);
+    border: 1px solid var(--accent-border);
+    border-radius: 7px;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .day-box.has-new {
+    border-color: var(--new-border);
+  }
+
+  .day-box.has-updated:not(.has-new) {
+    border-color: var(--updated-border);
+  }
 
   .day-toggle {
     appearance: none;
@@ -125,47 +364,124 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    padding: 4px 8px;
-    min-height: 26px;
+    padding: 5px 8px;
+    min-height: 38px;
     text-align: left;
     font-size: 0.77rem;
     font-weight: 700;
     cursor: pointer;
+    transition: background 0.12s ease;
   }
 
-  .day-toggle:hover { background: var(--accent-bg); }
-  .day-label-wrap { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+  .day-toggle:hover {
+    background: var(--accent-bg);
+  }
+
+  .day-label-wrap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
 
   .count-pill {
-    font-size: 0.66rem;
+    display: inline-block;
+    font-size: 0.68rem;
     font-weight: 700;
-    padding: 1px 5px;
+    line-height: 1.3;
+    padding: 3px 8px;
     border-radius: 999px;
     background: var(--badge-bg);
     color: var(--badge-text);
+    flex-shrink: 0;
   }
 
-  .new-pill, .cat-pill {
-    font-size: 0.62rem;
+  .new-pill {
+    display: inline-block;
+    font-size: 0.64rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.03em;
-    padding: 1px 5px;
+    line-height: 1.3;
+    padding: 3px 8px;
     border-radius: 999px;
-    border: 1px solid transparent;
+    background: var(--new-bg);
+    color: var(--new-text);
+    border: 1px solid var(--new-border);
+    flex-shrink: 0;
   }
 
-  .new-pill { background: var(--new-bg); color: var(--new-text); border-color: var(--new-border); }
-  .cat-pill.cat-ai { background: var(--cat-ai-bg); color: var(--cat-ai-text); border-color: var(--cat-ai-border); }
+  .updated-pill {
+    display: inline-block;
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--updated-bg);
+    color: var(--updated-text);
+    border: 1px solid var(--updated-border);
+    flex-shrink: 0;
+  }
 
-  .chevron { width: 13px; height: 13px; color: var(--accent-dark); flex-shrink: 0; transition: transform 0.14s ease; }
-  button[aria-expanded="true"] > .chevron { transform: rotate(180deg); }
+  .chevron {
+    width: 13px;
+    height: 13px;
+    color: var(--accent-dark);
+    flex-shrink: 0;
+    transition: transform 0.14s ease;
+  }
 
-  .day-events { border-top: 1px solid var(--border-soft); padding: 4px 5px; display: flex; flex-direction: column; gap: 3px; background: var(--surface-muted); }
-  .day-events[hidden] { display: none; }
+  button[aria-expanded="true"] > .chevron {
+    transform: rotate(180deg);
+  }
 
-  .event-item { background: var(--accent-bg); border: 1px solid var(--accent-border); border-radius: 5px; overflow: hidden; }
-  .event-item.is-new { background: #fffbeb; border-color: var(--new-border); }
+  .day-events {
+    border-top: 1px solid var(--border-soft);
+    padding: 4px 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    background: var(--surface-muted);
+  }
+
+  .day-events[hidden] {
+    display: none;
+  }
+
+  .event-item {
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .event-item.cat-border-zeroday {
+    background: #fffbeb;
+    border-color: var(--cat-zeroday-border);
+  }
+
+  .event-item.cat-border-breach {
+    background: var(--cat-breach-bg);
+    border-color: var(--cat-breach-border);
+  }
+
+  .event-item.cat-border-disruption {
+    background: #f5f3ff;
+    border-color: var(--cat-disruption-border);
+  }
+
+  .event-item.cat-border-advisory {
+    background: #f1f5f9;
+    border-color: var(--cat-advisory-border);
+  }
+
+  .event-item.highlight-jump {
+    box-shadow: 0 0 0 2px #0f172a;
+  }
 
   .event-toggle {
     appearance: none;
@@ -173,7 +489,7 @@
     border: 0;
     background: transparent;
     color: var(--text);
-    padding: 3px 6px;
+    padding: 6px 6px;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -185,70 +501,231 @@
     cursor: pointer;
   }
 
-  .event-title-wrap { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .event-toggle:hover {
+    background: rgba(15, 23, 42, 0.05);
+  }
 
-  .event-summary { background: var(--detail-bg); border-top: 1px solid var(--accent-border); padding: 5px 7px; font-size: 0.7rem; line-height: 1.32; }
-  .event-summary[hidden] { display: none; }
-  .event-summary p { margin: 0 0 4px; }
-  .event-meta { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
-  .event-meta li strong { color: var(--accent-dark); }
+  .event-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
 
-  .reading-links { margin-top: 5px; padding-top: 4px; border-top: 1px dashed var(--accent-border); display: flex; flex-direction: column; gap: 2px; }
-  .reading-links a { color: var(--accent-dark); text-decoration: underline; word-break: break-word; }
+  .event-summary {
+    background: var(--detail-bg);
+    border-top: 1px solid var(--border-soft);
+    padding: 5px 7px;
+    font-size: 0.7rem;
+    line-height: 1.32;
+    color: var(--text);
+  }
 
-  .page-footer { margin-top: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; text-align: center; }
-  .donate-box { max-width: 680px; margin: 0 auto; background: var(--surface-muted); border: 1px solid var(--border-soft); border-radius: 8px; padding: 10px 12px; font-size: 0.76rem; }
-  .btc-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
-  code.btc-address { background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 4px 8px; font-size: 0.72rem; word-break: break-all; }
-  button.copy-btn { appearance: none; border: 1px solid var(--border); background: var(--surface); font-size: 0.7rem; font-weight: 600; padding: 4px 9px; border-radius: 5px; cursor: pointer; }
+  .event-summary[hidden] {
+    display: none;
+  }
 
-  @media (max-width: 900px) { .compact-grid { grid-template-columns: 1fr; gap: 5px; } }
+  .event-summary p {
+    margin: 0 0 4px;
+  }
+
+  .event-meta {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .event-meta li strong {
+    color: var(--accent-dark);
+  }
+
+  .reading-links {
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--accent-border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .reading-links strong {
+    color: var(--accent-dark);
+    font-size: 0.68rem;
+  }
+
+  .reading-links a {
+    color: var(--accent-dark);
+    text-decoration: underline;
+    word-break: break-word;
+  }
+
+  .advisories-panel {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .advisories-panel[hidden] {
+    display: none;
+  }
+
+  .advisories-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .donate-box {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+
+  .donate-box h2 {
+    margin: 0 0 4px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .donate-box p {
+    margin: 0 0 10px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .btc-row {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    max-width: 100%;
+  }
+
+  .btc-address {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.76rem;
+    color: var(--text);
+    word-break: break-all;
+  }
+
+  .donate-link {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--accent);
+    border: 1px solid var(--accent-dark);
+    padding: 6px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  .donate-link:hover {
+    background: var(--accent-dark);
+  }
+
+  .visitor-ip {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .visitor-ip-text[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .compact-grid {
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+  }
 </style>
 </head>
 <body>
   <div class="app">
     <header class="masthead">
       <h1>Global Cybersecurity Incident Log</h1>
+      <p class="last-updated" id="last-updated">Last updated: Dec 18, 2026</p>
       <div class="controls-row">
         <button type="button" class="ctrl" id="toggle-all" aria-pressed="false">Expand/Collapse</button>
-        <button type="button" class="ctrl" id="filter-new" aria-pressed="false">New Only</button>
+        <button type="button" class="ctrl" id="sort-toggle" aria-pressed="true">Sort: Newest First</button>
+        <button type="button" class="ctrl" id="new-only-toggle" aria-pressed="false">Show Only Newly Added</button>
+        <button type="button" class="ctrl" id="advisories-toggle" aria-pressed="false">Related News &amp; Advisories</button>
       </div>
-      <div class="legend-bar" aria-label="Event filters">
-        <button type="button" class="legend-btn cat-ai" data-filter="ai" aria-pressed="false">AI / Agentic</button>
+      <div class="legend-bar" aria-label="Incident category legend and filter">
+        <span class="legend-label">Legend (click to filter):</span>
+        <button type="button" class="legend-btn cat-zeroday" data-cat="zeroday" aria-pressed="false">Zero-Day / KEV</button>
+        <button type="button" class="legend-btn cat-breach" data-cat="breach" aria-pressed="false">Breach / Leak</button>
+        <button type="button" class="legend-btn cat-disruption" data-cat="disruption" aria-pressed="false">Disruption / Outage</button>
+        <button type="button" class="legend-btn cat-advisory" data-cat="advisory" aria-pressed="false">Advisory / Other</button>
+        <button type="button" class="legend-btn cat-ai" id="ai-filter-toggle" aria-pressed="false">AI / Agentic</button>
       </div>
     </header>
 
-    <h2 class="section-heading">September 2026</h2>
-    <section class="compact-grid" id="september-schedule"></section>
+    <section class="breaking-panel" aria-label="Highlights">
+      <div class="breaking-header">
+        <h2>Highlights</h2>
+        <span class="breaking-sub">Top incidents scored by scale, repeat mentions, exploitation signals &amp; recency</span>
+      </div>
+      <div class="breaking-grid" id="breaking-grid"></div>
+    </section>
 
-    <h2 class="section-heading">October 2026</h2>
-    <section class="compact-grid" id="october-schedule"></section>
+    <main id="months-container"></main>
 
-    <h2 class="section-heading">November 2026</h2>
-    <section class="compact-grid" id="november-schedule"></section>
+    <section class="advisories-panel" id="advisories-panel" aria-label="Related News and Advisories">
+      <div class="breaking-header">
+        <h2>Related News &amp; Advisories</h2>
+        <span class="breaking-sub">Non-breach advisories, sanctions, and preventive cutoffs</span>
+      </div>
+      <div class="advisories-list" id="advisories-list"></div>
+    </section>
 
-    <h2 class="section-heading">December 2026</h2>
-    <section class="compact-grid" id="december-grid"></section>
-
-    <footer class="page-footer">
-      <div class="donate-box" id="donate-support">
-        <p class="donate-copy">Support ongoing tracking and site upkeep with a Bitcoin donation.</p>
-        <div class="btc-row">
-          <span class="btc-label">BTC Address:</span>
-          <code class="btc-address" id="btc-address">bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3</code>
-          <button type="button" class="copy-btn" id="copy-btc">Copy</button>
-          <a href="bitcoin:bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3" class="donate-link">Donate</a>
-        </div>
+    <footer class="donate-box">
+      <h2>Enjoying our work?</h2>
+      <p>Support ongoing updates and hosting by sending Bitcoin to the wallet address below.</p>
+      <div class="btc-row">
+        <span class="btc-address" id="btc-addr">bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3</span>
+        <button type="button" class="ctrl" id="copy-btc">Copy</button>
+      </div>
+      <div>
+        <a href="bitcoin:bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3" class="donate-link">Donate</a>
+      </div>
+      <div class="visitor-ip">
+        <span class="visitor-ip-label">Your IP:</span>
+        <span class="visitor-ip-text" id="ip-details" hidden>
+          <strong id="ip-val">Checking...</strong> <span id="ip-loc"></span>
+        </span>
+        <span id="ip-hidden-note">Hidden for privacy</span>
+        <button type="button" class="ctrl" id="toggle-ip" aria-expanded="false">Show My IP</button>
       </div>
     </footer>
   </div>
 
 <script>
   const LATEST_BATCH_DATE = "2026-12-18";
-  const defaultLinks = [
-    { label: "CISA Known Exploited Vulnerabilities Catalog", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" },
-    { label: "AP News — Technology & Cybersecurity", url: "https://apnews.com/hub/technology" }
-  ];
 
   const septemberDates = [
     {
@@ -258,7 +735,6 @@
           title: "Citrix NetScaler & Oracle PeopleSoft Exploitation",
           actor: "Unknown",
           isNew: false,
-          ai: false,
           summary: "Active exploitation targeted internet-facing Oracle PeopleSoft instances and Citrix NetScaler appliances, prompting follow-up CISA alerts for CVE-2026-88779 and CVE-2026-107406.",
           services: "Oracle PeopleSoft portals and Citrix NetScaler edge appliances.",
           duration: "Disclosed Sep 25–27; follow-up alerts extended into early October 2026.",
@@ -275,8 +751,8 @@
         {
           title: "Amadeus Airline Reservations Breach (Cathay Pacific, Japan Airlines, Asiana Airlines)",
           actor: "Unknown",
+          verified: false,
           isNew: false,
-          ai: false,
           summary: "Social-media and hacker-forum reports tracked unauthorized access impacting reservations data tied to Amadeus-hosted carriers.",
           services: "Airline reservation and passenger booking records across multiple carriers.",
           duration: "Reported in October 2026; exact dwell window not publicly confirmed.",
@@ -291,7 +767,6 @@
           title: "ConnectWise Cloud Backup Intrusion",
           actor: "Unknown",
           isNew: false,
-          ai: false,
           summary: "ConnectWise disclosed a state-linked intrusion impacting its Cloud Backup environment without attributing it to a named threat group.",
           services: "ConnectWise Cloud Backup platform.",
           duration: "Disclosed Oct 16, 2026; full intrusion window not publicly specified.",
@@ -307,7 +782,7 @@
           actor: "Unknown",
           isNew: false,
           ai: true,
-          ai_notes: "Supply-chain compromise of open-source AI proxy library.",
+          ai_notes: "Supply-chain compromise affecting open-source AI proxy library.",
           summary: "The open-source AI proxy library LiteLLM suffered a supply-chain compromise affecting downstream developers and AI deployments.",
           services: "LiteLLM package distribution and AI gateway integrations.",
           duration: "Identified Oct 21, 2026 until package remediation.",
@@ -322,7 +797,6 @@
           title: "Binance $6.3B Heist",
           actor: "TraderTraitor / Lazarus Group (attributed by FBI & TRM Labs)",
           isNew: false,
-          ai: false,
           summary: "Following months of social engineering and zero-day malware aimed at engineers, attackers executed the largest crypto theft on record; the FBI attributed it to TraderTraitor.",
           services: "Binance hot/signing infrastructure and cryptocurrency transfer pipelines.",
           duration: "Months of pre-compromise access culminating in the Oct 29, 2026 theft.",
@@ -333,7 +807,7 @@
           actor: "Unknown",
           isNew: false,
           ai: true,
-          ai_notes: "Vendor-key pivot affecting AI code editor environment.",
+          ai_notes: "Vendor-key pivot impacting AI code editor Cursor.",
           summary: "AI code editor Cursor opened an investigation after an attacker pivoted using an access key issued to vendor Fireworks.",
           services: "Cursor vendor integration and Fireworks-issued API credentials.",
           duration: "Investigation began Oct 29, 2026; exact exposure window undisclosed.",
@@ -350,8 +824,8 @@
         {
           title: "Canadian Government Cyberattack",
           actor: "Unknown",
+          verified: false,
           isNew: false,
-          ai: false,
           summary: "Reports circulated on security forums and social media detailing a cyberattack targeting Canadian government systems.",
           services: "Government online systems and internal networks (specific ministries unconfirmed).",
           duration: "Reported in November 2026; outage length not publicly confirmed.",
@@ -366,11 +840,10 @@
           title: "Optimizely Web Experimentation CDN Injection",
           actor: "Unknown",
           isNew: false,
-          ai: false,
           summary: "Attackers abused an account signup-flow flaw to inject malicious JavaScript (projectJS) into snippets served directly from cdn.optimizely.com.",
-          services: "Optimizely Web Experimentation CDN snippets.",
+          services: "Optimizely Web Experimentation CDN snippets (with related tampering on Kissmetrics, StorifyMe, and minute-ly).",
           duration: "Roughly 16–19 hours on Nov 16 (related scripts traced back to Nov 13).",
-          impact: "At least 178 organizations across banking, airlines, telecoms, and media."
+          impact: "At least 178 organizations (<5% of Optimizely's base) across banking, airlines, telecoms, and media."
         }
       ]
     },
@@ -381,7 +854,6 @@
           title: "College Board Unauthorized Account Activity",
           actor: "Unknown",
           isNew: false,
-          ai: false,
           summary: "Unauthorized activity forced session sign-outs, password resets, and temporary outages, with no evidence reported of improper access to test scores.",
           services: "User accounts, account creation, and CSS Profile.",
           duration: "Nov 27 through Dec 11, 2026 (~2 weeks until full restoration).",
@@ -407,42 +879,477 @@
     }
   ];
 
+  // Active December 2026 dates only; empty dates are skipped automatically.
   const decEvents = {
-    16: [
-        {"title": "AI-powered attack reportedly breached US Justice Department exploiting NemesIIS flaw", "actor": "Unknown (AI-powered hackers)", "isNew": true, "ai": true, "addedOn": "2026-12-18", "summary": "The US Department of Justice was reportedly breached by AI-powered hackers exploiting the Microsoft IIS vulnerability NemesIIS (CVE-2026-142748).", "services": "US Department of Justice systems, Microsoft IIS", "duration": "December 2026", "impact": "Unauthorized access to US DOJ system.", "links": [{"label": "Security Affairs", "url": "https://securityaffairs.com/205755/hacking/ai-powered-attack-reportedly-breached-us-justice-department-exploiting-nemesiis-flaw/"}], "ai_notes": "Attack executed using AI-powered automation targeting Microsoft IIS vulnerability."}
+    3: [
+      {
+        title: "DoorDash Data Breach",
+        actor: "The Cabal (claimed in early December reporting; unconfirmed)",
+        verified: false,
+        isNew: false,
+        summary: "Social-media and security-tracker reports flagged a DoorDash breach disclosed in early December.",
+        services: "DoorDash account and platform data systems.",
+        duration: "Surfaced Dec 3, 2026; exact access window not publicly specified.",
+        impact: "Consumer/platform scope; exact record tally not confirmed."
+      },
+      {
+        title: "Eight U.S. Banks & Credit Unions SSN Tracker Leak (incl. Northwest Bank & CIT Bank)",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Reports highlighted tracking scripts/leaks exposing Social Security numbers across eight U.S. financial institutions.",
+        services: "Online banking and application web flows at eight U.S. banks and credit unions.",
+        duration: "Reported Dec 3, 2026; prior exposure duration undisclosed.",
+        impact: "Eight institutions affected; total customer count not publicly released."
+      }
     ],
-    17: [
-        {"title": "Poland’s Energy Sector Faces Another Cyberattack, One Year After DynoWiper", "actor": "Unknown (State-sponsored suspected)", "isNew": true, "ai": false, "addedOn": "2026-12-18", "summary": "Polish energy group Orlen was hit by a cyberattack forcing its Płock refinery to disconnect from IT systems and halting gas trading on the power exchange.", "services": "Orlen Płock refinery IT systems and gas trading exchange", "duration": "December 2026", "impact": "Refinery IT disconnection and suspension of gas trading.", "links": [{"label": "Security Affairs", "url": "https://securityaffairs.com/205799/security/polands-energy-sector-faces-another-cyberattack-one-year-after-dynowiper.html"}]},
-        {"title": "Redis suffers security breach exposing customer database backups", "actor": "Unknown", "isNew": true, "ai": false, "addedOn": "2026-12-18", "summary": "Redis disclosed a security incident where attackers gained unauthorized access to development and software release infrastructure, pushing malicious workflows.", "services": "Redis development and release infrastructure", "duration": "December 2026", "impact": "Exposed customer database backups and compromised software repositories.", "links": [{"label": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/"}]},
-        {"title": "Booking.com warns of third-party breach exposing ID verification data", "actor": "Unknown", "isNew": true, "ai": false, "addedOn": "2026-12-18", "summary": "Booking.com warned about a data breach at a third-party identity verification service provider exposing sensitive personal and identification document data.", "services": "Third-party ID verification service", "duration": "December 2026", "impact": "Exposure of sensitive identification documents and personal information.", "links": [{"label": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/"}]}
+    4: [
+      {
+        title: "Woolworths Group Database Breach",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Woolworths disclosed unauthorized access to a customer database, with sample records later reported online.",
+        services: "Woolworths customer and Everyday Rewards database.",
+        duration: "Disclosed Dec 4, 2026; prior dwell time undisclosed.",
+        impact: "Up to 14 million customer and Everyday Rewards records."
+      },
+      {
+        title: "Australia Post Customer & Employee Breach",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Disclosed alongside the early-December Australian breach wave, exposing customer and workforce records.",
+        services: "Australia Post customer and HR/employee data repositories.",
+        duration: "Early December 2026 disclosure; updated count reported Dec 9, 2026.",
+        impact: "Roughly 5 million customers and 335,000 current and former employees (~5.3 million total).",
+        links: [
+          { label: "Security Affairs — Australia Post Data Breach", url: "https://securityaffairs.com/205106/data-breach/5-3-million-people-affected-by-australia-post-data-breach.html" }
+        ]
+      }
     ],
-    18: [
-        {"title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft", "actor": "Unknown", "isNew": true, "ai": true, "addedOn": "2026-12-18", "summary": "Critical flaws in LiteLLM proxy allow callers with valid keys to take full administrative control and steal AI provider API keys and master keys.", "services": "LiteLLM Proxy AI gateway", "duration": "Ongoing", "impact": "Full administrative gateway takeover and theft of AI provider secrets.", "links": [{"label": "The Hacker News", "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"}], "ai_notes": "Targeted AI gateway proxy software holding AI provider API keys and master keys."},
-        {"title": "Second Anthropic-Found Drupal Flaw Comes Under Attack", "actor": "Unknown", "isNew": true, "ai": true, "addedOn": "2026-12-18", "summary": "CVE-2026-154269, an Anthropic-discovered flaw allowing unauthenticated data access through Drupal's JSON:API module, is actively exploited.", "services": "Drupal JSON:API module", "duration": "Ongoing", "impact": "Unauthenticated reading of restricted data.", "links": [{"label": "SecurityWeek", "url": "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/"}], "ai_notes": "Vulnerability identified using AI tooling by Anthropic."},
-        {"title": "Critical Ping Identity Vulnerability Exploited in Attacks", "actor": "Unknown", "isNew": true, "ai": false, "addedOn": "2026-12-18", "summary": "An improper validation vulnerability in default, unhardened self-hosted PingAM installations (CVE-2026-133146) is actively exploited to gain elevated access.", "services": "Ping Identity PingAM", "duration": "Ongoing", "impact": "Elevated access and unauthorized administrative capabilities.", "links": [{"label": "SecurityWeek", "url": "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/"}]},
-        {"title": "Microsoft Security Scan Triggered Major Azure Outage", "actor": "Microsoft (Internal Scan)", "isNew": true, "ai": false, "addedOn": "2026-12-18", "summary": "An internal security scan triggered a dormant Host Agent bug, knocking Azure Storage servers offline across multiple regions.", "services": "Azure Storage / Host Agent", "duration": "December 2026", "impact": "Multi-region Azure Storage server outages.", "links": [{"label": "SecurityWeek", "url": "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/"}]},
-        {"title": "1Password links November security breach to fake job interview", "actor": "Unknown", "isNew": true, "ai": false, "addedOn": "2026-12-18", "summary": "1Password disclosed that a November customer data breach originated from a developer's personal computer being infected with malware during a fake job interview.", "services": "1Password developer infrastructure", "duration": "November 2026", "impact": "Customer data theft following developer machine compromise.", "links": [{"label": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/"}]},
-        {"title": "SonicWall warns of critical SMA1000 flaw targeted in attacks", "actor": "Unknown", "isNew": true, "ai": false, "addedOn": "2026-12-18", "summary": "SonicWall warned that attackers are targeting a critical SMA1000 authentication bypass vulnerability allowing config reading and OS takeover.", "services": "SonicWall SMA1000", "duration": "Ongoing", "impact": "Appliance configuration exposure and operating system takeover.", "links": [{"label": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/"}]},
-        {"title": "Deloitte data breach exposed info of nearly 390,000 employees", "actor": "Unknown", "isNew": true, "ai": false, "addedOn": "2026-12-18", "summary": "Deloitte revealed that attackers stole payroll data belonging to nearly 390,000 employees in a September hack.", "services": "Internal payroll systems", "duration": "September 2026 (Disclosed Dec 2026)", "impact": "Payroll data exposure for ~390,000 employees.", "links": [{"label": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/"}]},
-        {"title": "New Barracuda ESG vulnerability exploited in zero-day attacks", "actor": "Unknown", "isNew": true, "ai": false, "addedOn": "2026-12-18", "summary": "Barracuda Networks released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection and root access zero-day attacks.", "services": "Barracuda Email Security Gateway (ESG)", "duration": "Ongoing", "impact": "Root access, log deletion, and persistent file placement on appliances.", "links": [{"label": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/"}]}
+    5: [
+      {
+        title: "HashiCorp CI Pipeline Breach",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Two compromised GitHub bot accounts pushed secret-stealing code into HashiCorp repositories; no signing-key or self-managed release tampering was found.",
+        services: "12 GitHub repositories, pulling credentials from at least 6 (incl. Vault, Packer, and AWS/Google/Azure Terraform providers).",
+        duration: "Detected Dec 5, 2026 during CI runs prior to containment.",
+        impact: "CI/provider secrets exposed across at least 6 major repositories."
+      }
+    ],
+    6: [
+      {
+        title: "Microsoft Exchange OWA Zero-Day (CVE-2026-145693) & NemesIIS (CVE-2026-142748)",
+        actor: "Unknown",
+        isNew: false,
+        ai: true,
+        ai_notes: "Attackers later used the ARTEX AI framework.",
+        summary: "An exploited OWA XSS zero-day (no permanent patch yet; EEMS/EOMT CSP mitigation skips IE and Edge IE mode) emerged alongside rapid NemesIIS IIS exploitation stealing persistent ASP.NET machineKeys, with attackers later using the ARTEX AI framework.",
+        services: "On-premises Exchange Server SE (plus EOL 2016/2019; Exchange Online unaffected) and IIS hosts.",
+        duration: "Disclosed Dec 6; patch-to-exploit under 24 hours; federal agency deadline Dec 12.",
+        impact: "More than 2,200 servers across over 2,000 organizations.",
+        links: [
+          { label: "SecurityWeek — Exploitation of NemesIIS Surges", url: "https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/" },
+          { label: "Help Net Security — NemesIIS Exploitation (CVE-2026-142748)", url: "https://www.helpnetsecurity.com/2026/12/10/nemesiis-cve-2026-142748-exploitation/" }
+        ]
+      }
+    ],
+    7: [
+      {
+        title: "LG Energy Solution Cyberattack",
+        actor: "Unknown",
+        verified: false,
+        isNew: false,
+        summary: "Threat-tracker posts on X and Reddit reported a cyberattack targeting battery manufacturer LG Energy Solution.",
+        services: "Corporate IT systems at LG Energy Solution.",
+        duration: "Reported Dec 7, 2026; restoration timeline undisclosed.",
+        impact: "Enterprise scope; data volume and victim count not publicly confirmed."
+      }
+    ],
+    8: [
+      {
+        title: "NRG Customer Data Theft",
+        actor: "Unknown",
+        verified: false,
+        isNew: false,
+        summary: "Posts circulating on breach trackers reported theft of customer data tied to energy provider NRG.",
+        services: "NRG customer account data systems.",
+        duration: "Reported Dec 8, 2026; dwell window undisclosed.",
+        impact: "Customer records targeted; verified record count not released."
+      },
+      {
+        title: "Roche Suspected Data Breach (Inception Claim)",
+        actor: "Inception",
+        verified: false,
+        isNew: false,
+        summary: "Extortion group Inception listed suspected breached data tied to pharmaceutical company Roche.",
+        services: "Alleged internal corporate files at Roche.",
+        duration: "Claim surfaced Dec 8, 2026; unverified dwell window.",
+        impact: "Claimed breach; exact file size and authenticity unconfirmed."
+      }
+    ],
+    9: [
+      {
+        title: "HashiCorp HCP Terraform Unauthorized Access",
+        actor: "Unknown",
+        isNew: false,
+        summary: "HashiCorp suspended HCP Terraform after detecting separate unauthorized access distinct from the Dec 5 GitHub bot incident.",
+        services: "HCP Terraform managed cloud platform.",
+        duration: "Suspended Dec 9, 2026 pending containment and hardening.",
+        impact: "Subset of HCP Terraform cloud customers.",
+        links: [
+          { label: "Help Net Security — HCP Terraform Breached", url: "https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/" },
+          { label: "SecurityWeek — HashiCorp Restricts Releases", url: "https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/" }
+        ]
+      },
+      {
+        title: "Hargreaves Lansdown Client Data Breach",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Intruders stole names, birth dates, National Insurance numbers, contact details, and holdings balances; funds, passwords, and bank details were not taken.",
+        services: "Hargreaves Lansdown UK investment client database.",
+        duration: "Confirmed Dec 9, 2026; prior access window not specified.",
+        impact: "UK retail investment clients; exact client headcount undisclosed."
+      },
+      {
+        title: "Legends Trading Group Forum Listing",
+        actor: "Unknown",
+        verified: false,
+        isNew: false,
+        summary: "A forum listing offered alleged customer and transaction datasets tied to Legends Trading Group.",
+        services: "Alleged customer and transaction records.",
+        duration: "Posted Dec 9, 2026; unverified prior exposure window.",
+        impact: "Unverified forum claim; total record count not confirmed."
+      },
+      {
+        title: "vdbapp.com Database & Website Access Listing",
+        actor: "Unknown",
+        verified: false,
+        isNew: false,
+        summary: "Threat-forum posts advertised database and website access for vdbapp.com.",
+        services: "vdbapp.com web application and backing database.",
+        duration: "Posted Dec 9, 2026; duration of access undisclosed.",
+        impact: "Single-platform exposure; user count not publicly verified."
+      },
+      {
+        title: "National Australia Bank (NAB) Denial-of-Service Attack",
+        actor: "Unknown",
+        isNew: false,
+        summary: "A DDoS campaign disrupted online banking availability across Dec 9–10.",
+        services: "NAB customer-facing digital banking services.",
+        duration: "Intermittent disruption across Dec 9–10, 2026.",
+        impact: "Temporary customer service disruption; no confirmed data theft."
+      },
+      {
+        title: "Changi Airport Cyber Incident",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Reports across Dec 9–10 tracked a cyber incident involving Changi Airport.",
+        services: "Airport-linked digital services (core flight safety unaffected).",
+        duration: "Reported Dec 9–10, 2026; exact duration not disclosed.",
+        impact: "Limited public detail; passenger record count undisclosed."
+      },
+      {
+        title: "Akira Ransomware Infrastructure Takedown",
+        actor: "Akira",
+        isNew: false,
+        summary: "International law enforcement operation 'Dystopia' seized over 300 servers and domains associated with the Akira ransomware group, resulting in one arrest.",
+        services: "Ransomware C2 infrastructure.",
+        duration: "Disrupted December 9, 2026 (reported in coverage through Dec 15).",
+        impact: "300+ servers seized, €3 million recovered."
+      }
     ],
     10: [
+      {
+        title: "Nestlé Data Breach (Emperador & The Cabal Claims)",
+        actor: "Emperador / The Cabal",
+        isNew: false,
+        summary: "Nestlé confirmed unauthorized access to employee, consumer, and partner data after Emperador and The Cabal posted verified samples on Dec 6–7.",
+        services: "Employee, consumer, partner, and identity records (The Cabal claimed Entra ID data).",
+        duration: "Samples posted Dec 6–7; confirmed by Nestlé on Dec 10, 2026.",
+        impact: "Emperador claimed 51 GB ($80M demand); The Cabal claimed 987,400 Entra ID records.",
+        links: [
+          { label: "Security Affairs — Nestlé Confirms Data Breach", url: "https://securityaffairs.com/205204/data-breach/nestle-confirms-data-breach-after-two-hacking-groups-claim-to-have-stolen-nearly-one-million-records.html" },
+          { label: "SecurityWeek — Nestlé Confirms Access", url: "https://www.securityweek.com/nestle-confirms-hackers-accessed-employee-and-consumer-data/" }
+        ]
+      },
+      {
+        title: "Wizz Air Customer Account Intrusion",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Separate from the APEXX payment breach, attackers accessed customer account email addresses and password hashes (no plaintext passwords or cards).",
+        services: "Wizz Air customer account database.",
+        duration: "Confirmed Dec 10, 2026; prior access duration undisclosed.",
+        impact: "Account count not disclosed by Wizz Air.",
+        links: [
+          { label: "Security Affairs — Wizz Air and Jet2 Confirm Breaches", url: "https://securityaffairs.com/205338/data-breach/ryanair-wasnt-alone-wizz-air-and-jet2-confirm-data-breaches.html" }
+        ]
+      },
       {
         title: "U.S. State Unemployment Systems Cyberattacks (17+ States)",
         actor: "Unknown",
         isNew: false,
         ai: true,
-        ai_notes: "AI-assisted attacks targeting state unemployment portals.",
+        ai_notes: "Coordinated AI-assisted attacks targeting state unemployment portals.",
         summary: "Reports tracked coordinated AI-assisted attacks targeting state unemployment insurance portals across the U.S.",
         services: "State unemployment filing and claimant web portals.",
         duration: "Reported Dec 10, 2026; multi-day mitigation across states.",
-        impact: "At least 17 U.S. states affected, with multiple states taking portals offline."
+        impact: "At least 17 U.S. states affected, with multiple states taking portals offline.",
+        links: [
+          { label: "SecurityWeek — AI Attacks Hit 17+ States' Unemployment Systems", url: "https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/" }
+        ]
+      },
+      {
+        title: "Czech Interior Ministry Cyberattack & Network Shutdown",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Czechia's Ministry of the Interior disconnected its network as a precaution after detecting an aggressive cyberattack, disrupting digital ID and government portals.",
+        services: "Interior Ministry network, eDoklady app, Citizen Portal, Public Administration Portal, and NIA.",
+        duration: "Detected Dec 10, 2026; phased restoration ongoing through Dec 13.",
+        impact: "Nationwide public-service disruption; officials reported no confirmed citizen data leak.",
+        links: [
+          { label: "BleepingComputer — Czech Government Shuts Down IT Systems", url: "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/" },
+          { label: "Security Affairs — Czech Interior Ministry Cyberattack", url: "https://securityaffairs.com/205379/hacking/czech-interior-ministry-shuts-down-systems-after-serious-cyberattack.html" }
+        ]
+      },
+      {
+        title: "TurnTag ICS Malware Targeting Water Utilities",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Researchers documented TurnTag ICS malware altering settings in attacks targeting exposed industrial controllers at water utilities.",
+        services: "Exposed programmable logic controllers (PLCs) at water utilities.",
+        duration: "Reported Dec 10, 2026.",
+        impact: "Targeted over 2,000 industrial controllers worldwide.",
+        links: [
+          { label: "SecurityWeek — TurnTag Hit Hundreds of PLCs", url: "https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs/" },
+          { label: "Security Affairs — TURNTAG Malware Targets US Water Utilities", url: "https://securityaffairs.com/205155/malware/turntag-malware-targets-us-water-utilities-through-exposed-industrial-controllers.html" }
+        ]
+      },
+      {
+        title: "Bunnings Customer & Supplier Database Breach",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Australian retailer Bunnings was linked to reports of unauthorized access affecting customer and supplier records.",
+        services: "Customer and supplier database systems.",
+        duration: "Reported Dec 10, 2026; dwell window undisclosed.",
+        impact: "Exact record count not publicly confirmed."
+      },
+      {
+        title: "doTERRA Data Leak Claim (Leaknet)",
+        actor: "Leaknet",
+        verified: false,
+        isNew: false,
+        summary: "Extortion group Leaknet posted a data leak claim naming essential-oils company doTERRA.",
+        services: "Alleged corporate and customer files.",
+        duration: "Posted Dec 10, 2026; unverified prior exposure window.",
+        impact: "Claimed leak; verified size and record count undisclosed."
+      },
+      {
+        title: "La Serenísima Internal Data Forum Post",
+        actor: "Unknown",
+        verified: false,
+        isNew: false,
+        summary: "A breach-forum listing offered alleged internal corporate data from dairy producer La Serenísima.",
+        services: "Alleged internal business files and records.",
+        duration: "Posted Dec 10, 2026; prior access window unknown.",
+        impact: "Unverified forum claim; file volume not confirmed."
+      }
+    ],
+    11: [
+      {
+        title: "Ryanair & Jet2 Breach (via APEXX Global)",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Payment processor APEXX Global suffered a contained intrusion exposing passenger names, contact details, and booking references (Jet2 also had 23 payment details accessed).",
+        services: "APEXX Global third-party payment processing flows used by Ryanair and Jet2.",
+        duration: "Disclosed Dec 11, 2026; Ryanair suspended APEXX processing pending resolution.",
+        impact: "~575,000 combined (~500,000 Ryanair; ~75,000 Jet2, including 23 with payment details).",
+        links: [
+          { label: "BleepingComputer — Ryanair Data Breach Impacts 500,000", url: "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/" },
+          { label: "Security Affairs — Ryanair Confirms 500,000 Exposed", url: "https://securityaffairs.com/205313/data-breach/ryanair-confirms-500000-passengers-exposed-in-breach-at-payment-firm-apexx.html" }
+        ]
+      },
+      {
+        title: "GitHub May Supply-Chain Breach Review Update (4,300 Internal Repos)",
+        actor: "Unknown",
+        isNew: false,
+        summary: "GitHub completed its review of its May supply-chain attack, confirming limited operational and business contact info supplied by some enterprise customers was exposed inside GitHub's own repositories.",
+        services: "GitHub internal operational repositories (customer-hosted repos unaffected).",
+        duration: "Review findings published Dec 10–11, 2026.",
+        impact: "Roughly 4,300 internal GitHub repositories (~500 more than initially reported).",
+        links: [
+          { label: "The Hacker News — GitHub Confirms Enterprise Data Exposure", url: "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html" },
+          { label: "BleepingComputer — GitHub Breached 4,300 Internal Repos", url: "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/" }
+        ]
+      },
+      {
+        title: "SharePoint Zero-Day Exploited Pre-Patch (Plume Castle)",
+        actor: "Plume Castle / UNC6851",
+        isNew: false,
+        summary: "Google Threat Intelligence Group and Mandiant reported suspected China-nexus cluster Plume Castle exploited a Microsoft SharePoint Server flaw two months before patching.",
+        services: "On-premises Microsoft SharePoint Server and NetScaler appliances.",
+        duration: "Multi-month espionage campaigns reported Dec 11, 2026.",
+        impact: "Targeted telecom, aerospace, and other organizations in North America and Europe.",
+        links: [
+          { label: "The Hacker News — SharePoint 0-Day Exploited Pre-Patch", url: "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html" },
+          { label: "CISA Known Exploited Vulnerabilities Catalog", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" }
+        ]
+      },
+      {
+        title: "CISA Adds Critical Vite Flaw (CVE-2026-140097) to KEV",
+        actor: "Unknown",
+        isNew: false,
+        ai: true,
+        ai_notes: "Active exploitation targeting AI and cloud credentials.",
+        summary: "CISA added Vite improper output encoding/escaping flaw CVE-2026-140097 (CVSS v4.0 9.1) to its KEV catalog after active exploitation targeting AI and cloud credentials.",
+        services: "Vite development server and vite-plus.",
+        duration: "Added to CISA KEV Dec 11, 2026 (federal due date Dec 14, 2026).",
+        impact: "Exploitation observed from over 700 source IP addresses.",
+        links: [
+          { label: "CISA Alert — CVE-2026-140097 Added to KEV", url: "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog" },
+          { label: "Security Affairs — CISA Adds Vite Flaw to KEV", url: "https://securityaffairs.com/205403/security/u-s-cisa-adds-vite-flaw-to-its-known-exploited-vulnerabilities-catalog.html" }
+        ]
+      },
+      {
+        title: "Two U.S. Cyber Command / Pentagon Networks Breach",
+        actor: "Unknown",
+        verified: false,
+        isNew: false,
+        summary: "Social-media and hacker-news posts reported intrusions affecting two defense-linked networks.",
+        services: "Reportedly two U.S. Cyber Command / Pentagon-associated networks.",
+        duration: "Circulated Dec 11, 2026; operational duration unconfirmed.",
+        impact: "High-sensitivity claim; no official record count released.",
+        links: [
+          { label: "BleepingComputer — Hackers Reportedly Breach US Cyber Command", url: "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/" },
+          { label: "Security Affairs — US Cyber Command Networks Report", url: "https://securityaffairs.com/205256/intelligence/foreign-nation-state-actors-reportedly-breaches-two-us-cyber-command-networks.html" }
+        ]
+      },
+      {
+        title: "CIA & FBI Network Breaches",
+        actor: "Unknown",
+        verified: false,
+        isNew: false,
+        summary: "Circulating X and Reddit threads claimed network intrusions involving CIA and FBI systems.",
+        services: "Alleged intelligence and law-enforcement network segments.",
+        duration: "Circulated Dec 11, 2026; unverified exposure window.",
+        impact: "Unverified claims; no official scope or record tally."
+      },
+      {
+        title: "Australian Attorney-General's Dept. Family Dispute Resolution Register Breach",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Reports identified unauthorized access involving the Family Dispute Resolution practitioner register.",
+        services: "Family Dispute Resolution Register.",
+        duration: "Reported Dec 11, 2026; dwell window not specified.",
+        impact: "Targeted national register; exact record count undisclosed."
+      },
+      {
+        title: "Queensland Parliament Website Offline (Attempted Cyberattacks)",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Queensland Parliament took its public website offline as a precaution amid attempted cyberattacks.",
+        services: "Queensland Parliament public website.",
+        duration: "Taken offline Dec 11, 2026 during defensive response.",
+        impact: "Public web availability disruption; no confirmed data theft."
+      },
+      {
+        title: "David Jones Cyberattack",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Australian department store David Jones was reported among the Dec 11 cyberattack wave.",
+        services: "Retail IT and customer-facing systems.",
+        duration: "Reported Dec 11, 2026; recovery length undisclosed.",
+        impact: "Retailer-level scope; customer record count not released."
+      },
+      {
+        title: "Samsung Electronics Reported Internal Cloud Document Leak",
+        actor: "Unknown",
+        verified: false,
+        isNew: false,
+        summary: "Online reports pointed to leaked internal cloud documents attributed to Samsung Electronics.",
+        services: "Internal cloud document storage.",
+        duration: "Reported Dec 11, 2026; prior exposure window unknown.",
+        impact: "Document count and sensitivity not officially confirmed."
+      },
+      {
+        title: "Hoa Sen University Data & System Access Listing",
+        actor: "Unknown",
+        verified: false,
+        isNew: false,
+        summary: "Forum posts advertised alleged database and system access for Hoa Sen University.",
+        services: "University web/administrative systems and student/staff records.",
+        duration: "Posted Dec 11, 2026; prior access duration unknown.",
+        impact: "Unverified forum listing; affected user count undisclosed."
+      },
+      {
+        title: "238 Compromised FortiGate Firewalls on Ransomware Staging Server",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Researchers discovered credentials/access entries for compromised FortiGate appliances staged on a ransomware server.",
+        services: "FortiGate perimeter firewall appliances across multiple organizations.",
+        duration: "Discovered Dec 11, 2026; individual dwell times varied.",
+        impact: "238 compromised FortiGate firewalls identified."
+      },
+      {
+        title: "UK Atomic Energy Authority (UKAEA) Cybersecurity Breach",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Reports disclosed a cybersecurity breach affecting the UK Atomic Energy Authority, prompting precautionary shutdowns of some Microsoft services.",
+        services: "UKAEA corporate/research IT and selected Microsoft services.",
+        duration: "Reported Dec 11, 2026; recovery ongoing.",
+        impact: "Research-agency scope; record volume not publicly confirmed."
       }
     ],
     12: [
       {
+        title: "Social Security Administration Preventive Cutoff (Not an SSA Breach)",
+        actor: "N/A (preventive cutoff by U.S. Social Security Administration)",
+        category: "advisory",
+        isNew: false,
+        summary: "Following attacks on state unemployment portals, the SSA temporarily suspended computer connections linking its systems to state unemployment insurance systems to prevent lateral pivot.",
+        services: "SSA verification links to state unemployment insurance portals (Social Security benefit payments unaffected).",
+        duration: "Announced Dec 12, 2026; no restoration timetable given.",
+        impact: "Primarily slows verification of new unemployment claims (~192,000/week nationally)."
+      },
+      {
+        title: "LOT Polish Airlines Third-Party Claims Provider Breach",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Attackers used stolen login credentials for an external claims-handling provider and downloaded data before access was cut off.",
+        services: "External claims-handling provider portal.",
+        duration: "Disclosed Dec 12, 2026; cut off after data download detected.",
+        impact: "Affected passenger count not disclosed."
+      },
+      {
+        title: "Virgin Atlantic Customer Exposure (via APEXX Global)",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Follow-on confirmation tied a small set of Virgin Atlantic bookings to the Dec 11 APEXX Global breach, with no payment data stolen.",
+        services: "APEXX Global third-party payment processing flow.",
+        duration: "Confirmed Dec 12, 2026 (same underlying APEXX incident).",
+        impact: "Roughly 100 Virgin Atlantic customers."
+      },
+      {
+        title: "Premier Inn Booking Data Access Incident",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Reports on Dec 12 flagged unauthorized access involving Premier Inn hotel booking data.",
+        services: "Hotel booking records.",
+        duration: "Reported Dec 12, 2026; dwell window undisclosed.",
+        impact: "Booking-record exposure; total guest count not disclosed."
+      },
+      {
+        title: "Gumtree Cyberattack",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Social-media and security-tracker posts reported a cyberattack affecting classifieds platform Gumtree.",
+        services: "Gumtree online classifieds platform.",
+        duration: "Reported Dec 12, 2026; disruption length undisclosed.",
+        impact: "Platform-level incident; affected user count not confirmed."
+      },
+      {
         title: "Anthropic AI Research Automation Risk Warning",
         actor: "N/A (risk advisory published by Anthropic)",
+        category: "advisory",
         isNew: false,
         ai: true,
         ai_notes: "AI safety and research automation risk advisory.",
@@ -454,43 +1361,209 @@
     ],
     13: [
       {
-        title: "AJ Bell Weekend Security Breach",
+        title: "Avant Vendor Credential Data Breach",
         actor: "Unknown",
-        isNew: true,
-        ai: false,
-        summary: "A weekend security breach hit investment platform AJ Bell, exposing data from a small number of clients.",
-        services: "AJ Bell client data systems.",
-        duration: "Occurred over the Dec 12–13, 2026 weekend.",
-        impact: "Small number of clients affected."
+        isNew: false,
+        summary: "Reports surfacing Dec 13 tracked a vendor-credential breach linked to financial platform Avant.",
+        services: "Vendor-linked credentials and associated access paths.",
+        duration: "Reported Dec 13, 2026; prior access window undisclosed.",
+        impact: "Vendor-credential scope; total affected customer count not released.",
+        links: [
+          { label: "SecurityWeek — Avant Data Breach", url: "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/" }
+        ]
       }
     ],
     14: [
       {
-        title: "Active Vite Exploitation Stealing AI Logins (CVE-2026-140097)",
-        actor: "Unknown",
-        isNew: true,
-        ai: true,
-        ai_notes: "Targets Claude and Codex login credentials.",
-        summary: "Attackers are exploiting a Vite vulnerability with malware targeting unpatched servers to steal credentials for Claude and Codex.",
-        services: "Unpatched Vite servers and stored Claude / Codex login credentials.",
-        duration: "Reported active as of Dec 14, 2026.",
-        impact: "Multi-server exposure."
-      },
-      {
         title: "UK Sanctions Russian Intelligence Unit Over Energy Grid Cyberattack",
         actor: "Russian intelligence unit",
-        isNew: true,
-        ai: false,
+        category: "advisory",
+        isNew: false,
         summary: "The UK announced sanctions against a Russian intelligence unit in response to a major cyberattack targeting an energy grid.",
         services: "Energy grid infrastructure.",
         duration: "Sanctions reported Dec 14, 2026.",
-        impact: "Major energy-grid cyberattack."
+        impact: "Major energy-grid cyberattack; specific outage figures not specified."
+      },
+      {
+        title: "Mailbird Installer Supply-Chain Compromise",
+        actor: "Unknown",
+        isNew: false,
+        summary: "The official installer and update packages for the Mailbird email client were modified to deliver malware providing unauthorized system access.",
+        services: "Mailbird software distribution.",
+        duration: "Disclosed December 14, 2026.",
+        impact: "Compromised software updates.",
+        links: [
+          { label: "BleepingComputer — Official Mailbird Installer Compromised", url: "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/" }
+        ]
+      }
+    ],
+    15: [
+      {
+        title: "Woolworths Sales Loss Following Cyberattack",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Australian retail giant Woolworths reported $180 million in sales losses following a cyberattack that forced the shutdown of online shopping operations.",
+        services: "Online retail infrastructure.",
+        duration: "Disclosed December 2026.",
+        impact: "$180 million in sales losses.",
+        links: [
+          { label: "BleepingComputer — Woolworths Reports $180M Sales Loss", url: "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/" },
+          { label: "SecurityWeek — Cyberattack Leaves Shelves Empty at Woolworths", url: "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/" }
+        ]
+      },
+      {
+        title: "Barnes & Noble Service Provider Data Breach",
+        actor: "Unknown",
+        isNew: false,
+        summary: "Barnes & Noble disclosed a data breach involving a third-party service provider that resulted in exposure of customer information.",
+        services: "Customer data via third-party service provider.",
+        duration: "Disclosed December 15, 2026.",
+        impact: "Exposure of customer records.",
+        links: [
+          { label: "BleepingComputer — Barnes & Noble Discloses Data Breach", url: "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/" }
+        ]
+      },
+      {
+        title: "Citrix NetScaler (CVE-2026-141110) Exploitation",
+        actor: "Unknown",
+        isNew: false,
+        ai: true,
+        ai_notes: "Suspected agentic threat actor exploiting critical authentication bypass.",
+        summary: "An agentic threat actor actively exploited a critical authentication bypass vulnerability (CVE-2026-141110) in Citrix NetScaler Service Virtual Machine (SVM).",
+        services: "Citrix NetScaler SVM.",
+        duration: "Active exploitation reported December 2026.",
+        impact: "Unauthorized access to restricted resources.",
+        links: [
+          { label: "The Hacker News — Suspected AI Agent Exploits Critical Flaw", url: "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" },
+          { label: "Defused Cyber — Citrix NetScaler CVE-2026-141110", url: "https://defusedcyber.com/advisories/citrix-netscaler-cve-2026-141110/" }
+        ]
+      },
+      {
+        title: "DEUTZ SerDia Supply-Chain Attack",
+        actor: "Unknown",
+        isNew: false,
+        ai: true,
+        ai_notes: "AI-assisted supply-chain attack targeting engine-diagnostic updater.",
+        summary: "A supply-chain attack targeting the SerDia engine-diagnostic software updater delivered credential-stealing malware to hundreds of organizations.",
+        services: "DEUTZ SerDia software.",
+        duration: "Disclosed December 2026.",
+        impact: "Hundreds of organizations impacted.",
+        links: [
+          { label: "SecurityWeek — Supply-Chain Attack on Engine Manufacturer", url: "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/" },
+          { label: "Security Affairs — AI-Assisted Supply-Chain Attack Hits DEUTZ Software", url: "https://securityaffairs.com/205569/ai/ai-assisted-supply-chain-attack-hits-hundreds-of-organizations-through-deutz-software.html" }
+        ]
+      },
+      {
+        title: "Vite Exploitation Stealing Credentials, Including AI Logins (CVE-2026-140097)",
+        actor: "Unknown",
+        isNew: false,
+        ai: true,
+        ai_notes: "Targets Claude and Codex AI login credentials.",
+        summary: "Attackers actively exploited an improper output encoding flaw in Vite development servers to deploy implants and steal credentials, including Claude and Codex logins, from unpatched servers.",
+        services: "Unpatched Vite development servers and stored credentials.",
+        duration: "Active exploitation reported Dec 14-15, 2026.",
+        impact: "Code execution and credential theft; total compromised host count not specified.",
+        links: [
+          { label: "Help Net Security — Vite Dev Server Vulnerability Exploited", url: "https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/" },
+          { label: "CISA — CVE-2026-140097 Added to KEV", url: "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-cve-2026-140097-kev-catalog" }
+        ]
+      }
+    ],
+    18: [
+      {
+        title: "Critical ServiceNow AI Platform Bug Exploited",
+        actor: "Unknown",
+        category: "zeroday",
+        ai: true,
+        ai_notes: "Sandbox escape vulnerability in ServiceNow AI Platform.",
+        addedOn: "2026-12-18",
+        summary: "ServiceNow patched a critical sandbox escape vulnerability (CVE-2026-138442) in its AI platform that allows unauthenticated attackers to execute arbitrary code.",
+        services: "ServiceNow AI Platform",
+        duration: "Unknown",
+        impact: "Arbitrary code execution",
+        links: [{ label: "The Hacker News", url: "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html" }]
+      },
+      {
+        title: "SonicWall SMA 1000 Authentication Bypass Exploitation",
+        actor: "Unknown",
+        category: "zeroday",
+        addedOn: "2026-12-18",
+        summary: "SonicWall issued patches for a critical authentication bypass vulnerability (CVE-2026-152654) in the SMA 1000 Series management API that is actively being exploited.",
+        services: "SonicWall SMA 1000 Series",
+        duration: "Unknown",
+        impact: "Authentication bypass",
+        links: [{ label: "The Hacker News", url: "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html" }]
+      },
+      {
+        title: "Critical VMware Vulnerabilities Discovered",
+        actor: "Unknown",
+        category: "advisory",
+        addedOn: "2026-12-18",
+        summary: "Broadcom released security updates for 13 vulnerabilities in VMware products, including four critical flaws that could lead to VM escape and arbitrary code execution.",
+        services: "VMware ESX, vCenter, Workstation, Fusion, Remote Console",
+        duration: "N/A",
+        impact: "VM escape and arbitrary code execution",
+        links: [{ label: "The Hacker News", url: "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html" }]
       }
     ]
   };
 
-  let onlyNew = false;
-  let onlyAI = false;
+  let sortOrder = "desc"; // "desc" = newest first, "asc" = oldest first
+  let newOnly = false;
+  let activeCategory = null; // null | "zeroday" | "breach" | "disruption" | "advisory"
+  let aiOnly = false;
+  let showAdvisoriesOnly = false;
+  let ipLoaded = false;
+
+  const CATEGORY_META = {
+    zeroday: { label: "Zero-Day", cls: "cat-zeroday", borderCls: "cat-border-zeroday" },
+    breach: { label: "Breach", cls: "cat-breach", borderCls: "cat-border-breach" },
+    disruption: { label: "Disruption", cls: "cat-disruption", borderCls: "cat-border-disruption" },
+    advisory: { label: "Advisory", cls: "cat-advisory", borderCls: "cat-border-advisory" }
+  };
+
+  function getEventActor(ev) {
+    const raw = ev.threatActor ?? ev.actor ?? "";
+    const text = String(raw).trim();
+    return text || "Unknown";
+  }
+
+  function getCreatedTimestamp(ev) {
+    return ev.createdAt || ev.addedAt || ev.addedDate || ev.addedOn || "";
+  }
+
+  function getUpdatedTimestamp(ev) {
+    return ev.updatedAt || "";
+  }
+
+  function isWithin24Hours(ts) {
+    if (!ts) return false;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(ts)) {
+      return ts === LATEST_BATCH_DATE;
+    }
+    const parsed = Date.parse(ts);
+    if (!Number.isNaN(parsed)) {
+      return (Date.now() - parsed) <= 24 * 60 * 60 * 1000;
+    }
+    return false;
+  }
+
+  function formatLocalTimestamp(ts) {
+    if (!ts) return "";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(ts)) {
+      const [y, m, d] = ts.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    }
+    const parsed = new Date(ts);
+    if (Number.isNaN(parsed.getTime())) return String(ts);
+    return parsed.toLocaleString(undefined, {
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit"
+    });
+  }
 
   function isAIEvent(ev) {
     if (Boolean(ev.ai) || ev.category === "ai") return true;
@@ -498,16 +1571,91 @@
     return /\b(ai|agentic|llm|artex|claude|codex|litellm|cursor)\b/.test(text);
   }
 
-  function matchesFilters(ev) {
-    if (onlyNew && !ev.isNew) return false;
-    if (onlyAI && !isAIEvent(ev)) return false;
-    return true;
+  function classifyEvent(ev) {
+    if (ev.category && CATEGORY_META[ev.category]) return ev.category;
+    const text = `${ev.title || ""} ${ev.summary || ""} ${getEventActor(ev)}`.toLowerCase();
+    if (/cve-|zero-day|0-day|\bkev\b|pre-patch|unpatched/.test(text)) return "zeroday";
+    if (/risk warning|advisory|n\/a \(/.test(text)) return "advisory";
+    if (/ransomware|ddos|denial-of-service|offline|shutdown|cutoff|disrupt|malware|turntag|compromised fortigate/.test(text)) return "disruption";
+    return "breach";
+  }
+
+  function isEventNew(ev) {
+    if (Boolean(ev.isNew)) return true;
+    return isWithin24Hours(getCreatedTimestamp(ev));
+  }
+
+  function isEventUpdated(ev) {
+    if (isEventNew(ev)) return false;
+    return isWithin24Hours(getUpdatedTimestamp(ev));
+  }
+
+  function buildAllMonths() {
+    const decDays = Object.keys(decEvents)
+      .map(Number)
+      .filter((day) => Array.isArray(decEvents[day]) && decEvents[day].length > 0)
+      .sort((a, b) => a - b)
+      .map((day) => ({
+        key: `dec-${day}`,
+        label: `Dec ${day}`,
+        monthSort: 1200 + day,
+        events: decEvents[day]
+      }));
+
+    return [
+      { id: "september", title: "September 2026", monthOrder: 9, days: septemberDates.map((d, i) => ({ ...d, key: `sep-${i}`, monthSort: 900 + i })) },
+      { id: "october", title: "October 2026", monthOrder: 10, days: octoberDates.map((d, i) => ({ ...d, key: `oct-${i}`, monthSort: 1000 + i })) },
+      { id: "november", title: "November 2026", monthOrder: 11, days: novemberDates.map((d, i) => ({ ...d, key: `nov-${i}`, monthSort: 1100 + i })) },
+      { id: "december", title: "December 2026", monthOrder: 12, days: decDays }
+    ];
+  }
+
+  function scoreBreakingEvents(months) {
+    const titleCounts = {};
+    const allItems = [];
+
+    months.forEach((m) => {
+      m.days.forEach((d) => {
+        d.events.forEach((ev) => {
+          if (classifyEvent(ev) === "advisory") return;
+          const normTitle = (ev.title || "").toLowerCase().trim();
+          if (normTitle) titleCounts[normTitle] = (titleCounts[normTitle] || 0) + 1;
+          allItems.push({
+            monthId: m.id,
+            dayKey: d.key,
+            dayLabel: d.label,
+            monthSort: d.monthSort || m.monthOrder * 100,
+            ev
+          });
+        });
+      });
+    });
+
+    return allItems
+      .map((item) => {
+        const text = `${item.ev.title || ""} ${item.ev.summary || ""} ${item.ev.impact || ""}`.toLowerCase();
+        const normTitle = (item.ev.title || "").toLowerCase().trim();
+        const cat = classifyEvent(item.ev);
+        let score = 0;
+
+        if (titleCounts[normTitle] > 1) score += 20 * (titleCounts[normTitle] - 1);
+        if (/\b\d[\d,.]*\s*(million|billion|thousand)\b|\$[\d,.]+\s*[bm]\b/i.test(text)) score += 25;
+        if (cat === "zeroday") score += 20;
+        if (cat === "disruption") score += 10;
+        if (isEventNew(item.ev)) score += 30;
+        score += (item.monthSort / 100);
+
+        return { ...item, cat, score };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 4);
   }
 
   function makeChevron() {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 20 20");
     svg.setAttribute("fill", "currentColor");
+    svg.setAttribute("aria-hidden", "true");
     svg.classList.add("chevron");
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     path.setAttribute("fill-rule", "evenodd");
@@ -517,28 +1665,46 @@
     return svg;
   }
 
-  function makeEventNode(ev) {
+  function syncMasterButton() {
+    const master = document.getElementById("toggle-all");
+    const dayBtns = Array.from(document.querySelectorAll(".day-toggle"));
+    const evBtns = Array.from(document.querySelectorAll(".event-toggle"));
+    const allOpen =
+      dayBtns.length > 0 &&
+      dayBtns.every((b) => b.getAttribute("aria-expanded") === "true") &&
+      evBtns.every((b) => b.getAttribute("aria-expanded") === "true");
+    master.setAttribute("aria-pressed", String(allOpen));
+  }
+
+  function makeEventNode(ev, eventDomId, dateLabel) {
+    const cat = classifyEvent(ev);
+    const metaInfo = CATEGORY_META[cat];
     const aiFlag = isAIEvent(ev);
+    const createdTs = getCreatedTimestamp(ev);
+    const updatedTs = getUpdatedTimestamp(ev);
+    const newlyAdded = isEventNew(ev);
+    const recentlyUpdated = isEventUpdated(ev);
+    const summaryId = `${eventDomId}-summary`;
+
     const item = document.createElement("div");
-    item.className = ev.isNew ? "event-item is-new" : "event-item";
+    item.className = `event-item ${metaInfo.borderCls}`;
+    item.id = eventDomId;
+    item.dataset.eventTitle = ev.title || "";
 
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "event-toggle";
     btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", summaryId);
 
     const titleWrap = document.createElement("span");
     titleWrap.className = "event-title-wrap";
-    const titleSpan = document.createElement("span");
-    titleSpan.textContent = ev.title;
-    titleWrap.appendChild(titleSpan);
 
-    if (ev.isNew) {
-      const badge = document.createElement("span");
-      badge.className = "new-pill";
-      badge.textContent = "New";
-      titleWrap.appendChild(badge);
-    }
+    const catPill = document.createElement("span");
+    catPill.className = `cat-pill ${metaInfo.cls}`;
+    catPill.textContent = metaInfo.label;
+    titleWrap.appendChild(catPill);
+
     if (aiFlag) {
       const aiPill = document.createElement("span");
       aiPill.className = "cat-pill cat-ai";
@@ -546,11 +1712,37 @@
       titleWrap.appendChild(aiPill);
     }
 
+    const titleSpan = document.createElement("span");
+    titleSpan.textContent = dateLabel ? `${dateLabel}: ${ev.title}` : ev.title;
+    titleWrap.appendChild(titleSpan);
+
+    if (ev.verified === false) {
+      const unverified = document.createElement("span");
+      unverified.className = "unverified-pill";
+      unverified.textContent = "Unverified";
+      titleWrap.appendChild(unverified);
+    }
+
+    if (newlyAdded) {
+      const badge = document.createElement("span");
+      badge.className = "new-pill";
+      const fmt = formatLocalTimestamp(createdTs);
+      badge.textContent = fmt ? `New · ${fmt}` : "New";
+      titleWrap.appendChild(badge);
+    } else if (recentlyUpdated) {
+      const badge = document.createElement("span");
+      badge.className = "updated-pill";
+      const fmt = formatLocalTimestamp(updatedTs);
+      badge.textContent = fmt ? `Updated · ${fmt}` : "Updated";
+      titleWrap.appendChild(badge);
+    }
+
     btn.appendChild(titleWrap);
     btn.appendChild(makeChevron());
 
     const details = document.createElement("div");
     details.className = "event-summary";
+    details.id = summaryId;
     details.hidden = true;
 
     const p = document.createElement("p");
@@ -560,13 +1752,19 @@
     const meta = document.createElement("ul");
     meta.className = "event-meta";
     const rows = [
-      ["Threat Actor: ", ev.actor || "Unknown"],
+      ["Threat Actor: ", getEventActor(ev)],
       ["Services: ", ev.services || "Not specified."],
       ["Duration: ", ev.duration || "Not specified."],
       ["Impact: ", ev.impact || "Not specified."]
     ];
     if (aiFlag) {
       rows.push(["AI Involvement: ", ev.ai_notes || "AI / agentic / LLM context flagged."]);
+    }
+    if (createdTs) {
+      rows.push(["Added: ", formatLocalTimestamp(createdTs)]);
+    }
+    if (updatedTs) {
+      rows.push(["Updated: ", formatLocalTimestamp(updatedTs)]);
     }
     rows.forEach(([k, v]) => {
       const li = document.createElement("li");
@@ -578,22 +1776,33 @@
     });
     details.appendChild(meta);
 
-    const linksWrap = document.createElement("div");
-    linksWrap.className = "reading-links";
-    (ev.links && ev.links.length ? ev.links : defaultLinks).forEach((lnk) => {
-      const a = document.createElement("a");
-      a.href = lnk.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = lnk.label;
-      linksWrap.appendChild(a);
-    });
-    details.appendChild(linksWrap);
+    // Only show "Further reading" when the event has real source links
+    const realLinks = Array.isArray(ev.links)
+      ? ev.links.filter((lnk) => lnk && lnk.url && lnk.url !== "#")
+      : [];
+    if (realLinks.length > 0) {
+      const linksWrap = document.createElement("div");
+      linksWrap.className = "reading-links";
+      const heading = document.createElement("strong");
+      heading.textContent = "Further reading:";
+      linksWrap.appendChild(heading);
+
+      realLinks.forEach((lnk) => {
+        const a = document.createElement("a");
+        a.href = lnk.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = lnk.label || lnk.url;
+        linksWrap.appendChild(a);
+      });
+      details.appendChild(linksWrap);
+    }
 
     btn.addEventListener("click", () => {
       const open = btn.getAttribute("aria-expanded") === "true";
       btn.setAttribute("aria-expanded", String(!open));
       details.hidden = open;
+      syncMasterButton();
     });
 
     item.appendChild(btn);
@@ -601,25 +1810,46 @@
     return item;
   }
 
-  function makeDayBox(label, events) {
-    const filtered = events.filter(matchesFilters);
-    if (!filtered.length) return null;
+  function makeDayBox(dayObj, filteredEvents) {
+    const hasNew = filteredEvents.some((ev) => isEventNew(ev));
+    const hasUpdated = filteredEvents.some((ev) => isEventUpdated(ev));
+    const listId = `day-events-${dayObj.key}`;
 
-    const hasNew = filtered.some((ev) => Boolean(ev.isNew));
     const box = document.createElement("div");
-    box.className = hasNew ? "day-box has-new" : "day-box";
+    let cls = "day-box";
+    if (hasNew) cls += " has-new";
+    if (hasUpdated) cls += " has-updated";
+    box.className = cls;
+    box.dataset.dayKey = dayObj.key;
 
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "day-toggle";
     btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", listId);
 
     const left = document.createElement("span");
     left.className = "day-label-wrap";
-    left.appendChild(Object.assign(document.createElement("span"), { textContent: label }));
-    left.appendChild(Object.assign(document.createElement("span"), { className: "count-pill", textContent: String(filtered.length) }));
+
+    const dateText = document.createElement("span");
+    dateText.textContent = dayObj.label;
+    left.appendChild(dateText);
+
+    const pill = document.createElement("span");
+    pill.className = "count-pill";
+    pill.textContent = String(filteredEvents.length);
+    left.appendChild(pill);
+
     if (hasNew) {
-      left.appendChild(Object.assign(document.createElement("span"), { className: "new-pill", textContent: "Updated" }));
+      const dayNewBadge = document.createElement("span");
+      dayNewBadge.className = "new-pill";
+      dayNewBadge.textContent = "New";
+      left.appendChild(dayNewBadge);
+    } else if (hasUpdated) {
+      const dayUpdBadge = document.createElement("span");
+      dayUpdBadge.className = "updated-pill";
+      dayUpdBadge.textContent = "Updated";
+      left.appendChild(dayUpdBadge);
     }
 
     btn.appendChild(left);
@@ -627,13 +1857,23 @@
 
     const list = document.createElement("div");
     list.className = "day-events";
+    list.id = listId;
     list.hidden = true;
-    filtered.forEach((ev) => list.appendChild(makeEventNode(ev)));
+    filteredEvents.forEach((ev, idx) => {
+      list.appendChild(makeEventNode(ev, `ev-${dayObj.key}-${idx}`));
+    });
 
     btn.addEventListener("click", () => {
       const open = btn.getAttribute("aria-expanded") === "true";
       btn.setAttribute("aria-expanded", String(!open));
       list.hidden = open;
+      if (open) {
+        list.querySelectorAll(".event-toggle").forEach((evBtn) => {
+          evBtn.setAttribute("aria-expanded", "false");
+          if (evBtn.nextElementSibling) evBtn.nextElementSibling.hidden = true;
+        });
+      }
+      syncMasterButton();
     });
 
     box.appendChild(btn);
@@ -641,63 +1881,306 @@
     return box;
   }
 
-  function renderAll() {
-    const sections = [
-      ["september-schedule", septemberDates],
-      ["october-schedule", octoberDates],
-      ["november-schedule", novemberDates]
-    ];
-    sections.forEach(([id, items]) => {
-      const el = document.getElementById(id);
-      el.innerHTML = "";
-      items.forEach((d) => {
-        const box = makeDayBox(d.label, d.events || []);
-        if (box) el.appendChild(box);
+  function renderBreakingNews(months) {
+    const grid = document.getElementById("breaking-grid");
+    grid.innerHTML = "";
+    const top = scoreBreakingEvents(months);
+    top.forEach((item) => {
+      const metaInfo = CATEGORY_META[item.cat];
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "breaking-card";
+
+      const metaRow = document.createElement("div");
+      metaRow.className = "breaking-meta";
+
+      const pillGroup = document.createElement("span");
+      pillGroup.className = "breaking-pills";
+
+      const catPill = document.createElement("span");
+      catPill.className = `cat-pill ${metaInfo.cls}`;
+      catPill.textContent = metaInfo.label;
+      pillGroup.appendChild(catPill);
+
+      if (isAIEvent(item.ev)) {
+        const aiPill = document.createElement("span");
+        aiPill.className = "cat-pill cat-ai";
+        aiPill.textContent = "AI";
+        pillGroup.appendChild(aiPill);
+      }
+
+      const dateSpan = document.createElement("span");
+      dateSpan.className = "breaking-date";
+      dateSpan.textContent = item.dayLabel;
+
+      metaRow.appendChild(pillGroup);
+      metaRow.appendChild(dateSpan);
+
+      const title = document.createElement("div");
+      title.className = "breaking-title";
+      title.textContent = item.ev.title;
+
+      const impact = document.createElement("div");
+      impact.className = "breaking-impact";
+      impact.textContent = item.ev.impact || item.ev.summary;
+
+      card.appendChild(metaRow);
+      card.appendChild(title);
+      card.appendChild(impact);
+
+      card.addEventListener("click", () => {
+        if (activeCategory !== null || newOnly || showAdvisoriesOnly || aiOnly) {
+          activeCategory = null;
+          newOnly = false;
+          aiOnly = false;
+          showAdvisoriesOnly = false;
+          document.querySelectorAll(".legend-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
+          document.getElementById("new-only-toggle").setAttribute("aria-pressed", "false");
+          document.getElementById("advisories-toggle").setAttribute("aria-pressed", "false");
+          renderAll();
+        }
+        const dayBox = document.querySelector(`[data-day-key="${item.dayKey}"]`);
+        if (dayBox) {
+          const dayBtn = dayBox.querySelector(".day-toggle");
+          const dayList = dayBox.querySelector(".day-events");
+          if (dayBtn && dayList) {
+            dayBtn.setAttribute("aria-expanded", "true");
+            dayList.hidden = false;
+          }
+          const evNode = Array.from(dayBox.querySelectorAll(".event-item")).find(
+            (el) => el.dataset.eventTitle === (item.ev.title || "")
+          );
+          if (evNode) {
+            const evBtn = evNode.querySelector(".event-toggle");
+            const evSum = evNode.querySelector(".event-summary");
+            if (evBtn && evSum) {
+              evBtn.setAttribute("aria-expanded", "true");
+              evSum.hidden = false;
+            }
+            evNode.classList.add("highlight-jump");
+            evNode.scrollIntoView({ behavior: "smooth", block: "center" });
+            setTimeout(() => evNode.classList.remove("highlight-jump"), 1800);
+          }
+          syncMasterButton();
+        }
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  function renderAdvisories(months) {
+    const panel = document.getElementById("advisories-panel");
+    const list = document.getElementById("advisories-list");
+    list.innerHTML = "";
+
+    const advisories = [];
+    months.forEach((m) => {
+      m.days.forEach((d) => {
+        d.events.forEach((ev, idx) => {
+          if (classifyEvent(ev) === "advisory") {
+            if (newOnly && !isEventNew(ev) && !isEventUpdated(ev)) return;
+            if (aiOnly && !isAIEvent(ev)) return;
+            advisories.push({ dayLabel: d.label, ev, id: `adv-${d.key}-${idx}` });
+          }
+        });
       });
     });
 
-    const decEl = document.getElementById("december-grid");
-    decEl.innerHTML = "";
-    Object.keys(decEvents)
-      .map(Number)
-      .sort((a, b) => a - b)
-      .forEach((day) => {
-        const box = makeDayBox(`Dec ${day}`, decEvents[day] || []);
-        if (box) decEl.appendChild(box);
-      });
+    if (activeCategory && activeCategory !== "advisory") {
+      panel.hidden = true;
+      return;
+    }
+
+    if (advisories.length === 0) {
+      panel.hidden = true;
+      return;
+    }
+
+    panel.hidden = false;
+    advisories.forEach((item) => {
+      list.appendChild(makeEventNode(item.ev, item.id, item.dayLabel));
+    });
   }
 
-  renderAll();
+  function renderAll() {
+    const months = buildAllMonths();
+    renderBreakingNews(months);
 
-  document.getElementById("filter-new").addEventListener("click", (e) => {
-    onlyNew = !onlyNew;
-    e.currentTarget.setAttribute("aria-pressed", String(onlyNew));
-    renderAll();
-  });
+    const container = document.getElementById("months-container");
+    container.innerHTML = "";
 
-  document.querySelector('[data-filter="ai"]').addEventListener("click", (e) => {
-    onlyAI = !onlyAI;
-    e.currentTarget.setAttribute("aria-pressed", String(onlyAI));
-    renderAll();
-  });
+    const orderedMonths = sortOrder === "desc" ? [...months].reverse() : months;
+
+    if (!showAdvisoriesOnly) {
+      orderedMonths.forEach((m) => {
+        const orderedDays = sortOrder === "desc" ? [...m.days].reverse() : m.days;
+        const dayBoxes = [];
+
+        orderedDays.forEach((d) => {
+          const filtered = (d.events || []).filter((ev) => {
+            const cat = classifyEvent(ev);
+            if (!activeCategory && cat === "advisory") return false;
+            if (newOnly && !isEventNew(ev) && !isEventUpdated(ev)) return false;
+            if (activeCategory && cat !== activeCategory) return false;
+            if (aiOnly && !isAIEvent(ev)) return false;
+            return true;
+          });
+          if (filtered.length > 0) {
+            dayBoxes.push(makeDayBox(d, filtered));
+          }
+        });
+
+        if (dayBoxes.length > 0) {
+          const h2 = document.createElement("h2");
+          h2.className = "section-heading";
+          h2.textContent = m.title;
+          container.appendChild(h2);
+
+          const sec = document.createElement("section");
+          sec.className = "compact-grid";
+          sec.setAttribute("aria-label", `${m.title} security breaches`);
+          dayBoxes.forEach((b) => sec.appendChild(b));
+          container.appendChild(sec);
+        }
+      });
+    }
+
+    renderAdvisories(months);
+
+    const advisoriesVisible = !document.getElementById("advisories-panel").hidden;
+    if (!container.children.length && !advisoriesVisible) {
+      const empty = document.createElement("p");
+      empty.style.textAlign = "center";
+      empty.style.color = "#475569";
+      empty.style.fontSize = "0.82rem";
+      empty.textContent = "No incidents match the current filter.";
+      container.appendChild(empty);
+    }
+
+    syncMasterButton();
+  }
 
   document.getElementById("toggle-all").addEventListener("click", (e) => {
-    const expand = e.currentTarget.getAttribute("aria-pressed") !== "true";
-    e.currentTarget.setAttribute("aria-pressed", String(expand));
-    document.querySelectorAll(".day-toggle, .event-toggle").forEach((btn) => {
+    const master = e.currentTarget;
+    const expand = master.getAttribute("aria-pressed") !== "true";
+    master.setAttribute("aria-pressed", String(expand));
+    document.querySelectorAll(".day-toggle").forEach((btn) => {
+      btn.setAttribute("aria-expanded", String(expand));
+      if (btn.nextElementSibling) btn.nextElementSibling.hidden = !expand;
+    });
+    document.querySelectorAll(".event-toggle").forEach((btn) => {
       btn.setAttribute("aria-expanded", String(expand));
       if (btn.nextElementSibling) btn.nextElementSibling.hidden = !expand;
     });
   });
 
-  document.getElementById("copy-btc")?.addEventListener("click", async (e) => {
-    const addr = document.getElementById("btc-address")?.textContent.trim() || "";
-    try {
-      await navigator.clipboard.writeText(addr);
-      e.currentTarget.textContent = "Copied";
-      setTimeout(() => { e.currentTarget.textContent = "Copy"; }, 1500);
-    } catch (_) {}
+  document.getElementById("sort-toggle").addEventListener("click", (e) => {
+    sortOrder = sortOrder === "desc" ? "asc" : "desc";
+    const btn = e.currentTarget;
+    btn.textContent = sortOrder === "desc" ? "Sort: Newest First" : "Sort: Oldest First";
+    btn.setAttribute("aria-pressed", String(sortOrder === "desc"));
+    renderAll();
   });
+
+  document.getElementById("new-only-toggle").addEventListener("click", (e) => {
+    newOnly = !newOnly;
+    e.currentTarget.setAttribute("aria-pressed", String(newOnly));
+    renderAll();
+  });
+
+  document.getElementById("advisories-toggle").addEventListener("click", (e) => {
+    showAdvisoriesOnly = !showAdvisoriesOnly;
+    e.currentTarget.setAttribute("aria-pressed", String(showAdvisoriesOnly));
+    renderAll();
+  });
+
+  document.querySelectorAll(".legend-btn[data-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.dataset.cat;
+      activeCategory = activeCategory === cat ? null : cat;
+      if (activeCategory === "advisory") {
+        showAdvisoriesOnly = false;
+        document.getElementById("advisories-toggle").setAttribute("aria-pressed", "false");
+      }
+      document.querySelectorAll(".legend-btn[data-cat]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.cat === activeCategory));
+      });
+      renderAll();
+    });
+  });
+
+  document.getElementById("ai-filter-toggle").addEventListener("click", (e) => {
+    aiOnly = !aiOnly;
+    e.currentTarget.setAttribute("aria-pressed", String(aiOnly));
+    renderAll();
+  });
+
+  document.getElementById("copy-btc").addEventListener("click", async (e) => {
+    const addr = document.getElementById("btc-addr").textContent.trim();
+    const btn = e.currentTarget;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(addr);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = addr;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (!ok) throw new Error("copy failed");
+      }
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy"), 1500);
+    } catch {
+      btn.textContent = "Select manually";
+      setTimeout(() => (btn.textContent = "Copy"), 1500);
+    }
+  });
+
+  // IP privacy toggle: hidden by default, fetched only when user clicks "Show My IP"
+  document.getElementById("toggle-ip").addEventListener("click", (e) => {
+    const btn = e.currentTarget;
+    const details = document.getElementById("ip-details");
+    const hiddenNote = document.getElementById("ip-hidden-note");
+    const isExpanded = btn.getAttribute("aria-expanded") === "true";
+
+    if (isExpanded) {
+      details.hidden = true;
+      hiddenNote.hidden = false;
+      btn.setAttribute("aria-expanded", "false");
+      btn.textContent = "Show My IP";
+      return;
+    }
+
+    details.hidden = false;
+    hiddenNote.hidden = true;
+    btn.setAttribute("aria-expanded", "true");
+    btn.textContent = "Hide My IP";
+
+    if (!ipLoaded) {
+      ipLoaded = true;
+      fetch("https://ipapi.co/json/")
+        .then((res) => res.json())
+        .then((data) => {
+          document.getElementById("ip-val").textContent = data.ip || "Unavailable";
+          const parts = [data.country_name, data.org].filter(Boolean);
+          if (parts.length) {
+            document.getElementById("ip-loc").textContent = `(${parts.join(" — ")})`;
+          }
+        })
+        .catch(() => {
+          document.getElementById("ip-val").textContent = "Blocked / Unavailable";
+          document.getElementById("ip-loc").textContent = "";
+        });
+    }
+  });
+
+  renderAll();
 </script>
+<script data-goatcounter="https://neonmarsupial.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

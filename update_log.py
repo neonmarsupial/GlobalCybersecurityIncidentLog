@@ -7,6 +7,7 @@ import re
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit, urlunsplit
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -44,6 +45,70 @@ MAX_ATTEMPTS_PER_MODEL = 3
 RETRYABLE_HTTP_CODES = {429, 500, 502, 503, 504}
 
 
+def js_json(obj) -> str:
+    return (
+        json.dumps(obj, ensure_ascii=False)
+        .replace("</", "<\\/")
+        .replace("<!--", "<\\!--")
+    )
+
+
+def normalize_url(url: str) -> str:
+    cleaned = (url or "").strip()
+    if not cleaned:
+        return ""
+    try:
+        parts = urlsplit(cleaned)
+        if parts.scheme.lower() not in ("http", "https") or not parts.netloc:
+            return ""
+        path = parts.path or "/"
+        if path != "/":
+            path = path.rstrip("/")
+        return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), path, "", ""))
+    except Exception:
+        return cleaned
+
+
+def parse_pub_timestamp(pub_date: str) -> float:
+    raw = (pub_date or "").strip()
+    if not raw:
+        return 0.0
+    try:
+        dt = parsedate_to_datetime(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).timestamp()
+    except Exception:
+        return 0.0
+
+
+def extract_december_day(pub_date: str) -> int | None:
+    raw = (pub_date or "").strip()
+    if not raw:
+        return None
+    try:
+        dt = parsedate_to_datetime(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        dt_utc = dt.astimezone(timezone.utc)
+        if dt_utc.year == 2026 and dt_utc.month == 12:
+            return dt_utc.day
+    except Exception:
+        pass
+
+    for pattern in (
+        r"\b2026-12-(\d{2})\b",
+        r"\b(\d{1,2})\s+Dec(?:ember)?(?:,\s*2026|\s+2026)?\b",
+        r"\bDec(?:ember)?\s+(\d{1,2})(?:,\s*2026)?\b",
+    ):
+        m = re.search(pattern, raw, flags=re.IGNORECASE)
+        if m:
+            day = int(m.group(1))
+            if 1 <= day <= 31:
+                return day
+    return None
+
+
 def parse_force_days() -> set[int]:
     raw = os.environ.get("FORCE_DAYS", "")
     days: set[int] = set()
@@ -59,36 +124,8 @@ def parse_force_days() -> set[int]:
 def matches_force_day(item: dict, force_days: set[int]) -> bool:
     if not force_days:
         return False
-
-    pub_date = (item.get("pubDate") or "").strip()
-    if not pub_date:
-        return False
-
-    # 1. Parse standard RFC-2822 / ISO dates into UTC and check Dec 2026 day
-    try:
-        dt = parsedate_to_datetime(pub_date)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        dt_utc = dt.astimezone(timezone.utc)
-        if dt_utc.year == 2026 and dt_utc.month == 12 and dt_utc.day in force_days:
-            return True
-    except Exception:
-        pass
-
-    # 2. Fallback patterns for "17 Dec 2026", "Dec 17, 2026", or "2026-12-17"
-    m_dmy = re.search(r"\b(\d{1,2})\s+Dec(?:ember)?(?:\s+2026)?\b", pub_date, flags=re.IGNORECASE)
-    if m_dmy and int(m_dmy.group(1)) in force_days:
-        return True
-
-    m_mdy = re.search(r"\bDec(?:ember)?\s+(\d{1,2})(?:,\s*2026)?\b", pub_date, flags=re.IGNORECASE)
-    if m_mdy and int(m_mdy.group(1)) in force_days:
-        return True
-
-    m_iso = re.search(r"\b2026-12-(\d{2})\b", pub_date)
-    if m_iso and int(m_iso.group(1)) in force_days:
-        return True
-
-    return False
+    day = extract_december_day(item.get("pubDate") or "")
+    return day is not None and day in force_days
 
 
 def fetch_recent_items(max_per_feed: int = 10) -> list[dict]:
@@ -113,24 +150,27 @@ def fetch_recent_items(max_per_feed: int = 10) -> list[dict]:
             link = (entry.findtext("link") or "").strip()
             pub_date = (entry.findtext("pubDate") or "").strip()
             desc = re.sub(r"<[^>]+>", "", entry.findtext("description") or "").strip()
-            if title and link:
+            norm = normalize_url(link)
+            if title and norm:
                 items.append(
                     {
                         "title": title,
                         "link": link,
+                        "norm_url": norm,
                         "pubDate": pub_date,
                         "summary": desc[:400],
                     }
                 )
+    items.sort(key=lambda x: parse_pub_timestamp(x.get("pubDate") or ""), reverse=True)
     return items
 
 
 def _post_generate(model_name: str, prompt: str) -> str:
     endpoint = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{model_name}:generateContent?key={API_KEY}"
+        f"{model_name}:generateContent"
     )
-    payload = json.dumps(
+    payload = js_json(
         {
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {
@@ -142,7 +182,10 @@ def _post_generate(model_name: str, prompt: str) -> str:
     req = urllib.request.Request(
         endpoint,
         data=payload,
-        headers={"Content-Type": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": API_KEY,
+        },
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
@@ -176,7 +219,7 @@ def call_gemini(prompt: str) -> tuple[str, str]:
                 print(last_error, flush=True)
                 if exc.code not in RETRYABLE_HTTP_CODES:
                     break
-            except (TimeoutError, urllib.error.URLError) as exc:
+            except (TimeoutError, urllib.error.URLError, RuntimeError, ValueError, json.JSONDecodeError) as exc:
                 last_error = (
                     f"Gemini API error ({model_name}, attempt {attempt}): {exc}"
                 )
@@ -200,13 +243,6 @@ def parse_json_array(raw_text: str) -> list[dict]:
     return parsed
 
 
-def _safe_url(url: str) -> str:
-    cleaned = url.strip()
-    if cleaned.startswith(("https://", "http://")):
-        return cleaned
-    return "#"
-
-
 def _as_text(value, default: str = "") -> str:
     if isinstance(value, list):
         text = ", ".join(str(x).strip() for x in value if str(x).strip())
@@ -215,48 +251,90 @@ def _as_text(value, default: str = "") -> str:
     return text or default
 
 
-def insert_december_events(html_text: str, new_incidents: list[dict], batch_date: str) -> tuple[str, int]:
+def insert_december_events(
+    html_text: str,
+    new_incidents: list[dict],
+    batch_items: list[dict],
+    added_at_iso: str,
+) -> tuple[str, int]:
     dec_match = re.search(r"(const decEvents = \{)(.*?)(\n  \};)", html_text, flags=re.DOTALL)
     if not dec_match:
         raise RuntimeError("Could not locate `const decEvents = { ... };` in index.html.")
 
     prefix, body, suffix = dec_match.group(1), dec_match.group(2), dec_match.group(3)
+    existing_norm_urls = {
+        normalize_url(u)
+        for u in re.findall(r'"url"\s*:\s*"([^"]+)"', body)
+        if normalize_url(u)
+    }
+    seen_batch_urls: set[str] = set()
+    seen_batch_titles: set[str] = set()
     by_day: dict[int, list[dict]] = {}
 
     for inc in new_incidents:
         if not isinstance(inc, dict):
             continue
-        day = inc.get("december_day")
-        if isinstance(day, str) and day.isdigit():
-            day = int(day)
-        if not isinstance(day, int) or not (1 <= day <= 31):
+
+        src_idx = inc.get("source_index")
+        matched_item = None
+        if isinstance(src_idx, int) and 0 <= src_idx < len(batch_items):
+            matched_item = batch_items[src_idx]
+
+        day = extract_december_day(matched_item.get("pubDate") if matched_item else "")
+        if day is None:
+            raw_day = inc.get("december_day")
+            if isinstance(raw_day, str) and raw_day.isdigit():
+                raw_day = int(raw_day)
+            if isinstance(raw_day, int) and 1 <= raw_day <= 31:
+                day = raw_day
+        if day is None:
             continue
 
         title = _as_text(inc.get("title"))
         if not title:
             continue
-
-        if title in body:
+        norm_title = re.sub(r"\s+", " ", title.lower())
+        if norm_title in seen_batch_titles or f'"{title}"' in body:
             continue
 
-        actor = _as_text(inc.get("actor"), "Unknown")
+        allowed_by_norm = {
+            item["norm_url"]: item for item in batch_items if item.get("norm_url")
+        }
         links = []
         for lk in inc.get("links") or []:
             if isinstance(lk, dict) and lk.get("url"):
-                links.append(
-                    {
-                        "label": _as_text(lk.get("label") or lk.get("url")),
-                        "url": _safe_url(str(lk["url"])),
-                    }
-                )
-        if not links and inc.get("url"):
-            links.append({"label": _as_text(inc.get("source"), "Source"), "url": _safe_url(str(inc["url"]))})
+                cand_norm = normalize_url(str(lk["url"]))
+                if cand_norm and cand_norm in allowed_by_norm:
+                    src_entry = allowed_by_norm[cand_norm]
+                    links.append(
+                        {
+                            "label": _as_text(lk.get("label") or src_entry["title"], src_entry["title"]),
+                            "url": src_entry["link"],
+                        }
+                    )
+
+        if not links and matched_item and matched_item.get("link"):
+            links.append(
+                {
+                    "label": matched_item["title"],
+                    "url": matched_item["link"],
+                }
+            )
+
+        primary_norm = normalize_url(links[0]["url"]) if links else ""
+        if primary_norm and (primary_norm in existing_norm_urls or primary_norm in seen_batch_urls):
+            continue
+
+        if primary_norm:
+            seen_batch_urls.add(primary_norm)
+            existing_norm_urls.add(primary_norm)
+        seen_batch_titles.add(norm_title)
 
         by_day.setdefault(day, []).append(
             {
                 "title": title,
-                "actor": actor,
-                "addedOn": batch_date,
+                "threatActor": _as_text(inc.get("actor"), "Unknown"),
+                "addedAt": added_at_iso,
                 "summary": _as_text(inc.get("summary")),
                 "services": _as_text(inc.get("services"), "Not specified."),
                 "duration": _as_text(inc.get("duration"), "Not specified."),
@@ -271,7 +349,7 @@ def insert_december_events(html_text: str, new_incidents: list[dict], batch_date
     inserted_total = sum(len(v) for v in by_day.values())
     updated_body = body
     for day, items in sorted(by_day.items()):
-        items_js = ",\n        ".join(json.dumps(ev, ensure_ascii=False) for ev in items)
+        items_js = ",\n        ".join(js_json(ev) for ev in items)
         day_pattern = rf"(    {day}:\s*\[)(.*?)(\n    \],?)"
         m = re.search(day_pattern, updated_body, flags=re.DOTALL)
         if m:
@@ -280,36 +358,26 @@ def insert_december_events(html_text: str, new_incidents: list[dict], batch_date
             replacement = f"{m.group(1)}{existing_inner}{sep}{items_js}{m.group(3)}"
             updated_body = updated_body[: m.start()] + replacement + updated_body[m.end() :]
         else:
+            stripped = updated_body.rstrip()
+            if stripped and not stripped.endswith(","):
+                stripped += ","
             new_block = f"\n    {day}: [\n        {items_js}\n    ],"
-            updated_body = updated_body.rstrip() + new_block
+            updated_body = stripped + new_block
 
-    updated_html = f"{prefix}{updated_body}{suffix}"
-    new_html = html_text[: dec_match.start()] + updated_html + html_text[dec_match.end() :]
-
-    new_html = re.sub(
-        r'const LATEST_BATCH_DATE = "[^"]+";',
-        f'const LATEST_BATCH_DATE = "{batch_date}";',
-        new_html,
-        count=1,
-    )
-    pretty_date = datetime.now(timezone.utc).strftime("%b %d, %Y").replace(" 0", " ")
-    new_html = re.sub(
-        r'<p class="last-updated" id="last-updated">Last updated: [^<]+</p>',
-        f'<p class="last-updated" id="last-updated">Last updated: {pretty_date}</p>',
-        new_html,
-        count=1,
-    )
+    updated_section = f"{prefix}{updated_body}{suffix}"
+    new_html = html_text[: dec_match.start()] + updated_section + html_text[dec_match.end() :]
     return new_html, inserted_total
 
 
 def main() -> None:
     force_days = parse_force_days()
-    seen = set(json.loads(SEEN_FILE.read_text(encoding="utf-8"))) if SEEN_FILE.exists() else set()
+    raw_seen = json.loads(SEEN_FILE.read_text(encoding="utf-8")) if SEEN_FILE.exists() else []
+    seen = {normalize_url(u) or str(u).strip() for u in raw_seen if str(u).strip()}
     all_items = fetch_recent_items()
 
     candidates = [
         item for item in all_items
-        if (item["link"] not in seen) or matches_force_day(item, force_days)
+        if (item["norm_url"] not in seen) or matches_force_day(item, force_days)
     ]
 
     if not candidates:
@@ -318,12 +386,13 @@ def main() -> None:
         return
 
     batch_items = candidates[:30]
-    batch_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    added_at_iso = datetime.now(timezone.utc).isoformat()
 
     prompt = (
         "Extract ONLY genuine, notable cybersecurity incidents, breaches, attacks, or actively "
         "exploited vulnerabilities from these feed items. Return ONLY a valid JSON array "
         "(no markdown fences, no commentary). Each object must have:\n"
+        '- "source_index": integer index (0..N-1) of the matching item in Feed items\n'
         '- "title": concise incident title (string)\n'
         '- "december_day": integer 1-31 if the incident occurred/was reported in December 2026, else null\n'
         '- "actor": named threat group/nation-state/extortion group if reported, or "Unknown" if unknown/unattributed (string)\n'
@@ -331,16 +400,18 @@ def main() -> None:
         '- "services": affected systems/services (string, not a list)\n'
         '- "duration": timeframe/duration (string)\n'
         '- "impact": known impact/scope (string)\n'
-        '- "links": array of 1-2 objects with {"label": "...", "url": "..."}\n\n'
+        '- "links": array of 1-2 objects with {"label": "...", "url": "..."} using ONLY URLs from Feed items\n\n'
         "Feed items:\n"
-        + json.dumps(batch_items, ensure_ascii=False)
+        + js_json(batch_items)
     )
 
     raw_response, used_model = call_gemini(prompt)
     incidents = parse_json_array(raw_response)
 
     current_html = HTML_FILE.read_text(encoding="utf-8")
-    updated_html, inserted_count = insert_december_events(current_html, incidents, batch_date)
+    updated_html, inserted_count = insert_december_events(
+        current_html, incidents, batch_items, added_at_iso
+    )
 
     if inserted_count > 0 and updated_html != current_html:
         HTML_FILE.write_text(updated_html, encoding="utf-8")
@@ -348,7 +419,7 @@ def main() -> None:
     else:
         status_note = "no new December incidents inserted"
 
-    seen.update(item["link"] for item in batch_items)
+    seen.update(item["norm_url"] for item in batch_items if item.get("norm_url"))
     SEEN_FILE.write_text(json.dumps(sorted(seen), indent=2) + "\n", encoding="utf-8")
     forced_label = f" | force_days={sorted(force_days)}" if force_days else ""
     print(f"Summary: model={used_model} | processed={len(batch_items)} | {status_note}{forced_label}", flush=True)

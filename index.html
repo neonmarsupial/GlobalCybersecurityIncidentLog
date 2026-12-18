@@ -23,6 +23,9 @@
     --new-bg: #fef3c7;
     --new-text: #92400e;
     --new-border: #f59e0b;
+    --unverified-bg: #f1f5f9;
+    --unverified-text: #475569;
+    --unverified-border: #94a3b8;
   }
 
   * {
@@ -127,10 +130,10 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    padding: 4px 8px;
-    min-height: 26px;
+    padding: 6px 10px;
+    min-height: 36px;
     text-align: left;
-    font-size: 0.77rem;
+    font-size: 0.8rem;
     font-weight: 700;
     cursor: pointer;
     transition: background 0.12s ease;
@@ -152,7 +155,7 @@
     display: inline-block;
     font-size: 0.66rem;
     font-weight: 700;
-    padding: 1px 5px;
+    padding: 1px 6px;
     border-radius: 999px;
     background: var(--badge-bg);
     color: var(--badge-text);
@@ -165,7 +168,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.03em;
-    padding: 1px 5px;
+    padding: 1px 6px;
     border-radius: 999px;
     background: var(--new-bg);
     color: var(--new-text);
@@ -173,9 +176,23 @@
     flex-shrink: 0;
   }
 
+  .unverified-pill {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--unverified-bg);
+    color: var(--unverified-text);
+    border: 1px solid var(--unverified-border);
+    flex-shrink: 0;
+  }
+
   .chevron {
-    width: 13px;
-    height: 13px;
+    width: 14px;
+    height: 14px;
     color: var(--accent-dark);
     flex-shrink: 0;
     transition: transform 0.14s ease;
@@ -187,10 +204,10 @@
 
   .day-events {
     border-top: 1px solid var(--border-soft);
-    padding: 4px 5px;
+    padding: 5px 6px;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
     background: var(--surface-muted);
   }
 
@@ -216,13 +233,14 @@
     border: 0;
     background: transparent;
     color: var(--text);
-    padding: 3px 6px;
+    padding: 5px 8px;
+    min-height: 32px;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 5px;
+    gap: 6px;
     text-align: left;
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     font-weight: 600;
     line-height: 1.25;
     cursor: pointer;
@@ -246,9 +264,9 @@
   .event-summary {
     background: var(--detail-bg);
     border-top: 1px solid var(--accent-border);
-    padding: 5px 7px;
-    font-size: 0.7rem;
-    line-height: 1.32;
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    line-height: 1.35;
     color: var(--text);
   }
 
@@ -289,13 +307,44 @@
 
   .reading-links strong {
     color: var(--accent-dark);
-    font-size: 0.68rem;
+    font-size: 0.69rem;
   }
 
   .reading-links a {
     color: var(--accent-dark);
     text-decoration: underline;
     word-break: break-word;
+  }
+
+  .related-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .related-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 0.76rem;
+  }
+
+  .related-card strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .related-card p {
+    margin: 0 0 4px;
+    color: var(--text-muted);
+  }
+
+  .related-card a {
+    color: var(--accent-dark);
+    font-weight: 600;
+    font-size: 0.72rem;
   }
 
   .support-footer {
@@ -361,6 +410,14 @@
     background: var(--accent-dark);
   }
 
+  .ip-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
   .ip-status {
     margin: 0;
     font-size: 0.76rem;
@@ -382,43 +439,50 @@
       <button type="button" class="ctrl" id="toggle-all" aria-pressed="false">Expand/Collapse</button>
     </header>
 
-    <h2 class="section-heading">September 2026</h2>
-    <section class="compact-grid" id="september-schedule" aria-label="September 2026 security breaches"></section>
+    <main id="calendar-sections"></main>
 
-    <h2 class="section-heading">October 2026</h2>
-    <section class="compact-grid" id="october-schedule" aria-label="October 2026 security breaches"></section>
-
-    <h2 class="section-heading">November 2026</h2>
-    <section class="compact-grid" id="november-schedule" aria-label="November 2026 security breaches"></section>
-
-    <h2 class="section-heading">December 2026</h2>
-    <section class="compact-grid" id="december-grid" aria-label="December 2026 security breaches"></section>
+    <h2 class="section-heading">Related News &amp; Advisories</h2>
+    <section class="related-list" id="related-news" aria-label="Related cybersecurity news and advisories"></section>
 
     <footer class="support-footer" aria-label="Site support and visitor info">
       <p class="support-copy">Enjoying our work? You can support ongoing tracking and site upkeep with a Bitcoin donation.</p>
       <div class="btc-row">
         <label for="btc-address" class="btc-label">BTC Address:</label>
-        <input
-          id="btc-address"
-          class="btc-input"
-          type="text"
-          readonly
-          value="bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3"
-        />
+        <input id="btc-address" class="btc-input" type="text" readonly />
         <button type="button" class="ctrl" id="copy-btc">Copy</button>
-        <a class="donate-link" href="bitcoin:bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3">Donate</a>
+        <a class="donate-link" id="donate-link">Donate</a>
       </div>
-      <p class="ip-status" id="your-ip">Your IP: Checking...</p>
+      <div class="ip-row">
+        <button type="button" class="ctrl" id="check-ip-btn">Check my IP</button>
+        <p class="ip-status" id="your-ip">IP lookup is off by default for privacy.</p>
+      </div>
     </footer>
   </div>
 
 <script>
   const BTC_ADDRESS = "bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3";
   const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+  let nextControlId = 1;
 
-  const defaultLinks = [
-    { label: "CISA Known Exploited Vulnerabilities Catalog", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" },
-    { label: "AP News — Technology & Cybersecurity", url: "https://apnews.com/hub/technology" }
+  const relatedNews = [
+    {
+      title: "Anthropic AI Research Automation Risk Warning (Dec 12, 2026)",
+      summary: "Anthropic raised its AI research automation risk rating, noting faster model progress makes safety evaluation and control harder.",
+      url: "https://securityaffairs.com/205366/ai/anthropic-warns-that-ai-research-automation-risks-are-becoming-harder-to-assess.html",
+      label: "Security Affairs — Anthropic Risk Warning"
+    },
+    {
+      title: "Social Security Administration Preventive Cutoff (Dec 12, 2026)",
+      summary: "The SSA temporarily suspended automated data links with state unemployment portals following attacks on state systems; benefit payments were not breached.",
+      url: "https://apnews.com/hub/technology",
+      label: "AP News — Technology Coverage"
+    },
+    {
+      title: "UK Sanctions Russian Intelligence Unit Over Energy Grid Attack (Dec 14, 2026)",
+      summary: "The UK announced sanctions against a Russian intelligence unit tied to energy-grid cyber activity.",
+      url: "https://www.securityweek.com/",
+      label: "SecurityWeek Coverage"
+    }
   ];
 
   const septemberDates = [
@@ -431,7 +495,10 @@
           summary: "Active exploitation targeted internet-facing Oracle PeopleSoft instances and Citrix NetScaler appliances, prompting follow-up CISA alerts for CVE-2026-88779 and CVE-2026-107406.",
           services: "Oracle PeopleSoft portals and Citrix NetScaler edge appliances.",
           duration: "Disclosed Sep 25–27; follow-up alerts extended into early October 2026.",
-          impact: "Multi-organization exposure; exact victim counts were not publicly tallied."
+          impact: "Multi-organization exposure; exact victim counts were not publicly tallied.",
+          links: [
+            { label: "CISA Known Exploited Vulnerabilities Catalog", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" }
+          ]
         }
       ]
     }
@@ -447,7 +514,8 @@
           summary: "Social-media and hacker-forum reports tracked unauthorized access impacting reservations data tied to Amadeus-hosted carriers.",
           services: "Airline reservation and passenger booking records across multiple carriers.",
           duration: "Reported in October 2026; exact dwell window not publicly confirmed.",
-          impact: "Spanned three major Asia-Pacific airlines; total passenger count undisclosed."
+          impact: "Spanned three major Asia-Pacific airlines; total passenger count undisclosed.",
+          unverified: true
         }
       ]
     },
@@ -510,7 +578,8 @@
           summary: "Reports circulated on security forums and social media detailing a cyberattack targeting Canadian government systems.",
           services: "Government online systems and internal networks (specific ministries unconfirmed).",
           duration: "Reported in November 2026; outage length not publicly confirmed.",
-          impact: "Public-sector scope; verified record counts not disclosed."
+          impact: "Public-sector scope; verified record counts not disclosed.",
+          unverified: true
         }
       ]
     },
@@ -555,7 +624,6 @@
     }
   ];
 
-  // Active December 2026 dates only; empty dates are skipped automatically.
   const decEvents = {
     3: [
       {
@@ -564,7 +632,8 @@
         summary: "Social-media and security-tracker reports flagged a DoorDash breach disclosed in early December.",
         services: "DoorDash account and platform data systems.",
         duration: "Surfaced Dec 3, 2026; exact access window not publicly specified.",
-        impact: "Consumer/platform scope; exact record tally not confirmed."
+        impact: "Consumer/platform scope; exact record tally not confirmed.",
+        unverified: true
       },
       {
         title: "Eight U.S. Banks & Credit Unions SSN Tracker Leak (incl. Northwest Bank & CIT Bank)",
@@ -592,8 +661,7 @@
         duration: "Early December 2026 disclosure; updated count reported Dec 9, 2026.",
         impact: "Roughly 5 million customers and 335,000 current and former employees (~5.3 million total).",
         links: [
-          { label: "Security Affairs — Australia Post Data Breach", url: "https://securityaffairs.com/205106/data-breach/5-3-million-people-affected-by-australia-post-data-breach.html" },
-          { label: "AP News — Technology & Cybersecurity", url: "https://apnews.com/hub/technology" }
+          { label: "Security Affairs — Australia Post Data Breach", url: "https://securityaffairs.com/205106/data-breach/5-3-million-people-affected-by-australia-post-data-breach.html" }
         ]
       }
     ],
@@ -628,7 +696,8 @@
         summary: "Threat-tracker posts on X and Reddit reported a cyberattack targeting battery manufacturer LG Energy Solution.",
         services: "Corporate IT systems at LG Energy Solution.",
         duration: "Reported Dec 7, 2026; restoration timeline undisclosed.",
-        impact: "Enterprise scope; data volume and victim count not publicly confirmed."
+        impact: "Enterprise scope; data volume and victim count not publicly confirmed.",
+        unverified: true
       }
     ],
     8: [
@@ -638,7 +707,8 @@
         summary: "Posts circulating on breach trackers reported theft of customer data tied to energy provider NRG.",
         services: "NRG customer account data systems.",
         duration: "Reported Dec 8, 2026; dwell window undisclosed.",
-        impact: "Customer records targeted; verified record count not released."
+        impact: "Customer records targeted; verified record count not released.",
+        unverified: true
       },
       {
         title: "Roche Suspected Data Breach (Inception Claim)",
@@ -646,7 +716,8 @@
         summary: "Extortion group Inception listed suspected breached data tied to pharmaceutical company Roche.",
         services: "Alleged internal corporate files at Roche.",
         duration: "Claim surfaced Dec 8, 2026; unverified dwell window.",
-        impact: "Claimed breach; exact file size and authenticity unconfirmed."
+        impact: "Claimed breach; exact file size and authenticity unconfirmed.",
+        unverified: true
       }
     ],
     9: [
@@ -671,22 +742,6 @@
         impact: "UK retail investment clients; exact client headcount undisclosed."
       },
       {
-        title: "Legends Trading Group Forum Listing",
-        threatActor: "Unknown",
-        summary: "A forum listing offered alleged customer and transaction datasets tied to Legends Trading Group.",
-        services: "Alleged customer and transaction records.",
-        duration: "Posted Dec 9, 2026; unverified prior exposure window.",
-        impact: "Unverified forum claim; total record count not confirmed."
-      },
-      {
-        title: "vdbapp.com Database & Website Access Listing",
-        threatActor: "Unknown",
-        summary: "Threat-forum posts advertised database and website access for vdbapp.com.",
-        services: "vdbapp.com web application and backing database.",
-        duration: "Posted Dec 9, 2026; duration of access undisclosed.",
-        impact: "Single-platform exposure; user count not publicly verified."
-      },
-      {
         title: "National Australia Bank (NAB) Denial-of-Service Attack",
         threatActor: "Unknown",
         summary: "A DDoS campaign disrupted online banking availability across Dec 9–10.",
@@ -701,6 +756,14 @@
         services: "Airport-linked digital services (core flight safety unaffected).",
         duration: "Reported Dec 9–10, 2026; exact duration not disclosed.",
         impact: "Limited public detail; passenger record count undisclosed."
+      },
+      {
+        title: "Akira Ransomware Infrastructure Takedown",
+        threatActor: "Akira",
+        summary: "International law enforcement operation 'Dystopia' seized over 300 servers and domains associated with the Akira ransomware group, resulting in one arrest.",
+        services: "Ransomware C2 infrastructure.",
+        duration: "Disrupted December 9, 2026.",
+        impact: "300+ servers seized, €3 million recovered."
       }
     ],
     10: [
@@ -724,8 +787,7 @@
         duration: "Confirmed Dec 10, 2026; prior access duration undisclosed.",
         impact: "Account count not disclosed by Wizz Air.",
         links: [
-          { label: "Security Affairs — Wizz Air and Jet2 Confirm Breaches", url: "https://securityaffairs.com/205338/data-breach/ryanair-wasnt-alone-wizz-air-and-jet2-confirm-data-breaches.html" },
-          { label: "AP News — Technology & Cybersecurity", url: "https://apnews.com/hub/technology" }
+          { label: "Security Affairs — Wizz Air and Jet2 Confirm Breaches", url: "https://securityaffairs.com/205338/data-breach/ryanair-wasnt-alone-wizz-air-and-jet2-confirm-data-breaches.html" }
         ]
       },
       {
@@ -736,8 +798,7 @@
         duration: "Reported Dec 10, 2026; multi-day mitigation across states.",
         impact: "At least 17 U.S. states affected, with multiple states taking portals offline.",
         links: [
-          { label: "SecurityWeek — AI Attacks Hit 17+ States' Unemployment Systems", url: "https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/" },
-          { label: "AP News — Technology & Cybersecurity", url: "https://apnews.com/hub/technology" }
+          { label: "SecurityWeek — AI Attacks Hit 17+ States' Unemployment Systems", url: "https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/" }
         ]
       },
       {
@@ -763,30 +824,6 @@
           { label: "SecurityWeek — TurnTag Hit Hundreds of PLCs", url: "https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs/" },
           { label: "Security Affairs — TURNTAG Malware Targets US Water Utilities", url: "https://securityaffairs.com/205155/malware/turntag-malware-targets-us-water-utilities-through-exposed-industrial-controllers.html" }
         ]
-      },
-      {
-        title: "Bunnings Customer & Supplier Database Breach",
-        threatActor: "Unknown",
-        summary: "Australian retailer Bunnings was linked to reports of unauthorized access affecting customer and supplier records.",
-        services: "Customer and supplier database systems.",
-        duration: "Reported Dec 10, 2026; dwell window undisclosed.",
-        impact: "Exact record count not publicly confirmed."
-      },
-      {
-        title: "doTERRA Data Leak Claim (Leaknet)",
-        threatActor: "Leaknet",
-        summary: "Extortion group Leaknet posted a data leak claim naming essential-oils company doTERRA.",
-        services: "Alleged corporate and customer files.",
-        duration: "Posted Dec 10, 2026; unverified prior exposure window.",
-        impact: "Claimed leak; verified size and record count undisclosed."
-      },
-      {
-        title: "La Serenísima Internal Data Forum Post",
-        threatActor: "Unknown",
-        summary: "A breach-forum listing offered alleged internal corporate data from dairy producer La Serenísima.",
-        services: "Alleged internal business files and records.",
-        duration: "Posted Dec 10, 2026; prior access window unknown.",
-        impact: "Unverified forum claim; file volume not confirmed."
       }
     ],
     11: [
@@ -822,41 +859,42 @@
         duration: "Multi-month espionage campaigns reported Dec 11, 2026.",
         impact: "Targeted telecom, aerospace, and other organizations in North America and Europe.",
         links: [
-          { label: "The Hacker News — SharePoint 0-Day Exploited Pre-Patch", url: "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html" },
-          { label: "CISA Known Exploited Vulnerabilities Catalog", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" }
+          { label: "The Hacker News — SharePoint 0-Day Exploited Pre-Patch", url: "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html" }
         ]
       },
       {
-        title: "CISA Adds Critical Vite Flaw (CVE-2026-140097) to KEV",
+        title: "Vite Development Server Exploitation (CVE-2026-140097)",
         threatActor: "Unknown",
-        summary: "CISA added Vite improper output encoding/escaping flaw CVE-2026-140097 (CVSS v4.0 9.1) to its KEV catalog after active exploitation targeting AI and cloud credentials.",
-        services: "Vite development server and vite-plus.",
-        duration: "Added to CISA KEV Dec 11, 2026 (federal due date Dec 14, 2026).",
-        impact: "Exploitation observed from over 700 source IP addresses.",
+        summary: "Attackers actively exploited Vite improper output encoding flaw CVE-2026-140097 (CVSS v4.0 9.1) across over 700 source IPs—leading to CISA KEV addition on Dec 11 and follow-on campaigns targeting AI/cloud credentials (including Claude and Codex) and implants through mid-December.",
+        services: "Vite development servers, vite-plus, and stored AI/cloud credentials.",
+        duration: "CISA KEV Dec 11, 2026 (federal due date Dec 14); active exploitation reported Dec 11–15, 2026.",
+        impact: "Multi-server exposure, implants, and credential theft across hundreds of IPs.",
         links: [
           { label: "CISA Alert — CVE-2026-140097 Added to KEV", url: "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog" },
-          { label: "Security Affairs — CISA Adds Vite Flaw to KEV", url: "https://securityaffairs.com/205403/security/u-s-cisa-adds-vite-flaw-to-its-known-exploited-vulnerabilities-catalog.html" }
+          { label: "Help Net Security — Vite Dev Server CVE-2026-140097 Exploited", url: "https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/" }
         ]
       },
       {
-        title: "Two U.S. Cyber Command / Pentagon Networks Breach",
+        title: "Two U.S. Cyber Command / Pentagon Networks Breach Claim",
         threatActor: "Unknown",
         summary: "Social-media and hacker-news posts reported intrusions affecting two defense-linked networks.",
         services: "Reportedly two U.S. Cyber Command / Pentagon-associated networks.",
         duration: "Circulated Dec 11, 2026; operational duration unconfirmed.",
         impact: "High-sensitivity claim; no official record count released.",
+        unverified: true,
         links: [
           { label: "BleepingComputer — Hackers Reportedly Breach US Cyber Command", url: "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/" },
           { label: "Security Affairs — US Cyber Command Networks Report", url: "https://securityaffairs.com/205256/intelligence/foreign-nation-state-actors-reportedly-breaches-two-us-cyber-command-networks.html" }
         ]
       },
       {
-        title: "CIA & FBI Network Breaches",
+        title: "CIA & FBI Network Breaches Claim",
         threatActor: "Unknown",
         summary: "Circulating X and Reddit threads claimed network intrusions involving CIA and FBI systems.",
         services: "Alleged intelligence and law-enforcement network segments.",
         duration: "Circulated Dec 11, 2026; unverified exposure window.",
-        impact: "Unverified claims; no official scope or record tally."
+        impact: "Unverified claims; no official scope or record tally.",
+        unverified: true
       },
       {
         title: "Australian Attorney-General's Dept. Family Dispute Resolution Register Breach",
@@ -888,15 +926,8 @@
         summary: "Online reports pointed to leaked internal cloud documents attributed to Samsung Electronics.",
         services: "Internal cloud document storage.",
         duration: "Reported Dec 11, 2026; prior exposure window unknown.",
-        impact: "Document count and sensitivity not officially confirmed."
-      },
-      {
-        title: "Hoa Sen University Data & System Access Listing",
-        threatActor: "Unknown",
-        summary: "Forum posts advertised alleged database and system access for Hoa Sen University.",
-        services: "University web/administrative systems and student/staff records.",
-        duration: "Posted Dec 11, 2026; prior access duration unknown.",
-        impact: "Unverified forum listing; affected user count undisclosed."
+        impact: "Document count and sensitivity not officially confirmed.",
+        unverified: true
       },
       {
         title: "238 Compromised FortiGate Firewalls on Ransomware Staging Server",
@@ -916,14 +947,6 @@
       }
     ],
     12: [
-      {
-        title: "Social Security Administration Preventive Cutoff (Not an SSA Breach)",
-        threatActor: "N/A (preventive cutoff by U.S. Social Security Administration)",
-        summary: "Following attacks on state unemployment portals, the SSA temporarily suspended computer connections linking its systems to state unemployment insurance systems to prevent lateral pivot.",
-        services: "SSA verification links to state unemployment insurance portals (Social Security benefit payments unaffected).",
-        duration: "Announced Dec 12, 2026; no restoration timetable given.",
-        impact: "Primarily slows verification of new unemployment claims (~192,000/week nationally)."
-      },
       {
         title: "LOT Polish Airlines Third-Party Claims Provider Breach",
         threatActor: "Unknown",
@@ -955,14 +978,6 @@
         services: "Gumtree online classifieds platform.",
         duration: "Reported Dec 12, 2026; disruption length undisclosed.",
         impact: "Platform-level incident; affected user count not confirmed."
-      },
-      {
-        title: "Anthropic AI Research Automation Risk Warning",
-        threatActor: "N/A (risk advisory published by Anthropic)",
-        summary: "Anthropic raised its AI research automation risk rating, warning that faster advances make powerful systems harder to assess and control.",
-        services: "Frontier AI research and model evaluation workflows.",
-        duration: "Published Dec 12, 2026.",
-        impact: "Industry-wide AI safety and governance advisory."
       }
     ],
     13: [
@@ -974,34 +989,7 @@
         duration: "Reported Dec 13, 2026; prior access window undisclosed.",
         impact: "Vendor-credential scope; total affected customer count not released.",
         links: [
-          { label: "SecurityWeek — Avant Data Breach", url: "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/" },
-          { label: "AP News — Technology & Cybersecurity", url: "https://apnews.com/hub/technology" }
-        ]
-      }
-    ],
-    14: [
-      {
-        title: "Active Vite Exploitation Stealing AI Logins (CVE-2026-140097)",
-        threatActor: "Unknown",
-        summary: "Attackers exploited a Vite vulnerability with malware targeting unpatched servers to steal credentials for Claude and Codex.",
-        services: "Unpatched Vite servers and stored Claude / Codex login credentials.",
-        duration: "Reported active as of Dec 14, 2026.",
-        impact: "Multi-server exposure; total compromised host count not specified.",
-        links: [
-          { label: "The Hacker News", url: "https://thehackernews.com/" },
-          { label: "BleepingComputer", url: "https://www.bleepingcomputer.com/" }
-        ]
-      },
-      {
-        title: "UK Sanctions Russian Intelligence Unit Over Energy Grid Cyberattack",
-        threatActor: "Russian intelligence unit",
-        summary: "The UK announced sanctions against a Russian intelligence unit in response to a major cyberattack targeting an energy grid.",
-        services: "Energy grid infrastructure.",
-        duration: "Sanctions reported Dec 14, 2026.",
-        impact: "Major energy-grid cyberattack; specific outage figures not specified.",
-        links: [
-          { label: "SecurityWeek", url: "https://www.securityweek.com/" },
-          { label: "Security Affairs", url: "https://securityaffairs.com/" }
+          { label: "SecurityWeek — Avant Data Breach", url: "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/" }
         ]
       }
     ],
@@ -1014,8 +1002,8 @@
         duration: "Disclosed December 2026.",
         impact: "$180 million in sales losses.",
         links: [
-          { label: "BleepingComputer", url: "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/" },
-          { label: "SecurityWeek", url: "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/" }
+          { label: "BleepingComputer — Woolworths $180M Sales Loss", url: "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/" },
+          { label: "SecurityWeek — Woolworths Cyberattack", url: "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/" }
         ]
       },
       {
@@ -1026,8 +1014,8 @@
         duration: "Disclosed December 15, 2026.",
         impact: "Exposure of customer records.",
         links: [
-          { label: "BleepingComputer", url: "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/" },
-          { label: "SecurityWeek", url: "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/" }
+          { label: "BleepingComputer — Barnes & Noble Data Breach", url: "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/" },
+          { label: "SecurityWeek — Retail Cyberattack Coverage", url: "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/" }
         ]
       },
       {
@@ -1038,8 +1026,8 @@
         duration: "Active exploitation reported December 2026.",
         impact: "Unauthorized access to restricted resources.",
         links: [
-          { label: "The Hacker News", url: "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" },
-          { label: "Defused Cyber", url: "https://defusedcyber.com/advisories/citrix-netscaler-cve-2026-141110/" }
+          { label: "The Hacker News — Suspected AI Agent Exploits Citrix NetScaler", url: "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" },
+          { label: "Defused Cyber — CVE-2026-141110 Advisory", url: "https://defusedcyber.com/advisories/citrix-netscaler-cve-2026-141110/" }
         ]
       },
       {
@@ -1050,20 +1038,8 @@
         duration: "Disclosed December 2026.",
         impact: "Hundreds of organizations impacted.",
         links: [
-          { label: "SecurityWeek", url: "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/" },
-          { label: "SecurityAffairs", url: "https://securityaffairs.com/205569/ai/ai-assisted-supply-chain-attack-hits-hundreds-of-organizations-through-deutz-software.html" }
-        ]
-      },
-      {
-        title: "Vite Development Server Exploitation (CVE-2026-140097)",
-        threatActor: "Unknown",
-        summary: "Attackers actively exploited an improper output encoding vulnerability in Vite development servers to deploy implants and steal credentials.",
-        services: "Vite development servers.",
-        duration: "Active exploitation reported December 2026.",
-        impact: "Code execution and credential theft.",
-        links: [
-          { label: "Help Net Security", url: "https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/" },
-          { label: "CISA", url: "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-cve-2026-140097-kev-catalog" }
+          { label: "SecurityWeek — Engine Manufacturer Supply-Chain Attack", url: "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/" },
+          { label: "Security Affairs — AI-Assisted DEUTZ Supply-Chain Attack", url: "https://securityaffairs.com/205569/ai/ai-assisted-supply-chain-attack-hits-hundreds-of-organizations-through-deutz-software.html" }
         ]
       },
       {
@@ -1074,20 +1050,8 @@
         duration: "Disclosed December 14, 2026.",
         impact: "Compromised software updates.",
         links: [
-          { label: "BleepingComputer", url: "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/" },
-          { label: "SecurityWeek", url: "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/" }
-        ]
-      },
-      {
-        title: "Akira Ransomware Infrastructure Takedown",
-        threatActor: "Akira",
-        summary: "International law enforcement operation 'Dystopia' seized over 300 servers and domains associated with the Akira ransomware group, resulting in one arrest.",
-        services: "Ransomware C2 infrastructure.",
-        duration: "Disrupted December 9, 2026.",
-        impact: "300+ servers seized, €3 million recovered.",
-        links: [
-          { label: "BleepingComputer", url: "https://www.bleepingcomputer.com/" },
-          { label: "SecurityWeek", url: "https://www.securityweek.com/" }
+          { label: "BleepingComputer — Mailbird Installer Compromised", url: "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/" },
+          { label: "The Hacker News — Mailbird Coverage", url: "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html" }
         ]
       }
     ]
@@ -1129,6 +1093,7 @@
 
   function makeEventNode(ev) {
     const recent = isWithin24Hours(ev);
+    const panelId = `ev-panel-${nextControlId++}`;
     const item = document.createElement("div");
     item.className = recent ? "event-item is-new" : "event-item";
 
@@ -1136,13 +1101,21 @@
     btn.type = "button";
     btn.className = "event-toggle";
     btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", panelId);
 
     const titleWrap = document.createElement("span");
     titleWrap.className = "event-title-wrap";
 
     const titleSpan = document.createElement("span");
-    titleSpan.textContent = ev.title;
+    titleSpan.textContent = ev.title || "Untitled Incident";
     titleWrap.appendChild(titleSpan);
+
+    if (ev.unverified) {
+      const uv = document.createElement("span");
+      uv.className = "unverified-pill";
+      uv.textContent = "Unverified";
+      titleWrap.appendChild(uv);
+    }
 
     if (recent) {
       const badge = document.createElement("span");
@@ -1156,10 +1129,11 @@
 
     const details = document.createElement("div");
     details.className = "event-summary";
+    details.id = panelId;
     details.hidden = true;
 
     const p = document.createElement("p");
-    p.textContent = ev.summary;
+    p.textContent = ev.summary || "No summary provided.";
     details.appendChild(p);
 
     const actorValue =
@@ -1171,35 +1145,39 @@
     meta.className = "event-meta";
     [
       ["Threat Actor: ", actorValue],
-      ["Services: ", ev.services],
-      ["Duration: ", ev.duration],
-      ["Impact: ", ev.impact]
+      ["Services: ", ev.services || "Not specified."],
+      ["Duration: ", ev.duration || "Not specified."],
+      ["Impact: ", ev.impact || "Not specified."]
     ].forEach(([k, v]) => {
       const li = document.createElement("li");
       const strong = document.createElement("strong");
       strong.textContent = k;
       li.appendChild(strong);
-      li.appendChild(document.createTextNode(v));
+      li.appendChild(document.createTextNode(String(v)));
       meta.appendChild(li);
     });
     details.appendChild(meta);
 
-    const linksWrap = document.createElement("div");
-    linksWrap.className = "reading-links";
-    const heading = document.createElement("strong");
-    heading.textContent = "Further reading:";
-    linksWrap.appendChild(heading);
+    const validLinks = (Array.isArray(ev.links) ? ev.links : []).filter(
+      (lnk) => lnk && typeof lnk.url === "string" && /^https?:\/\//i.test(lnk.url.trim())
+    );
+    if (validLinks.length > 0) {
+      const linksWrap = document.createElement("div");
+      linksWrap.className = "reading-links";
+      const heading = document.createElement("strong");
+      heading.textContent = "Further reading:";
+      linksWrap.appendChild(heading);
 
-    const linksToRender = Array.isArray(ev.links) && ev.links.length > 0 ? ev.links : defaultLinks;
-    linksToRender.forEach((lnk) => {
-      const a = document.createElement("a");
-      a.href = lnk.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = lnk.label;
-      linksWrap.appendChild(a);
-    });
-    details.appendChild(linksWrap);
+      validLinks.forEach((lnk) => {
+        const a = document.createElement("a");
+        a.href = lnk.url.trim();
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = (lnk.label && String(lnk.label).trim()) || lnk.url.trim();
+        linksWrap.appendChild(a);
+      });
+      details.appendChild(linksWrap);
+    }
 
     btn.addEventListener("click", () => {
       const open = btn.getAttribute("aria-expanded") === "true";
@@ -1215,6 +1193,7 @@
 
   function makeDayBox(label, events) {
     const hasNew = events.some((ev) => isWithin24Hours(ev));
+    const listId = `day-list-${nextControlId++}`;
     const box = document.createElement("div");
     box.className = hasNew ? "day-box has-new" : "day-box";
 
@@ -1222,6 +1201,7 @@
     btn.type = "button";
     btn.className = "day-toggle";
     btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", listId);
 
     const left = document.createElement("span");
     left.className = "day-label-wrap";
@@ -1247,6 +1227,7 @@
 
     const list = document.createElement("div");
     list.className = "day-events";
+    list.id = listId;
     list.hidden = true;
     events.forEach((ev) => list.appendChild(makeEventNode(ev)));
 
@@ -1257,7 +1238,8 @@
       if (open) {
         list.querySelectorAll(".event-toggle").forEach((evBtn) => {
           evBtn.setAttribute("aria-expanded", "false");
-          if (evBtn.nextElementSibling) evBtn.nextElementSibling.hidden = true;
+          const panel = evBtn.nextElementSibling;
+          if (panel) panel.hidden = true;
         });
       }
       syncMasterButton();
@@ -1268,27 +1250,58 @@
     return box;
   }
 
-  function renderSchedule(containerId, items) {
-    const container = document.getElementById(containerId);
-    items
-      .filter((d) => Array.isArray(d.events) && d.events.length > 0)
-      .forEach((d) => {
-        container.appendChild(makeDayBox(d.label, d.events));
-      });
+  function renderMonthSection(headingText, ariaLabel, dayEntries) {
+    const active = dayEntries.filter((d) => Array.isArray(d.events) && d.events.length > 0);
+    if (active.length === 0) return;
+
+    const host = document.getElementById("calendar-sections");
+    const h2 = document.createElement("h2");
+    h2.className = "section-heading";
+    h2.textContent = headingText;
+    host.appendChild(h2);
+
+    const grid = document.createElement("section");
+    grid.className = "compact-grid";
+    grid.setAttribute("aria-label", ariaLabel);
+    active.forEach((d) => grid.appendChild(makeDayBox(d.label, d.events)));
+    host.appendChild(grid);
   }
 
-  renderSchedule("september-schedule", septemberDates);
-  renderSchedule("october-schedule", octoberDates);
-  renderSchedule("november-schedule", novemberDates);
+  renderMonthSection("September 2026", "September 2026 security breaches", septemberDates);
+  renderMonthSection("October 2026", "October 2026 security breaches", octoberDates);
+  renderMonthSection("November 2026", "November 2026 security breaches", novemberDates);
 
-  const decContainer = document.getElementById("december-grid");
-  Object.keys(decEvents)
+  const decActive = Object.keys(decEvents)
     .map(Number)
     .filter((day) => Array.isArray(decEvents[day]) && decEvents[day].length > 0)
     .sort((a, b) => a - b)
-    .forEach((day) => {
-      decContainer.appendChild(makeDayBox(`Dec ${day}`, decEvents[day]));
-    });
+    .map((day) => ({ label: `Dec ${day}, 2026`, events: decEvents[day] }));
+
+  renderMonthSection("December 2026", "December 2026 security breaches", decActive);
+
+  const relatedContainer = document.getElementById("related-news");
+  relatedNews.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "related-card";
+    const titleEl = document.createElement("strong");
+    titleEl.textContent = item.title;
+    const descEl = document.createElement("p");
+    descEl.textContent = item.summary;
+    const linkEl = document.createElement("a");
+    linkEl.href = item.url;
+    linkEl.target = "_blank";
+    linkEl.rel = "noopener noreferrer";
+    linkEl.textContent = item.label;
+    card.appendChild(titleEl);
+    card.appendChild(descEl);
+    card.appendChild(linkEl);
+    relatedContainer.appendChild(card);
+  });
+
+  const btcInput = document.getElementById("btc-address");
+  const donateLink = document.getElementById("donate-link");
+  if (btcInput) btcInput.value = BTC_ADDRESS;
+  if (donateLink) donateLink.href = `bitcoin:${BTC_ADDRESS}`;
 
   document.getElementById("toggle-all").addEventListener("click", (e) => {
     const master = e.currentTarget;
@@ -1296,11 +1309,13 @@
     master.setAttribute("aria-pressed", String(expand));
     document.querySelectorAll(".day-toggle").forEach((btn) => {
       btn.setAttribute("aria-expanded", String(expand));
-      if (btn.nextElementSibling) btn.nextElementSibling.hidden = !expand;
+      const panel = btn.nextElementSibling;
+      if (panel) panel.hidden = !expand;
     });
     document.querySelectorAll(".event-toggle").forEach((btn) => {
       btn.setAttribute("aria-expanded", String(expand));
-      if (btn.nextElementSibling) btn.nextElementSibling.hidden = !expand;
+      const panel = btn.nextElementSibling;
+      if (panel) panel.hidden = !expand;
     });
   });
 
@@ -1310,9 +1325,8 @@
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(BTC_ADDRESS);
-        } else {
-          const input = document.getElementById("btc-address");
-          input.select();
+        } else if (btcInput) {
+          btcInput.select();
           document.execCommand("copy");
         }
         copyBtn.textContent = "Copied";
@@ -1328,33 +1342,37 @@
     });
   }
 
-  (async function loadVisitorIp() {
-    const el = document.getElementById("your-ip");
-    if (!el) return;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-    try {
-      const res = await fetch("https://ipwho.is/", { signal: controller.signal });
-      clearTimeout(timer);
-      if (!res.ok) throw new Error("Network response not ok");
-      const data = await res.json();
-      if (data && data.ip) {
-        const parts = [data.ip];
-        if (data.city || data.country) {
-          parts.push([data.city, data.country].filter(Boolean).join(", "));
+  const checkIpBtn = document.getElementById("check-ip-btn");
+  if (checkIpBtn) {
+    checkIpBtn.addEventListener("click", async () => {
+      const el = document.getElementById("your-ip");
+      if (!el) return;
+      el.textContent = "Checking...";
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      try {
+        const res = await fetch("https://ipwho.is/", { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error("Network response not ok");
+        const data = await res.json();
+        if (data && data.ip) {
+          const parts = [data.ip];
+          if (data.city || data.country) {
+            parts.push([data.city, data.country].filter(Boolean).join(", "));
+          }
+          if (data.connection && data.connection.isp) {
+            parts.push(data.connection.isp);
+          }
+          el.textContent = `Your IP: ${parts.join(" · ")}`;
+        } else {
+          el.textContent = "Your IP: Unavailable";
         }
-        if (data.connection && data.connection.isp) {
-          parts.push(data.connection.isp);
-        }
-        el.textContent = `Your IP: ${parts.join(" · ")}`;
-      } else {
+      } catch (_) {
+        clearTimeout(timer);
         el.textContent = "Your IP: Unavailable";
       }
-    } catch (_) {
-      clearTimeout(timer);
-      el.textContent = "Your IP: Unavailable";
-    }
-  })();
+    });
+  }
 </script>
 </body>
 </html>

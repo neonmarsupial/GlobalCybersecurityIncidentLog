@@ -86,7 +86,7 @@ jobs:
                 --body "Automated incident log update for review."
             fi
           else
-            git pull --rebase origin main
+            git pull --rebase --autostash origin main
             git add index.html seen_urls.json
             git commit -m "chore: update cybersecurity incident log"
             git push

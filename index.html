@@ -628,7 +628,7 @@
   <div class="app">
     <header class="masthead">
       <h1>Global Cybersecurity Incident Log</h1>
-      <p class="last-updated" id="last-updated">Last updated: Dec 17, 2026</p>
+      <p class="last-updated" id="last-updated">Last updated: Dec 18, 2026</p>
       <div class="controls-row">
         <button type="button" class="ctrl" id="toggle-all" aria-pressed="false">Expand/Collapse</button>
         <button type="button" class="ctrl" id="sort-toggle" aria-pressed="true">Sort: Newest First</button>
@@ -684,7 +684,7 @@
   </div>
 
 <script>
-  const LATEST_BATCH_DATE = "2026-12-17";
+  const LATEST_BATCH_DATE = "2026-12-18";
 
   const septemberDates = [
     {
@@ -1407,6 +1407,11 @@
           { label: "CISA — CVE-2026-140097 Added to KEV", url: "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-cve-2026-140097-kev-catalog" }
         ]
       }
+    ],
+    18: [
+        {"title": "Critical ServiceNow AI Platform Bug Exploited", "actor": "Unknown", "category": "zeroday", "addedOn": "2026-12-18", "summary": "ServiceNow patched a critical sandbox escape vulnerability (CVE-2026-138442) in its AI platform that allows unauthenticated attackers to execute arbitrary code.", "services": "ServiceNow AI Platform", "duration": "Unknown", "impact": "Arbitrary code execution", "links": [{"label": "The Hacker News", "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"}]},
+        {"title": "SonicWall SMA 1000 Authentication Bypass Exploitation", "actor": "Unknown", "category": "zeroday", "addedOn": "2026-12-18", "summary": "SonicWall issued patches for a critical authentication bypass vulnerability (CVE-2026-152654) in the SMA 1000 Series management API that is actively being exploited.", "services": "SonicWall SMA 1000 Series", "duration": "Unknown", "impact": "Authentication bypass", "links": [{"label": "The Hacker News", "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"}]},
+        {"title": "Critical VMware Vulnerabilities Discovered", "actor": "Unknown", "category": "advisory", "addedOn": "2026-12-18", "summary": "Broadcom released security updates for 13 vulnerabilities in VMware products, including four critical flaws that could lead to VM escape and arbitrary code execution.", "services": "VMware ESX, vCenter, Workstation, Fusion, Remote Console", "duration": "N/A", "impact": "VM escape and arbitrary code execution", "links": [{"label": "The Hacker News", "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html"}]}
     ]
   };
 

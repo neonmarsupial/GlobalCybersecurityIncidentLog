@@ -71,11 +71,11 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html seen_urls.json
 
           if [ "${OPEN_PR}" = "true" ]; then
             BRANCH="chore/incident-log-$(date -u +%Y%m%d-%H%M%S)"
             git checkout -b "${BRANCH}"
+            git add index.html seen_urls.json
             git commit -m "chore: update cybersecurity incident log"
             git push -u origin "${BRANCH}"
             if command -v gh >/dev/null 2>&1; then
@@ -87,6 +87,7 @@ jobs:
             fi
           else
             git pull --rebase origin main
+            git add index.html seen_urls.json
             git commit -m "chore: update cybersecurity incident log"
             git push
           fi

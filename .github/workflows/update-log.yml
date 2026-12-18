@@ -2,7 +2,7 @@ name: Update Incident Log
 
 on:
   schedule:
-    - cron: "0 13 * * *" # 13:00 UTC (7:00 AM CST / 8:00 AM CDT)
+    - cron: "17 13 * * *" # 13:17 UTC (7:17 AM CST / 8:17 AM CDT)
   workflow_dispatch:
     inputs:
       force_days:
@@ -47,22 +47,53 @@ jobs:
       - name: Validate page script
         run: |
           python - <<'EOF'
+          from html.parser import HTMLParser
           import pathlib
-          import re
+          import subprocess
           import sys
 
+          class ScriptExtractor(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.scripts = []
+                  self._buf = None
+
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      attrs_dict = dict(attrs)
+                      if "src" not in attrs_dict:
+                          self._buf = []
+
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self._buf is not None:
+                      self.scripts.append("".join(self._buf))
+                      self._buf = None
+
+              def handle_data(self, data):
+                  if self._buf is not None:
+                      self._buf.append(data)
+
           html = pathlib.Path("index.html").read_text(encoding="utf-8")
-          m = re.search(r"<script>(.*)</script>", html, flags=re.S)
-          if not m:
-              print("Missing inline <script> block in index.html", file=sys.stderr)
+          parser = ScriptExtractor()
+          parser.feed(html)
+
+          if not parser.scripts:
+              print("No inline <script> blocks found in index.html", file=sys.stderr)
               sys.exit(1)
-          pathlib.Path("/tmp/page.js").write_text(m.group(1), encoding="utf-8")
+
+          for idx, code in enumerate(parser.scripts, 1):
+              script_path = pathlib.Path(f"/tmp/page_{idx}.js")
+              script_path.write_text(code, encoding="utf-8")
+              result = subprocess.run(["node", "--check", str(script_path)], check=False)
+              if result.returncode != 0:
+                  print(f"Syntax check failed in inline script #{idx}", file=sys.stderr)
+                  sys.exit(result.returncode)
           EOF
-          node --check /tmp/page.js
 
       - name: Commit or open PR
         env:
           OPEN_PR: ${{ github.event.inputs.open_pr }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "No changes to commit."
@@ -79,14 +110,14 @@ jobs:
             git commit -m "chore: update cybersecurity incident log"
             git push -u origin "${BRANCH}"
             if command -v gh >/dev/null 2>&1; then
-              GH_TOKEN="${{ secrets.GH_PAT }}" gh pr create \
+              gh pr create \
                 --base main \
                 --head "${BRANCH}" \
                 --title "chore: update cybersecurity incident log" \
                 --body "Automated incident log update for review."
             fi
           else
-            git pull --rebase --autostash origin main
+            git pull --rebase origin main
             git add index.html seen_urls.json
             git commit -m "chore: update cybersecurity incident log"
             git push

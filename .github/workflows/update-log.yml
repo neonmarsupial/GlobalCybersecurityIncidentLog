@@ -2,7 +2,7 @@ name: Update Incident Log
 
 on:
   schedule:
-    - cron: "0 13 * * *" # 13:00 UTC (7:00 AM CST / 8:00 AM CDT)
+    - cron: "17 13 * * *" # 13:17 UTC (7:17 AM CST / 8:17 AM CDT)
   workflow_dispatch:
     inputs:
       force_days:
@@ -52,11 +52,15 @@ jobs:
           import sys
 
           html = pathlib.Path("index.html").read_text(encoding="utf-8")
-          m = re.search(r"<script>(.*)</script>", html, flags=re.S)
-          if not m:
+          inline_blocks = [
+              match.group(2)
+              for match in re.finditer(r"<script([^>]*)>(.*?)</script>", html, flags=re.S)
+              if "src=" not in match.group(1)
+          ]
+          if not inline_blocks:
               print("Missing inline <script> block in index.html", file=sys.stderr)
               sys.exit(1)
-          pathlib.Path("/tmp/page.js").write_text(m.group(1), encoding="utf-8")
+          pathlib.Path("/tmp/page.js").write_text("\n\n".join(inline_blocks), encoding="utf-8")
           EOF
           node --check /tmp/page.js
 

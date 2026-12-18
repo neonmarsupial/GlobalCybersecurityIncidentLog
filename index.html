@@ -560,9 +560,20 @@
   }
 
   .visitor-ip {
-    font-size: 0.72rem;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.74rem;
     color: var(--text-muted);
-    margin-top: 10px;
+  }
+
+  .visitor-ip-text[hidden] {
+    display: none;
   }
 
   @media (max-width: 900px) {
@@ -613,7 +624,12 @@
         <a href="bitcoin:bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3" class="donate-link">Donate</a>
       </div>
       <div class="visitor-ip">
-        Your IP: <strong id="ip-val">Checking...</strong> <span id="ip-loc"></span>
+        <span class="visitor-ip-label">Your IP:</span>
+        <span class="visitor-ip-text" id="ip-details" hidden>
+          <strong id="ip-val">Checking...</strong> <span id="ip-loc"></span>
+        </span>
+        <span id="ip-hidden-note">Hidden for privacy</span>
+        <button type="button" class="ctrl" id="toggle-ip" aria-expanded="false">Show My IP</button>
       </div>
     </footer>
   </div>
@@ -1242,6 +1258,7 @@
   let sortOrder = "desc"; // "desc" = newest first, "asc" = oldest first
   let newOnly = false;
   let activeCategory = null; // null | "zeroday" | "breach" | "disruption" | "advisory"
+  let ipLoaded = false;
 
   const CATEGORY_META = {
     zeroday: { label: "Zero-Day", cls: "cat-zeroday", borderCls: "cat-border-zeroday" },
@@ -1678,18 +1695,43 @@
     }
   });
 
-  fetch("https://ipapi.co/json/")
-    .then((res) => res.json())
-    .then((data) => {
-      document.getElementById("ip-val").textContent = data.ip || "Unavailable";
-      if (data.city && data.country_name) {
-        document.getElementById("ip-loc").textContent =
-          `(${data.city}, ${data.country_name}${data.org ? " — " + data.org : ""})`;
-      }
-    })
-    .catch(() => {
-      document.getElementById("ip-val").textContent = "Blocked / Unavailable";
-    });
+  // IP privacy toggle: hidden by default, fetched only when user clicks "Show My IP"
+  document.getElementById("toggle-ip").addEventListener("click", (e) => {
+    const btn = e.currentTarget;
+    const details = document.getElementById("ip-details");
+    const hiddenNote = document.getElementById("ip-hidden-note");
+    const isExpanded = btn.getAttribute("aria-expanded") === "true";
+
+    if (isExpanded) {
+      details.hidden = true;
+      hiddenNote.hidden = false;
+      btn.setAttribute("aria-expanded", "false");
+      btn.textContent = "Show My IP";
+      return;
+    }
+
+    details.hidden = false;
+    hiddenNote.hidden = true;
+    btn.setAttribute("aria-expanded", "true");
+    btn.textContent = "Hide My IP";
+
+    if (!ipLoaded) {
+      ipLoaded = true;
+      fetch("https://ipapi.co/json/")
+        .then((res) => res.json())
+        .then((data) => {
+          document.getElementById("ip-val").textContent = data.ip || "Unavailable";
+          const parts = [data.country_name, data.org].filter(Boolean);
+          if (parts.length) {
+            document.getElementById("ip-loc").textContent = `(${parts.join(" — ")})`;
+          }
+        })
+        .catch(() => {
+          document.getElementById("ip-val").textContent = "Blocked / Unavailable";
+          document.getElementById("ip-loc").textContent = "";
+        });
+    }
+  });
 
   renderAll();
 </script>

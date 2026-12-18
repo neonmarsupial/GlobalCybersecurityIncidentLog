@@ -39,6 +39,7 @@ MODEL_CHAIN = list(
     )
 )
 
+VALID_CATEGORIES = {"zeroday", "breach", "disruption", "advisory"}
 REQUEST_TIMEOUT = 180
 MAX_ATTEMPTS_PER_MODEL = 3
 RETRYABLE_HTTP_CODES = {429, 500, 502, 503, 504}
@@ -127,7 +128,7 @@ def fetch_recent_items(max_per_feed: int = 10) -> list[dict]:
 def _post_generate(model_name: str, prompt: str) -> str:
     endpoint = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{model_name}:generateContent?key={API_KEY}"
+        f"{model_name}:generateContent"
     )
     payload = json.dumps(
         {
@@ -141,7 +142,10 @@ def _post_generate(model_name: str, prompt: str) -> str:
     req = urllib.request.Request(
         endpoint,
         data=payload,
-        headers={"Content-Type": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": API_KEY,
+        },
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
@@ -175,7 +179,7 @@ def call_gemini(prompt: str) -> tuple[str, str]:
                 print(last_error, flush=True)
                 if exc.code not in RETRYABLE_HTTP_CODES:
                     break
-            except (TimeoutError, urllib.error.URLError) as exc:
+            except (TimeoutError, urllib.error.URLError, RuntimeError, ValueError, json.JSONDecodeError) as exc:
                 last_error = (
                     f"Gemini API error ({model_name}, attempt {attempt}): {exc}"
                 )
@@ -206,6 +210,39 @@ def _safe_url(url: str) -> str:
     return "#"
 
 
+def _normalize_category(value, title: str, summary: str) -> str:
+    raw = str(value or "").strip().lower()
+    if raw in VALID_CATEGORIES:
+        return raw
+    text = f"{title} {summary}".lower()
+    if re.search(r"cve-|zero-day|0-day|\bkev\b|pre-patch|unpatched", text):
+        return "zeroday"
+    if re.search(r"risk warning|advisory|sanction|cutoff", text):
+        return "advisory"
+    if re.search(r"ransomware|ddos|denial-of-service|offline|shutdown|disrupt|malware", text):
+        return "disruption"
+    return "breach"
+
+
+def _normalize_verified(value, actor: str, summary: str) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str) and value.strip().lower() in {"false", "0", "no", "unverified"}:
+        return False
+    text = f"{actor} {summary}".lower()
+    if any(k in text for k in ("unverified", "unconfirmed", "forum", "social-media", "x and reddit", "alleged")):
+        return False
+    return True
+
+
+def js_json(obj) -> str:
+    return (
+        json.dumps(obj, ensure_ascii=False)
+        .replace("</", "<\\/")
+        .replace("<!--", "<\\!--")
+    )
+
+
 def insert_december_events(html_text: str, new_incidents: list[dict], batch_date: str) -> tuple[str, int]:
     dec_match = re.search(r"(const decEvents = \{)(.*?)(\n  \};)", html_text, flags=re.DOTALL)
     if not dec_match:
@@ -228,6 +265,10 @@ def insert_december_events(html_text: str, new_incidents: list[dict], batch_date
             continue
 
         actor = _as_text(inc.get("actor"), "Unknown")
+        summary = _as_text(inc.get("summary"), "")
+        category = _normalize_category(inc.get("category"), title, summary)
+        verified = _normalize_verified(inc.get("verified"), actor, summary)
+
         links = []
         for lk in inc.get("links") or []:
             if isinstance(lk, dict) and lk.get("url"):
@@ -245,18 +286,21 @@ def insert_december_events(html_text: str, new_incidents: list[dict], batch_date
                 }
             )
 
-        by_day.setdefault(day, []).append(
-            {
-                "title": title,
-                "actor": actor,
-                "addedOn": batch_date,
-                "summary": _as_text(inc.get("summary"), ""),
-                "services": _as_text(inc.get("services"), "Not specified."),
-                "duration": _as_text(inc.get("duration"), "Not specified."),
-                "impact": _as_text(inc.get("impact"), "Not specified."),
-                "links": links[:2],
-            }
-        )
+        entry = {
+            "title": title,
+            "actor": actor,
+            "category": category,
+            "addedOn": batch_date,
+            "summary": summary,
+            "services": _as_text(inc.get("services"), "Not specified."),
+            "duration": _as_text(inc.get("duration"), "Not specified."),
+            "impact": _as_text(inc.get("impact"), "Not specified."),
+            "links": links[:2],
+        }
+        if not verified:
+            entry["verified"] = False
+
+        by_day.setdefault(day, []).append(entry)
 
     if not by_day:
         return html_text, 0
@@ -264,7 +308,7 @@ def insert_december_events(html_text: str, new_incidents: list[dict], batch_date
     inserted_total = sum(len(v) for v in by_day.values())
     updated_body = body
     for day, items in sorted(by_day.items()):
-        items_js = ",\n        ".join(json.dumps(ev, ensure_ascii=False) for ev in items)
+        items_js = ",\n        ".join(js_json(ev) for ev in items)
         day_pattern = rf"(    {day}:\s*\[)(.*?)(\n    \],?)"
         m = re.search(day_pattern, updated_body, flags=re.DOTALL)
         if m:
@@ -315,12 +359,14 @@ def main() -> None:
     batch_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     prompt = (
-        "Extract ONLY genuine, notable cybersecurity incidents, breaches, attacks, or actively "
-        "exploited vulnerabilities from these feed items. Return ONLY a valid JSON array "
-        "(no markdown fences, no commentary). Each object must have:\n"
+        "Extract ONLY genuine, notable cybersecurity incidents, breaches, attacks, actively "
+        "exploited vulnerabilities, or major advisories/sanctions/cutoffs from these feed items. "
+        "Return ONLY a valid JSON array (no markdown fences, no commentary). Each object must have:\n"
         '- "title": concise incident title\n'
         '- "december_day": integer 1-31 if the incident occurred/was reported in December 2026, else null\n'
         '- "actor": named threat group/nation-state/extortion group if reported, or "Unknown" if unknown/unattributed\n'
+        '- "category": one of "zeroday", "breach", "disruption", or "advisory" (use "advisory" for non-breach warnings, sanctions, or preventive cutoffs)\n'
+        '- "verified": boolean; false if the item rests solely on social media, forum claims, or unverified reports, otherwise true\n'
         '- "summary": 1-2 sentence summary\n'
         '- "services": affected systems/services\n'
         '- "duration": timeframe/duration\n'

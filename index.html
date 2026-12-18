@@ -102,11 +102,23 @@
   }
 
   .controls-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 190px));
     justify-content: center;
     gap: 8px;
+    width: 100%;
+    max-width: 820px;
+  }
+
+  .controls-row button.ctrl {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 10px;
+    line-height: 1.2;
+    text-align: center;
   }
 
   button.ctrl {
@@ -134,10 +146,10 @@
 
   .legend-bar {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: 6px;
+    width: 100%;
     padding-top: 4px;
   }
 
@@ -145,17 +157,30 @@
     font-size: 0.7rem;
     font-weight: 700;
     color: var(--text-muted);
-    margin-right: 2px;
+    text-align: center;
+  }
+
+  .legend-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 160px));
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 860px;
   }
 
   .legend-btn {
     appearance: none;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    width: 100%;
     gap: 5px;
     font-size: 0.7rem;
     font-weight: 700;
-    padding: 6px 12px;
+    line-height: 1.2;
+    text-align: center;
+    padding: 6px 10px;
     border-radius: 999px;
     border: 1px solid transparent;
     cursor: pointer;
@@ -677,12 +702,14 @@
         <button type="button" class="ctrl" id="advisories-toggle" aria-pressed="false">Related News &amp; Advisories</button>
       </div>
       <div class="legend-bar" aria-label="Incident category legend and filter">
-        <span class="legend-label">Legend (click to filter):</span>
-        <button type="button" class="legend-btn cat-zeroday" data-cat="zeroday" aria-pressed="false">Zero-Day / KEV</button>
-        <button type="button" class="legend-btn cat-breach" data-cat="breach" aria-pressed="false">Breach / Leak</button>
-        <button type="button" class="legend-btn cat-disruption" data-cat="disruption" aria-pressed="false">Disruption / Outage</button>
-        <button type="button" class="legend-btn cat-advisory" data-cat="advisory" aria-pressed="false">Advisory / Other</button>
-        <button type="button" class="legend-btn cat-ai" id="ai-filter-toggle" aria-pressed="false">AI / Agentic</button>
+        <span class="legend-label">Legend (click to filter)</span>
+        <div class="legend-buttons">
+          <button type="button" class="legend-btn cat-zeroday" data-cat="zeroday" aria-pressed="false">Zero-Day / KEV</button>
+          <button type="button" class="legend-btn cat-breach" data-cat="breach" aria-pressed="false">Breach / Leak</button>
+          <button type="button" class="legend-btn cat-disruption" data-cat="disruption" aria-pressed="false">Disruption / Outage</button>
+          <button type="button" class="legend-btn cat-advisory" data-cat="advisory" aria-pressed="false">Advisory / Other</button>
+          <button type="button" class="legend-btn cat-ai" id="ai-filter-toggle" aria-pressed="false">AI / Agentic</button>
+        </div>
       </div>
     </header>
 
@@ -1470,7 +1497,6 @@
       }
     ],
     18: [
-        {"title": "Commercial Spyware Vendor Candiru Used Zero-Click Exploit to Target WeChat Android Users", "actor": "Candiru", "isNew": true, "ai": false, "addedOn": "2026-12-18", "summary": "Citizen Lab uncovered 'BADFRIEND', a zero-click exploit developed by commercial spyware vendor Candiru targeting WeChat on Android via its friend-request feature.", "services": "WeChat (Android)", "duration": "Unknown", "impact": "Remote zero-click device compromise and spyware delivery against targeted WeChat Android users.", "links": [{"label": "Security Affairs", "url": "https://securityaffairs.com/205878/uncategorized/commercial-spyware-vendor-candiru-used-zero-click-exploit-to-target-wechat-android-users.html"}]},
       {
         title: "Critical ServiceNow AI Platform Bug Exploited",
         actor: "Unknown",

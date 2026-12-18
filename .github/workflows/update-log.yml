@@ -2,20 +2,36 @@ name: Update Incident Log
 
 on:
   schedule:
-    - cron: "0 13 * * *" # Runs daily at 13:00 UTC (7:00 AM CST)
-  workflow_dispatch: # Lets you trigger a run manually anytime
+    - cron: "0 13 * * *" # 13:00 UTC (7:00 AM CST / 8:00 AM CDT)
+  workflow_dispatch:
+    inputs:
+      force_days:
+        description: "Optional comma-separated December days to re-check (e.g. 15,16,17)"
+        required: false
+        default: ""
+      open_pr:
+        description: "Open a PR instead of pushing directly to main (true/false)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-incident-log
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.GH_PAT }}
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -25,16 +41,52 @@ jobs:
       - name: Fetch feeds and update index.html
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE_DAYS: ${{ github.event.inputs.force_days }}
         run: python update_log.py
 
-      - name: Commit and push updates
+      - name: Validate page script
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add index.html seen_urls.json
+          python - <<'EOF'
+          import pathlib
+          import re
+          import sys
+
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          m = re.search(r"<script>(.*)</script>", html, flags=re.S)
+          if not m:
+              print("Missing inline <script> block in index.html", file=sys.stderr)
+              sys.exit(1)
+          pathlib.Path("/tmp/page.js").write_text(m.group(1), encoding="utf-8")
+          EOF
+          node --check /tmp/page.js
+
+      - name: Commit or open PR
+        env:
+          OPEN_PR: ${{ github.event.inputs.open_pr }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html seen_urls.json
+
+          if [ "${OPEN_PR}" = "true" ]; then
+            BRANCH="chore/incident-log-$(date -u +%Y%m%d-%H%M%S)"
+            git checkout -b "${BRANCH}"
+            git commit -m "chore: update cybersecurity incident log"
+            git push -u origin "${BRANCH}"
+            if command -v gh >/dev/null 2>&1; then
+              GH_TOKEN="${{ secrets.GH_PAT }}" gh pr create \
+                --base main \
+                --head "${BRANCH}" \
+                --title "chore: update cybersecurity incident log" \
+                --body "Automated incident log update for review."
+            fi
+          else
+            git pull --rebase origin main
             git commit -m "chore: update cybersecurity incident log"
             git push
-          else
-            echo "No changes to commit."
           fi

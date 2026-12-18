@@ -241,11 +241,12 @@
 
   .breaking-header {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 8px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 3px;
+    margin-bottom: 10px;
   }
 
   .breaking-header h2 {
@@ -879,7 +880,6 @@
     }
   ];
 
-  // Active December 2026 dates only; empty dates are skipped automatically.
   const decEvents = {
     3: [
       {
@@ -1508,9 +1508,9 @@
     ]
   };
 
-  let sortOrder = "desc"; // "desc" = newest first, "asc" = oldest first
+  let sortOrder = "desc";
   let newOnly = false;
-  let activeCategory = null; // null | "zeroday" | "breach" | "disruption" | "advisory"
+  let activeCategory = null;
   let aiOnly = false;
   let showAdvisoriesOnly = false;
   let ipLoaded = false;
@@ -1776,7 +1776,6 @@
     });
     details.appendChild(meta);
 
-    // Only show "Further reading" when the event has real source links
     const realLinks = Array.isArray(ev.links)
       ? ev.links.filter((lnk) => lnk && lnk.url && lnk.url !== "#")
       : [];
@@ -2141,7 +2140,6 @@
     }
   });
 
-  // IP privacy toggle: hidden by default, fetched only when user clicks "Show My IP"
   document.getElementById("toggle-ip").addEventListener("click", (e) => {
     const btn = e.currentTarget;
     const details = document.getElementById("ip-details");

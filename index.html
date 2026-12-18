@@ -120,7 +120,6 @@
     color: #ffffff;
   }
 
-  /* Legend Bar */
   .legend-bar {
     display: flex;
     flex-wrap: wrap;
@@ -198,7 +197,6 @@
     border-color: var(--cat-advisory-border);
   }
 
-  /* Breaking News Strip */
   .breaking-panel {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -502,7 +500,6 @@
     word-break: break-word;
   }
 
-  /* Support Footer */
   .donate-box {
     margin-top: 20px;
     background: var(--surface);
@@ -609,11 +606,11 @@
       <h2>Enjoying our work?</h2>
       <p>Support ongoing updates and hosting by sending Bitcoin to the wallet address below.</p>
       <div class="btc-row">
-        <span class="btc-address" id="btc-addr">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</span>
+        <span class="btc-address" id="btc-addr">bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3</span>
         <button type="button" class="ctrl" id="copy-btc">Copy</button>
       </div>
       <div>
-        <a href="index.html" class="donate-link">Donate</a>
+        <a href="bitcoin:bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3" class="donate-link">Donate</a>
       </div>
       <div class="visitor-ip">
         Your IP: <strong id="ip-val">Checking...</strong> <span id="ip-loc"></span>
@@ -1318,16 +1315,13 @@
         const cat = classifyEvent(item.ev);
         let score = 0;
 
-        // Repeat company/vendor hits
         REPEAT_KEYWORDS.forEach((kw) => {
           if (text.includes(kw) && orgCounts[kw] > 1) score += 25 * (orgCounts[kw] - 1);
         });
 
-        // Scale / stock value / major institution signals
         if (/billion|\$6\.3b|million|14 million|5\.3 million|500,000|17\+ states|2,000 organizations|4,300/.test(text)) score += 30;
         if (/binance|microsoft|github|samsung|nestlé|pentagon|cyber command|social security|czech|citrix|sharepoint|hashicorp/.test(text)) score += 20;
 
-        // Zero-day / active exploitation & recency
         if (cat === "zeroday") score += 22;
         if (isEventNew(item.ev)) score += 30;
         score += (item.monthSort / 100);
@@ -1549,7 +1543,6 @@
       card.appendChild(impact);
 
       card.addEventListener("click", () => {
-        // Clear filters if needed so the target event is guaranteed visible
         if (activeCategory !== null && activeCategory !== item.cat) {
           activeCategory = null;
           document.querySelectorAll(".legend-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));

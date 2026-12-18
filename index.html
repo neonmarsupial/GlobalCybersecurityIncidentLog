@@ -319,8 +319,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    padding: 4px 8px;
-    min-height: 26px;
+    padding: 5px 8px;
+    min-height: 36px;
     text-align: left;
     font-size: 0.77rem;
     font-weight: 700;
@@ -427,7 +427,7 @@
     border: 0;
     background: transparent;
     color: var(--text);
-    padding: 4px 6px;
+    padding: 5px 6px;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -588,7 +588,7 @@
   <div class="app">
     <header class="masthead">
       <h1>Global Cybersecurity Incident Log</h1>
-      <p class="last-updated" id="last-updated">Last updated: Dec 18, 2026</p>
+      <p class="last-updated" id="last-updated">Last updated: Dec 17, 2026</p>
       <div class="controls-row">
         <button type="button" class="ctrl" id="toggle-all" aria-pressed="false">Expand/Collapse</button>
         <button type="button" class="ctrl" id="sort-toggle" aria-pressed="true">Sort: Newest First</button>
@@ -603,10 +603,10 @@
       </div>
     </header>
 
-    <section class="breaking-panel" aria-label="Breaking News highlights">
+    <section class="breaking-panel" aria-label="Highlights">
       <div class="breaking-header">
-        <h2>Breaking News</h2>
-        <span class="breaking-sub">Top high-impact events scored by scale, repeat organization hits &amp; active zero-day/recency signals</span>
+        <h2>Highlights</h2>
+        <span class="breaking-sub">Top incidents scored by scale, repeat mentions, exploitation signals &amp; recency</span>
       </div>
       <div class="breaking-grid" id="breaking-grid"></div>
     </section>
@@ -635,7 +635,7 @@
   </div>
 
 <script>
-  const LATEST_BATCH_DATE = "2026-12-18";
+  const LATEST_BATCH_DATE = "2026-12-17";
 
   const defaultLinks = [
     { label: "CISA Known Exploited Vulnerabilities Catalog", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" },
@@ -1252,26 +1252,6 @@
           { label: "AP News — Technology & Cybersecurity", url: "https://apnews.com/hub/technology" }
         ]
       }
-    ],
-<<<<<<< Updated upstream
-    17: [
-        {"title": "CISA Adds Barracuda, Drupal, and Ping Identity Flaws to KEV Catalog", "actor": "Unknown", "addedOn": "2026-12-18", "summary": "CISA added multiple vulnerabilities, including a Ping Identity PingAM flaw (CVE-2026-133146), to its Known Exploited Vulnerabilities catalog due to evidence of active exploitation.", "services": "Barracuda, Drupal, Ping Identity PingAM", "duration": "Ongoing", "impact": "Active exploitation of identified vulnerabilities in enterprise software.", "links": [{"label": "Security Affairs", "url": "https://securityaffairs.com/205827/hacking/u-s-cisa-adds-barracuda-drupal-and-ping-identity-pingam-flaws-to-its-known-exploited-vulnerabilities-catalog.html"}]}
-=======
-    16: [
-        {"title": "FortiWeb vulnerability exploitation", "actor": "Unknown", "addedOn": "2026-12-18", "summary": "Attackers are exploiting CVE-2026-142383 to create unauthorized admin accounts, steal TLS keys, and pivot internally within networks.", "services": "FortiWeb", "duration": "Ongoing", "impact": "Unauthorized admin access, credential theft, and lateral movement", "links": [{"label": "SecurityWeek", "url": "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/"}]}
-    ],
-    17: [
-        {"title": "Booking.com third-party identity verification breach", "actor": "Unknown", "addedOn": "2026-12-18", "summary": "A third-party identity verification service provider suffered a data breach exposing sensitive personal information and identification documents of Booking.com users.", "services": "Identity verification service", "duration": "Unknown", "impact": "Exposure of sensitive personal information and ID documents", "links": [{"label": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/"}]},
-        {"title": "Redis development infrastructure breach", "actor": "Unknown", "addedOn": "2026-12-18", "summary": "Attackers gained unauthorized access to Redis development and software release infrastructure, leading to the exposure of customer database backups.", "services": "Redis development and release infrastructure", "duration": "Unknown", "impact": "Unauthorized access to internal systems and customer database backups", "links": [{"label": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/"}]},
-        {"title": "Keenadu Android malware campaign", "actor": "Unknown", "addedOn": "2026-12-18", "summary": "German authorities sinkholed the Keenadu Android backdoor and are using the malware's own infrastructure to alert infected users.", "services": "Android devices", "duration": "Ongoing", "impact": "Infection of Android devices with backdoor malware", "links": [{"label": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/"}]},
-        {"title": "NemesIIS ransomware exploitation", "actor": "Unknown", "addedOn": "2026-12-18", "summary": "Attackers are exploiting vulnerabilities in IIS servers to conduct reconnaissance and deploy ransomware, notably impacting the US Department of Justice.", "services": "IIS servers, DOJ crisis communications system", "duration": "Ongoing", "impact": "Ransomware deployment and theft of database backups", "links": [{"label": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/"}, {"label": "SecurityWeek", "url": "https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/"}]},
-        {"title": "SAP NetWeaver authentication bypass exploitation", "actor": "Unknown", "addedOn": "2026-12-18", "summary": "Attackers are actively exploiting a maximum-severity vulnerability in SAP NetWeaver to bypass authentication and impersonate users.", "services": "SAP NetWeaver", "duration": "Ongoing", "impact": "Authentication bypass and user impersonation", "links": [{"label": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/"}]},
-        {"title": "Windows IIS2Bleed (HTTP.sys) exploitation", "actor": "Unknown", "addedOn": "2026-12-18", "summary": "Attackers are actively exploiting a high-severity flaw (CVE-2026-145705) in the Windows HTTP.sys kernel driver to view memory from privileged processes.", "services": "Windows HTTP.sys kernel driver", "duration": "Ongoing", "impact": "Unauthorized memory access from privileged processes", "links": [{"label": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/"}]},
-        {"title": "Candiru-linked WeChat zero-click exploit", "actor": "Candiru", "addedOn": "2026-12-18", "summary": "A zero-click exploit allowed attackers to execute code on Android devices via WeChat friend requests, linked to spyware vendor Candiru.", "services": "WeChat for Android", "duration": "Fixed in October 2026", "impact": "Remote code execution on Android devices", "links": [{"label": "The Hacker News", "url": "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html"}]},
-        {"title": "WebRTC payment card skimmer campaign", "actor": "Unknown", "addedOn": "2026-12-18", "summary": "Attackers are abusing the jsDelivr and Lowe's CDNs to serve malicious JavaScript that deploys WebRTC-based payment card skimmers on e-commerce sites.", "services": "jsDelivr CDN, Lowe's CDN, E-commerce websites", "duration": "Ongoing", "impact": "Theft of payment card information", "links": [{"label": "The Hacker News", "url": "https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html"}]},
-        {"title": "Abbott data breach", "actor": "Unknown", "addedOn": "2026-12-18", "summary": "A cyberattack on Abbott's Cancer Diagnostics business (formerly Exact Sciences) has impacted approximately 14.5 million individuals.", "services": "Abbott Cancer Diagnostics systems", "duration": "Unknown", "impact": "Data breach affecting 14.5 million people", "links": [{"label": "SecurityWeek", "url": "https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/"}]},
-        {"title": "Cisco ASA/FTD firewall RCE exploitation", "actor": "Unknown", "addedOn": "2026-12-18", "summary": "Attackers are exploiting CVE-2026-131524 to execute code with root privileges on Cisco ASA and FTD firewall appliances.", "services": "Cisco ASA and FTD firewalls", "duration": "Ongoing", "impact": "Remote code execution with root privileges", "links": [{"label": "SecurityWeek", "url": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/"}]}
->>>>>>> Stashed changes
     ]
   };
 
@@ -1287,9 +1267,19 @@
     advisory: { label: "Advisory", cls: "cat-advisory", borderCls: "cat-border-advisory" }
   };
 
+  function getEventActor(ev) {
+    const raw = ev.threatActor ?? ev.actor ?? "";
+    const text = String(raw).trim();
+    return text || "Unknown";
+  }
+
+  function getEventTimestamp(ev) {
+    return ev.addedAt || ev.addedDate || ev.addedOn || ev.createdAt || "";
+  }
+
   function classifyEvent(ev) {
     if (ev.category && CATEGORY_META[ev.category]) return ev.category;
-    const text = `${ev.title || ""} ${ev.summary || ""} ${ev.actor || ""}`.toLowerCase();
+    const text = `${ev.title || ""} ${ev.summary || ""} ${getEventActor(ev)}`.toLowerCase();
     if (/cve-|zero-day|0-day|\bkev\b|pre-patch|unpatched/.test(text)) return "zeroday";
     if (/risk warning|advisory|n\/a \(/.test(text)) return "advisory";
     if (/ransomware|ddos|denial-of-service|offline|shutdown|cutoff|disrupt|malware|turntag|compromised fortigate/.test(text)) return "disruption";
@@ -1298,7 +1288,15 @@
 
   function isEventNew(ev) {
     if (Boolean(ev.isNew)) return true;
-    if (ev.addedOn && ev.addedOn === LATEST_BATCH_DATE) return true;
+    const ts = getEventTimestamp(ev);
+    if (!ts) return false;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(ts)) {
+      return ts === LATEST_BATCH_DATE;
+    }
+    const parsed = Date.parse(ts);
+    if (!Number.isNaN(parsed)) {
+      return (Date.now() - parsed) <= 24 * 60 * 60 * 1000;
+    }
     return false;
   }
 
@@ -1323,22 +1321,18 @@
   }
 
   function scoreBreakingEvents(months) {
-    const REPEAT_KEYWORDS = ["hashicorp", "microsoft", "exchange", "sharepoint", "apexx", "citrix", "netscaler", "github", "changi", "nestlé", "binance", "woolworths", "australia post"];
-    const orgCounts = {};
+    const titleCounts = {};
     const allItems = [];
 
     months.forEach((m) => {
       m.days.forEach((d) => {
-        d.events.forEach((ev, idx) => {
-          const text = `${ev.title || ""} ${ev.summary || ""}`.toLowerCase();
-          REPEAT_KEYWORDS.forEach((kw) => {
-            if (text.includes(kw)) orgCounts[kw] = (orgCounts[kw] || 0) + 1;
-          });
+        d.events.forEach((ev) => {
+          const normTitle = (ev.title || "").toLowerCase().trim();
+          if (normTitle) titleCounts[normTitle] = (titleCounts[normTitle] || 0) + 1;
           allItems.push({
             monthId: m.id,
             dayKey: d.key,
             dayLabel: d.label,
-            eventIdx: idx,
             monthSort: d.monthSort || m.monthOrder * 100,
             ev
           });
@@ -1349,17 +1343,14 @@
     return allItems
       .map((item) => {
         const text = `${item.ev.title || ""} ${item.ev.summary || ""} ${item.ev.impact || ""}`.toLowerCase();
+        const normTitle = (item.ev.title || "").toLowerCase().trim();
         const cat = classifyEvent(item.ev);
         let score = 0;
 
-        REPEAT_KEYWORDS.forEach((kw) => {
-          if (text.includes(kw) && orgCounts[kw] > 1) score += 25 * (orgCounts[kw] - 1);
-        });
-
-        if (/billion|\$6\.3b|million|14 million|5\.3 million|500,000|17\+ states|2,000 organizations|4,300/.test(text)) score += 30;
-        if (/binance|microsoft|github|samsung|nestlé|pentagon|cyber command|social security|czech|citrix|sharepoint|hashicorp/.test(text)) score += 20;
-
-        if (cat === "zeroday") score += 22;
+        if (titleCounts[normTitle] > 1) score += 20 * (titleCounts[normTitle] - 1);
+        if (/\b\d[\d,.]*\s*(million|billion|thousand)\b|\$[\d,.]+\s*[bm]\b/i.test(text)) score += 25;
+        if (cat === "zeroday") score += 20;
+        if (cat === "disruption") score += 10;
         if (isEventNew(item.ev)) score += 30;
         score += (item.monthSort / 100);
 
@@ -1402,6 +1393,7 @@
     const item = document.createElement("div");
     item.className = `event-item ${metaInfo.borderCls}`;
     item.id = eventDomId;
+    item.dataset.eventTitle = ev.title || "";
 
     const btn = document.createElement("button");
     btn.type = "button";
@@ -1438,12 +1430,10 @@
     p.textContent = ev.summary;
     details.appendChild(p);
 
-    const actorValue = ev.actor && String(ev.actor).trim() ? ev.actor : "Unknown";
-
     const meta = document.createElement("ul");
     meta.className = "event-meta";
     [
-      ["Threat Actor: ", actorValue],
+      ["Threat Actor: ", getEventActor(ev)],
       ["Services: ", ev.services],
       ["Duration: ", ev.duration],
       ["Impact: ", ev.impact]
@@ -1463,12 +1453,13 @@
     heading.textContent = "Further reading:";
     linksWrap.appendChild(heading);
 
-    (ev.links && ev.links.length >= 2 ? ev.links : defaultLinks).forEach((lnk) => {
+    const linksToRender = (Array.isArray(ev.links) && ev.links.length > 0) ? ev.links : defaultLinks;
+    linksToRender.forEach((lnk) => {
       const a = document.createElement("a");
       a.href = lnk.url;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      a.textContent = lnk.label;
+      a.textContent = lnk.label || lnk.url;
       linksWrap.appendChild(a);
     });
     details.appendChild(linksWrap);
@@ -1580,9 +1571,11 @@
       card.appendChild(impact);
 
       card.addEventListener("click", () => {
-        if (activeCategory !== null && activeCategory !== item.cat) {
+        if (activeCategory !== null || newOnly) {
           activeCategory = null;
+          newOnly = false;
           document.querySelectorAll(".legend-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
+          document.getElementById("new-only-toggle").setAttribute("aria-pressed", "false");
           renderAll();
         }
         const dayBox = document.querySelector(`[data-day-key="${item.dayKey}"]`);
@@ -1593,7 +1586,9 @@
             dayBtn.setAttribute("aria-expanded", "true");
             dayList.hidden = false;
           }
-          const evNode = dayBox.querySelectorAll(".event-item")[item.eventIdx];
+          const evNode = Array.from(dayBox.querySelectorAll(".event-item")).find(
+            (el) => el.dataset.eventTitle === (item.ev.title || "")
+          );
           if (evNode) {
             const evBtn = evNode.querySelector(".event-toggle");
             const evSum = evNode.querySelector(".event-summary");

@@ -101,6 +101,79 @@
     color: var(--text-muted);
   }
 
+  .search-wrap {
+    width: 100%;
+    max-width: 820px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .search-box {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-input {
+    width: 100%;
+    min-height: 38px;
+    padding: 7px 36px 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-muted);
+    color: var(--text);
+    font-size: 0.82rem;
+    line-height: 1.25;
+    outline: none;
+    transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .search-input:focus {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-bg);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-clear[hidden] {
+    display: none;
+  }
+
+  .search-clear:hover {
+    background: var(--border-soft);
+    color: var(--text);
+  }
+
+  .search-meta {
+    width: 100%;
+    min-height: 16px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-align: left;
+    padding: 0 2px;
+  }
+
   .controls-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(135px, 190px));
@@ -695,6 +768,22 @@
     <header class="masthead">
       <h1>Global Cybersecurity Incident Log</h1>
       <p class="last-updated" id="last-updated">Last updated: Dec 18, 2026</p>
+      <div class="search-wrap">
+        <div class="search-box">
+          <input
+            type="search"
+            id="incident-search"
+            class="search-input"
+            aria-label="Search incidents"
+            placeholder="Search incidents (name, CVE, actor, vendor...)"
+            maxlength="100"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+        <div class="search-meta" id="search-count" aria-live="polite"></div>
+      </div>
       <div class="controls-row">
         <button type="button" class="ctrl" id="toggle-all" aria-pressed="false">Expand/Collapse</button>
         <button type="button" class="ctrl" id="sort-toggle" aria-pressed="true">Sort: Newest First</button>
@@ -754,6 +843,7 @@
 
 <script>
   const LATEST_BATCH_DATE = "2026-12-19";
+  const MAX_SEARCH_LENGTH = 100;
 
   const septemberDates = [
     {
@@ -1556,6 +1646,8 @@
   let activeCategory = null;
   let aiOnly = false;
   let showAdvisoriesOnly = false;
+  let searchQuery = "";
+  let searchDebounceTimer = null;
   let ipLoaded = false;
 
   const CATEGORY_META = {
@@ -1564,6 +1656,20 @@
     disruption: { label: "Disruption", cls: "cat-disruption", borderCls: "cat-border-disruption" },
     advisory: { label: "Advisory", cls: "cat-advisory", borderCls: "cat-border-advisory" }
   };
+
+  function isSafeUrl(url) {
+    if (typeof url !== "string") return null;
+    const trimmed = url.trim();
+    if (!trimmed) return null;
+    if (/[\u0000-\u001f\u007f\s]/.test(trimmed)) return null;
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol !== "https:") return null;
+      return parsed.href;
+    } catch {
+      return null;
+    }
+  }
 
   function getEventActor(ev) {
     const raw = ev.threatActor ?? ev.actor ?? "";
@@ -1631,6 +1737,34 @@
   function isEventUpdated(ev) {
     if (isEventNew(ev)) return false;
     return isWithin24Hours(getUpdatedTimestamp(ev));
+  }
+
+  function getSearchTerms(query) {
+    const normalized = String(query || "")
+      .slice(0, MAX_SEARCH_LENGTH)
+      .trim()
+      .toLowerCase();
+    if (!normalized) return [];
+    return normalized.split(/\s+/).filter(Boolean);
+  }
+
+  function matchesSearchQuery(ev, terms) {
+    if (!terms.length) return true;
+    const linkLabels = Array.isArray(ev.links)
+      ? ev.links.map((lnk) => (lnk && lnk.label ? String(lnk.label) : "")).join(" ")
+      : "";
+    const haystack = [
+      ev.title || "",
+      ev.summary || "",
+      getEventActor(ev),
+      ev.services || "",
+      ev.duration || "",
+      ev.impact || "",
+      ev.ai_notes || "",
+      linkLabels
+    ].join(" ").toLowerCase();
+
+    return terms.every((term) => haystack.includes(term));
   }
 
   function buildAllMonths() {
@@ -1719,7 +1853,7 @@
     master.setAttribute("aria-pressed", String(allOpen));
   }
 
-  function makeEventNode(ev, eventDomId, dateLabel) {
+  function makeEventNode(ev, eventDomId, dateLabel, autoExpand = false) {
     const cat = classifyEvent(ev);
     const metaInfo = CATEGORY_META[cat];
     const aiFlag = isAIEvent(ev);
@@ -1737,7 +1871,7 @@
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "event-toggle";
-    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-expanded", String(autoExpand));
     btn.setAttribute("aria-controls", summaryId);
 
     const titleWrap = document.createElement("span");
@@ -1786,10 +1920,10 @@
     const details = document.createElement("div");
     details.className = "event-summary";
     details.id = summaryId;
-    details.hidden = true;
+    details.hidden = !autoExpand;
 
     const p = document.createElement("p");
-    p.textContent = ev.summary;
+    p.textContent = ev.summary || "Not specified.";
     details.appendChild(p);
 
     const meta = document.createElement("ul");
@@ -1819,22 +1953,29 @@
     });
     details.appendChild(meta);
 
-    const realLinks = Array.isArray(ev.links)
-      ? ev.links.filter((lnk) => lnk && lnk.url && lnk.url !== "#")
+    const safeLinks = Array.isArray(ev.links)
+      ? ev.links
+          .map((lnk) => {
+            const safeHref = lnk ? isSafeUrl(lnk.url) : null;
+            if (!safeHref) return null;
+            return { label: lnk.label || safeHref, href: safeHref };
+          })
+          .filter(Boolean)
       : [];
-    if (realLinks.length > 0) {
+
+    if (safeLinks.length > 0) {
       const linksWrap = document.createElement("div");
       linksWrap.className = "reading-links";
       const heading = document.createElement("strong");
       heading.textContent = "Further reading:";
       linksWrap.appendChild(heading);
 
-      realLinks.forEach((lnk) => {
+      safeLinks.forEach((lnk) => {
         const a = document.createElement("a");
-        a.href = lnk.url;
+        a.href = lnk.href;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.textContent = lnk.label || lnk.url;
+        a.textContent = lnk.label;
         linksWrap.appendChild(a);
       });
       details.appendChild(linksWrap);
@@ -1852,7 +1993,7 @@
     return item;
   }
 
-  function makeDayBox(dayObj, filteredEvents) {
+  function makeDayBox(dayObj, filteredEvents, autoExpand = false) {
     const hasNew = filteredEvents.some((ev) => isEventNew(ev));
     const hasUpdated = filteredEvents.some((ev) => isEventUpdated(ev));
     const listId = `day-events-${dayObj.key}`;
@@ -1867,7 +2008,7 @@
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "day-toggle";
-    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-expanded", String(autoExpand));
     btn.setAttribute("aria-controls", listId);
 
     const left = document.createElement("span");
@@ -1900,9 +2041,9 @@
     const list = document.createElement("div");
     list.className = "day-events";
     list.id = listId;
-    list.hidden = true;
+    list.hidden = !autoExpand;
     filteredEvents.forEach((ev, idx) => {
-      list.appendChild(makeEventNode(ev, `ev-${dayObj.key}-${idx}`));
+      list.appendChild(makeEventNode(ev, `ev-${dayObj.key}-${idx}`, null, autoExpand));
     });
 
     btn.addEventListener("click", () => {
@@ -2011,11 +2152,12 @@
     });
   }
 
-  function renderAdvisories(months) {
+  function renderAdvisories(months, terms) {
     const panel = document.getElementById("advisories-panel");
     const list = document.getElementById("advisories-list");
     list.innerHTML = "";
 
+    const autoExpand = terms.length > 0;
     const advisories = [];
     months.forEach((m) => {
       m.days.forEach((d) => {
@@ -2023,6 +2165,7 @@
           if (classifyEvent(ev) === "advisory") {
             if (newOnly && !isEventNew(ev) && !isEventUpdated(ev)) return;
             if (aiOnly && !isAIEvent(ev)) return;
+            if (!matchesSearchQuery(ev, terms)) return;
             advisories.push({ dayLabel: d.label, ev, id: `adv-${d.key}-${idx}` });
           }
         });
@@ -2031,28 +2174,33 @@
 
     if (activeCategory && activeCategory !== "advisory") {
       panel.hidden = true;
-      return;
+      return 0;
     }
 
     if (advisories.length === 0) {
       panel.hidden = true;
-      return;
+      return 0;
     }
 
     panel.hidden = false;
     advisories.forEach((item) => {
-      list.appendChild(makeEventNode(item.ev, item.id, item.dayLabel));
+      list.appendChild(makeEventNode(item.ev, item.id, item.dayLabel, autoExpand));
     });
+    return advisories.length;
   }
 
   function renderAll() {
     const months = buildAllMonths();
     renderBreakingNews(months);
 
+    const terms = getSearchTerms(searchQuery);
+    const hasSearch = terms.length > 0;
+
     const container = document.getElementById("months-container");
     container.innerHTML = "";
 
     const orderedMonths = sortOrder === "desc" ? [...months].reverse() : months;
+    let mainMatchCount = 0;
 
     if (!showAdvisoriesOnly) {
       orderedMonths.forEach((m) => {
@@ -2066,10 +2214,12 @@
             if (newOnly && !isEventNew(ev) && !isEventUpdated(ev)) return false;
             if (activeCategory && cat !== activeCategory) return false;
             if (aiOnly && !isAIEvent(ev)) return false;
+            if (!matchesSearchQuery(ev, terms)) return false;
             return true;
           });
           if (filtered.length > 0) {
-            dayBoxes.push(makeDayBox(d, filtered));
+            mainMatchCount += filtered.length;
+            dayBoxes.push(makeDayBox(d, filtered, hasSearch));
           }
         });
 
@@ -2088,7 +2238,15 @@
       });
     }
 
-    renderAdvisories(months);
+    const advisoryMatchCount = renderAdvisories(months, terms);
+    const totalMatches = mainMatchCount + advisoryMatchCount;
+
+    const countEl = document.getElementById("search-count");
+    if (hasSearch) {
+      countEl.textContent = `${totalMatches} ${totalMatches === 1 ? "match" : "matches"}`;
+    } else {
+      countEl.textContent = "";
+    }
 
     const advisoriesVisible = !document.getElementById("advisories-panel").hidden;
     if (!container.children.length && !advisoriesVisible) {
@@ -2096,12 +2254,53 @@
       empty.style.textAlign = "center";
       empty.style.color = "#475569";
       empty.style.fontSize = "0.82rem";
-      empty.textContent = "No incidents match the current filter.";
+      empty.textContent = hasSearch
+        ? "No incidents match your search"
+        : "No incidents match the current filter.";
       container.appendChild(empty);
     }
 
     syncMasterButton();
   }
+
+  const searchInput = document.getElementById("incident-search");
+  const searchClearBtn = document.getElementById("search-clear");
+
+  function applySearchValue(rawVal) {
+    const clamped = String(rawVal || "").slice(0, MAX_SEARCH_LENGTH);
+    if (searchInput.value !== clamped) {
+      searchInput.value = clamped;
+    }
+    searchQuery = clamped;
+    searchClearBtn.hidden = clamped.length === 0;
+    renderAll();
+  }
+
+  searchInput.addEventListener("input", () => {
+    const clamped = searchInput.value.slice(0, MAX_SEARCH_LENGTH);
+    if (searchInput.value !== clamped) {
+      searchInput.value = clamped;
+    }
+    searchClearBtn.hidden = clamped.length === 0;
+    if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(() => {
+      searchQuery = clamped;
+      renderAll();
+    }, 150);
+  });
+
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+      applySearchValue("");
+    }
+  });
+
+  searchClearBtn.addEventListener("click", () => {
+    if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+    applySearchValue("");
+    searchInput.focus();
+  });
 
   document.getElementById("toggle-all").addEventListener("click", (e) => {
     const master = e.currentTarget;

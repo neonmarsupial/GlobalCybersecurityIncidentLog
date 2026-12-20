@@ -2,21 +2,16 @@ name: Update Incident Log
 
 on:
   schedule:
-    - cron: "17 13 * * *" # 13:17 UTC (7:17 AM CST / 8:17 AM CDT)
+    - cron: "17 */3 * * *" # Every 3 hours UTC (at :17 to avoid top-of-hour delays)
   workflow_dispatch:
     inputs:
       force_days:
         description: "Optional comma-separated December days to re-check (e.g. 15,16,17)"
         required: false
         default: ""
-      open_pr:
-        description: "Open a PR instead of pushing directly to main (true/false)"
-        required: false
-        default: "false"
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: update-incident-log
@@ -52,10 +47,13 @@ jobs:
           import sys
 
           html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          blocks = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, flags=re.S)
           inline_blocks = [
-              match.group(2)
-              for match in re.finditer(r"<script([^>]*)>(.*?)</script>", html, flags=re.S)
-              if "src=" not in match.group(1)
+              b for m, b in zip(
+                  re.finditer(r"<script([^>]*)>(.*?)</script>", html, flags=re.S),
+                  blocks,
+              )
+              if "src=" not in m.group(1)
           ]
           if not inline_blocks:
               print("Missing inline <script> block in index.html", file=sys.stderr)
@@ -64,9 +62,7 @@ jobs:
           EOF
           node --check /tmp/page.js
 
-      - name: Commit or open PR
-        env:
-          OPEN_PR: ${{ github.event.inputs.open_pr }}
+      - name: Commit and push updates
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "No changes to commit."
@@ -75,22 +71,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash origin main
           git add index.html seen_urls.json
-
-          if [ "${OPEN_PR}" = "true" ]; then
-            BRANCH="chore/incident-log-$(date -u +%Y%m%d-%H%M%S)"
-            git checkout -b "${BRANCH}"
-            git commit -m "chore: update cybersecurity incident log"
-            git push -u origin "${BRANCH}"
-            if command -v gh >/dev/null 2>&1; then
-              GH_TOKEN="${{ secrets.GH_PAT }}" gh pr create \
-                --base main \
-                --head "${BRANCH}" \
-                --title "chore: update cybersecurity incident log" \
-                --body "Automated incident log update for review."
-            fi
-          else
-            git commit -m "chore: update cybersecurity incident log"
-            git pull --rebase --autostash origin main
-            git push
-          fi
+          git commit -m "chore: update cybersecurity incident log"
+          git push

@@ -2,20 +2,23 @@ name: Update Incident Log
 
 on:
   schedule:
-    - cron: "17 */3 * * *" # Every 3 hours UTC (at :17 to avoid top-of-hour delays)
+    - cron: "17 13 * * *"
   workflow_dispatch:
     inputs:
       force_days:
-        description: "Optional comma-separated December days to re-check (e.g. 15,16,17)"
+        description: "Optional comma-separated days or YYYY-MM-DD dates to re-check (e.g. 15,16,17)"
         required: false
         default: ""
+
+concurrency:
+  group: hopsec-update-log
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
-concurrency:
-  group: update-incident-log
-  cancel-in-progress: false
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
 
 jobs:
   update:
@@ -26,52 +29,130 @@ jobs:
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.GH_PAT }}
-          fetch-depth: 0
+          ref: main
+          fetch-depth: 2
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Fetch feeds and update index.html
+      - name: Run guardrail unit tests before ingestion
+        run: python -m unittest discover -s . -p "test_guardrails.py" -v
+
+      - name: Run HopSec ingestion guardrail script
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FORCE_DAYS: ${{ github.event.inputs.force_days }}
+          FORCE_DAYS: ${{ inputs.force_days }}
         run: python update_log.py
 
-      - name: Validate page script
+      - name: Validate events.json v1 contract & no count regression
         run: |
           python - <<'EOF'
-          import pathlib
-          import re
-          import sys
-
-          html = pathlib.Path("index.html").read_text(encoding="utf-8")
-          blocks = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, flags=re.S)
-          inline_blocks = [
-              b for m, b in zip(
-                  re.finditer(r"<script([^>]*)>(.*?)</script>", html, flags=re.S),
-                  blocks,
-              )
-              if "src=" not in m.group(1)
-          ]
-          if not inline_blocks:
-              print("Missing inline <script> block in index.html", file=sys.stderr)
+          import json, pathlib, re, subprocess, sys
+          p = pathlib.Path("events.json")
+          if not p.exists():
+              print("events.json is missing", file=sys.stderr)
               sys.exit(1)
-          pathlib.Path("/tmp/page.js").write_text("\n\n".join(inline_blocks), encoding="utf-8")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          assert data.get("schemaVersion") == 1
+          assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(data.get("lastUpdated")))
+          allowed_keys = {
+              "id", "date", "datePrecision", "title", "category", "actor",
+              "verified", "ai", "aiNotes", "summary", "services", "duration",
+              "impact", "addedOn", "updatedOn", "links"
+          }
+          id_re = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*$")
+          seen_ids = set()
+          for ev in data["events"]:
+              assert set(ev.keys()) == allowed_keys
+              assert id_re.fullmatch(ev["id"])
+              assert ev["id"][:10] == ev["date"]
+              assert ev["id"] not in seen_ids, f"duplicate id: {ev['id']}"
+              seen_ids.add(ev["id"])
+              assert ev["category"] in {"zeroday", "breach", "disruption", "advisory"}
+              assert ev["datePrecision"] in {"day", "month"}
+              assert isinstance(ev["ai"], bool) and isinstance(ev["verified"], bool)
+              if ev["ai"]:
+                  assert ev["aiNotes"].strip()
+              assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", ev["addedOn"])
+              assert ev["updatedOn"] is None or re.fullmatch(r"\d{4}-\d{2}-\d{2}", ev["updatedOn"])
+              for lk in ev["links"]:
+                  assert lk["url"].startswith("https://")
+
+          head_show = subprocess.run(
+              ["git", "show", "HEAD:events.json"],
+              capture_output=True,
+              text=True,
+          )
+          if head_show.returncode == 0:
+              head_data = json.loads(head_show.stdout)
+              head_count = len(head_data.get("events", []))
+              assert len(data["events"]) >= head_count, (
+                  f"event count dropped: {head_count} -> {len(data['events'])}"
+              )
           EOF
-          node --check /tmp/page.js
 
-      - name: Commit and push updates
+      - name: Validate inline JS syntax (skip JSON-LD)
         run: |
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "No changes to commit."
-            exit 0
-          fi
+          python - <<'EOF'
+          from html.parser import HTMLParser
+          import pathlib, subprocess, sys
 
+          JS_TYPES = {"", "text/javascript", "application/javascript", "module"}
+
+          class JSExtractor(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.blocks = []
+                  self._buf = None
+
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      attrs_map = {k.lower(): (v or "") for k, v in attrs}
+                      if "src" in attrs_map:
+                          return
+                      stype = attrs_map.get("type", "").strip().lower()
+                      if stype in JS_TYPES:
+                          self._buf = []
+
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self._buf is not None:
+                      self.blocks.append("".join(self._buf))
+                      self._buf = None
+
+              def handle_data(self, data):
+                  if self._buf is not None:
+                      self._buf.append(data)
+
+          html_text = pathlib.Path("index.html").read_text(encoding="utf-8")
+          parser = JSExtractor()
+          parser.feed(html_text)
+          for i, code in enumerate(parser.blocks, 1):
+              if not code.strip():
+                  continue
+              path = pathlib.Path(f"/tmp/hopsec_js_{i}.js")
+              path.write_text(code, encoding="utf-8")
+              res = subprocess.run(["node", "--check", str(path)])
+              if res.returncode != 0:
+                  sys.exit(res.returncode)
+          EOF
+
+      - name: Commit and push data files only
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add events.json seen_urls.json
+          if git diff --cached --quiet; then
+            echo "No staged changes to commit."
+            exit 0
+          fi
+          changed=$(git diff --cached --name-only)
+          echo "$changed" | grep -qvE '^(events\.json|seen_urls\.json)$' && {
+            echo "Unexpected staged files:"
+            echo "$changed"
+            exit 1
+          }
+          git commit -m "chore(hopsec): update events.json and seen_urls.json"
           git pull --rebase --autostash origin main
-          git add index.html seen_urls.json
-          git commit -m "chore: update cybersecurity incident log"
           git push

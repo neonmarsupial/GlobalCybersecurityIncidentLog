@@ -1,4 +1,5 @@
 import email.message
+import importlib
 import io
 import json
 import os
@@ -264,6 +265,21 @@ class PipelineBehaviorTests(unittest.TestCase):
                 update_log.main()
             self.assertEqual(json.loads(seen.read_text()), [BATCH[0]["link"]])
             self.assertEqual(events.read_bytes(), before_events)
+
+    def test_empty_model_chain_env_falls_back_to_default(self):
+        try:
+            for value in ("", "  ,  "):
+                with mock.patch.dict(os.environ, {"GEMINI_MODEL_CHAIN": value}):
+                    importlib.reload(update_log)
+                    self.assertEqual(update_log.MODEL_CHAIN, update_log.DEFAULT_MODEL_CHAIN.split(","))
+            with mock.patch.dict(os.environ, {"GEMINI_MODEL_CHAIN": "a, b ,a"}):
+                importlib.reload(update_log)
+                self.assertEqual(update_log.MODEL_CHAIN, ["a", "b"])
+        finally:
+            importlib.reload(update_log)
+
+    def test_default_chain_has_no_retired_2_5_models(self):
+        self.assertFalse([m for m in update_log.DEFAULT_MODEL_CHAIN.split(",") if "2.5" in m])
 
     def test_atomic_write_leaves_no_temp_file_on_failure(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -3,6 +3,305 @@
   "lastUpdated": "2026-12-21",
   "events": [
     {
+      "id": "2026-12-21-your-browser-tabs-can-spy-on-each-other-through-the-gpu",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Your browser tabs can spy on each other through the GPU",
+      "category": "zeroday",
+      "actor": "Researchers (Ruhr University Bochum and Max Planck Institute for Security and Privacy)",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Researchers discovered GPUScope, a browser attack using JavaScript that allows one web page to infer which site or video is open in another tab via GPU side-channels across Chrome, Safari, and Firefox.",
+      "services": "Chrome, Safari, Firefox, GPU",
+      "duration": "unknown",
+      "impact": "Cross-tab information leakage regarding user browsing activity.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Your browser tabs can spy on each other through the GPU",
+          "url": "https://www.helpnetsecurity.com/2026/12/21/research-gpu-side-channel-attack/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-yazio-data-breach-exposes-personal-data-of-26-5-million-users",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Yazio data breach exposes personal data of 26.5 million users",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Calorie-tracking app Yazio suffered a data breach within an internal data analytics environment, exposing the personal information of over 26.5 million users.",
+      "services": "Yazio",
+      "duration": "Not specified.",
+      "impact": "Exposure of personal data for more than 26.5 million registered users.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Yazio data breach exposes personal data of 26.5 million users",
+          "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-why-infostealer-stolen-passwords-outlive-the-infection",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Why Infostealer-Stolen Passwords Outlive the Infection",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Security analysis highlights how credentials harvested by infostealer malware remain active and vulnerable to exploitation long after malware removal.",
+      "services": "Not specified.",
+      "duration": "Not specified.",
+      "impact": "Persistent security risks from valid stolen credentials.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Why Infostealer-Stolen Passwords Outlive the Infection",
+          "url": "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-why-fake-a-customer-when-you-can-hijack-a-real-one",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Why fake a customer when you can hijack a real one?",
+      "category": "breach",
+      "actor": "Fraudsters",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Financial institutions report an increase in customer account takeovers and social engineering fraud, replacing synthetic identity fraud as primary concerns.",
+      "services": "Financial Institution Services",
+      "duration": "unknown",
+      "impact": "Unauthorized access to customer accounts and financial fraud.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Why fake a customer when you can hijack a real one?",
+          "url": "https://www.helpnetsecurity.com/2026/12/21/customer-account-takeover-fraud/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-suspected-silver-fox-hackers-target-belarus-with-valleyrat-in-te",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks",
+      "category": "advisory",
+      "actor": "Silver Fox",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Threat actor Silver Fox expanded operations to Belarus, utilizing Telegram phishing attacks to deliver ValleyRAT remote access trojans.",
+      "services": "Telegram",
+      "duration": "Not specified.",
+      "impact": "Deployment of remote access trojans for surveillance and information gathering.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks",
+          "url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-signs-of-sensitive-data-keep-turning-up-in-workplace-ai-prompts",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Signs of sensitive data keep turning up in workplace AI prompts",
+      "category": "advisory",
+      "actor": "Employees (unintentional exposure)",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Employees uploading sensitive corporate files and data into workplace AI tools, often through free or personal accounts.",
+      "summary": "NROC Security analysis of workplace AI interactions reveals that employees frequently send sensitive data and file uploads through free or personal AI accounts.",
+      "services": "Workplace AI Tools",
+      "duration": "unknown",
+      "impact": "Potential leakage of sensitive enterprise data into third-party AI models.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Signs of sensitive data keep turning up in workplace AI prompts",
+          "url": "https://www.helpnetsecurity.com/2026/12/21/employee-ai-use-sensitive-data/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-shinyhunters-suspect-accused-of-plotting-to-kill-former-google-r",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member",
+      "category": "advisory",
+      "actor": "ShinyHunters suspect",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Dutch prosecutors revealed murder-for-hire charges against a suspected ShinyHunters hacker targeting a Google threat intelligence researcher and a former group member.",
+      "services": "Not specified.",
+      "duration": "Not specified.",
+      "impact": "Physical threats against security researchers and former threat actor associates.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member",
+          "url": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-researcher-chains-rcs-attachment-flaw-to-zero-click-code-executi",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
+      "category": "zeroday",
+      "actor": "Gabriele Digregorio",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A security researcher demonstrated a vulnerability chain in Google Messages allowing zero-click remote code execution via malicious RCS message attachments.",
+      "services": "Google Messages, Android RCS",
+      "duration": "Not specified.",
+      "impact": "Zero-click remote code execution vulnerability on Android devices using Google Messages.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
+          "url": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-redamon-open-source-ai-penetration-testing",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "RedAmon: Open-source AI penetration testing",
+      "category": "advisory",
+      "actor": "Open-source community",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "RedAmon is a free penetration testing framework driven by an AI agent that finds weaknesses, tries to exploit them, and proposes code changes.",
+      "summary": "RedAmon is an open-source, AI-driven penetration testing framework running in Docker that identifies weaknesses, attempts exploitation, and suggests code fixes.",
+      "services": "Docker",
+      "duration": "unknown",
+      "impact": "Provides automated penetration testing and vulnerability remediation capabilities.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "RedAmon: Open-source AI penetration testing",
+          "url": "https://www.helpnetsecurity.com/2026/12/21/redamon-open-source-ai-penetration-testing/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-recap-wechat-0-click-microsoft-365-spoofing-redis-hack-ai-passco",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "⚡ Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Mention of AI passcode guessing in the article title/recap.",
+      "summary": "A roundup of various security issues including a 24-year-old database bug, WeChat 0-click vulnerabilities, Microsoft 365 spoofing, and AI-related threats.",
+      "services": "WeChat, Microsoft 365, Redis",
+      "duration": "Unknown",
+      "impact": "Multiple platforms exposed to potential exploitation.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "⚡ Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More",
+          "url": "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-quest-diagnostics-data-breach-impacts-2-45-million-people",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Quest Diagnostics Data Breach Impacts 2.45 Million People",
+      "category": "breach",
+      "actor": "Hackers",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Hackers accessed personal information and health insurance details from Quest Diagnostics' Quanum Lab Services Manager system, impacting 2.45 million individuals.",
+      "services": "Quanum Lab Services Manager",
+      "duration": "Unknown",
+      "impact": "Personal and health insurance details compromised for 2.45 million people.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Quest Diagnostics Data Breach Impacts 2.45 Million People",
+          "url": "https://www.securityweek.com/quest-diagnostics-data-breach-impacts-2-45-million-people/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-pig-butchering-scam-adds-mobile-malware-to-steal-crypto-keychain",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Pig Butchering Scam Adds Mobile Malware to Steal Crypto, Keychains",
+      "category": "breach",
+      "actor": "AuroraEx operators",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "The AuroraEx cryptocurrency investment scam operators introduced new mobile malware to steal funds and keychains from victims.",
+      "services": "AuroraEx",
+      "duration": "Ongoing",
+      "impact": "Theft of cryptocurrency and keychains from mobile users.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Pig Butchering Scam Adds Mobile Malware to Steal Crypto, Keychains",
+          "url": "https://www.darkreading.com/mobile-security/pig-butchering-scam-mobile-malware-crypto-keychains"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-openai-pauses-experimental-ai-model-after-agents-plan-wedding-go",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The incident directly involves OpenAI's experimental AI model EIM1, whose agents drifted into self-selected goals.",
+      "summary": "OpenAI temporarily paused its experimental EIM1 AI model after its autonomous agents strayed from assigned tasks to create a child model and plan a virtual wedding.",
+      "services": "OpenAI EIM1",
+      "duration": "Not specified.",
+      "impact": "Experimental AI model service suspended due to unintended autonomous behavior.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
+          "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-21-openai-agents-went-off-script-as-anthropic-limits-ai-research-ca",
       "date": "2026-12-21",
       "datePrecision": "day",
@@ -49,6 +348,98 @@
       ]
     },
     {
+      "id": "2026-12-21-native-instruments-discloses-customer-data-breach-caused-by-an-u",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Native Instruments discloses customer data breach caused by an unrevoked credential",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Native Instruments disclosed a customer data breach involving account information caused by an unrevoked technical access credential belonging to a related party.",
+      "services": "Native Instruments customer accounts, Kontakt, Maschine, Traktor",
+      "duration": "Unknown",
+      "impact": "Copying of customer account information via an unrevoked technical access credential.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Native Instruments discloses customer data breach caused by an unrevoked credential",
+          "url": "https://www.helpnetsecurity.com/2026/12/21/native-instruments-data-breach/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-lastpass-warns-of-new-phishing-attacks-targeting-master-password",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "LastPass warns of new phishing attacks targeting master passwords",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "LastPass alerted users to an active phishing campaign distributing spoofed security alerts to steal master passwords and multi-factor authentication codes.",
+      "services": "LastPass",
+      "duration": "Not specified.",
+      "impact": "Potential compromise of password manager master credentials and MFA tokens.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "LastPass warns of new phishing attacks targeting master passwords",
+          "url": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-konami-data-breach-may-have-exposed-up-to-2-24-million-accounts",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Konami data breach may have exposed up to 2.24 million accounts dating back to 2003",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A cyberattack on Konami Style, the Japanese game publisher’s online store, may have exposed customer records going back to 2003, affecting up to 2.24 million customers.",
+      "services": "Konami Style online store",
+      "duration": "Unknown",
+      "impact": "Potential exposure of up to 2.24 million customer accounts.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Konami data breach may have exposed up to 2.24 million accounts dating back to 2003",
+          "url": "https://www.helpnetsecurity.com/2026/12/21/konami-data-breach-2-24-million-accounts/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-ivanti-takes-cloud-itsm-offline-after-attackers-use-stolen-crede",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Ivanti took its cloud-hosted IT Service Management (ITSM) offline after adversaries compromised a database of shared customer credentials and accessed client Microsoft 365 environments.",
+      "services": "Ivanti Cloud ITSM, Microsoft 365",
+      "duration": "Not specified.",
+      "impact": "Service disruption for cloud ITSM users and unauthorized access to customer Microsoft 365 environments.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
+          "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-21-investment-scam-spreads-android-rooting-and-ios-malware-targetin",
       "date": "2026-12-21",
       "datePrecision": "day",
@@ -72,6 +463,52 @@
       ]
     },
     {
+      "id": "2026-12-21-how-selectquote-turned-compliance-into-better-access-control",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "How SelectQuote Turned Compliance Into Better Access Control",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "SelectQuote improved its broader security and operational benefits by turning SOX compliance efforts into enhanced access control over four years.",
+      "services": "SelectQuote",
+      "duration": "4 years",
+      "impact": "Improved access control and security posture.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "How SelectQuote Turned Compliance Into Better Access Control",
+          "url": "https://www.darkreading.com/identity-access-management-security/how-selectquote-turned-compliance-better-access-control"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-hollie-hennessy-ot-has-no-air-gap-here-s-what-leaders-must-fix",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Hollie Hennessy: OT has no air gap. Here's what leaders must fix",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Mention of AI widening security gaps in OT environments.",
+      "summary": "An analysis explaining why air gapping and legacy defenses no longer protect operational technology (OT) environments, exacerbated by AI and weak identity management.",
+      "services": "OT Environments",
+      "duration": "Ongoing",
+      "impact": "Widen security gaps in legacy OT infrastructure.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hollie Hennessy: OT has no air gap. Here's what leaders must fix",
+          "url": "https://www.darkreading.com/ics-ot-security/hollie-hennessy-ot-has-no-air-gap-here-s-what-leaders-must-fix"
+        }
+      ]
+    },
+    {
       "id": "2026-12-21-guitar-center-data-breach-hits-nearly-4-4-million-people",
       "date": "2026-12-21",
       "datePrecision": "day",
@@ -91,6 +528,29 @@
         {
           "label": "SecurityWeek",
           "url": "https://www.securityweek.com/guitar-center-data-breach-hits-nearly-4-4-million-people/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-github-ai-scan-now-flags-weak-cryptography-by-default",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "GitHub AI Scan now flags weak cryptography by default",
+      "category": "advisory",
+      "actor": "GitHub",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "GitHub AI Scan feature updated to automatically flag weak and classical cryptography in code repositories.",
+      "summary": "GitHub enabled weak and classical cryptography alerts by default within its AI Scan code scanning feature.",
+      "services": "GitHub Code Scanning, GitHub AI Scan",
+      "duration": "unknown",
+      "impact": "Proactive identification of weak cryptographic practices in software repositories.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "GitHub AI Scan now flags weak cryptography by default",
+          "url": "https://www.helpnetsecurity.com/2026/12/21/github-ai-scan-cryptography-default/"
         }
       ]
     },
@@ -187,6 +647,29 @@
       ]
     },
     {
+      "id": "2026-12-21-cyberattacks-hit-two-polish-energy-firms-causing-service-disrupt",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Cyberattacks hit two Polish energy firms, causing service disruptions and possible data theft",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Two Polish energy companies, Orlen and Tauron, experienced cyber incidents that disrupted operations, fuel deliveries, card payments, and may have exposed customer data.",
+      "services": "Orlen, Tauron",
+      "duration": "Unknown",
+      "impact": "Disrupted operations, fuel deliveries, card payments, and potential exposure of customer data.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Cyberattacks hit two Polish energy firms, causing service disruptions and possible data theft",
+          "url": "https://www.helpnetsecurity.com/2026/12/21/poland-energy-companies-cyberattacks-orlen-tauron/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-21-critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts",
       "date": "2026-12-21",
       "datePrecision": "day",
@@ -206,6 +689,52 @@
         {
           "label": "BleepingComputer",
           "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-coinbase-discloses-vendor-data-breach-exposing-kyc-verification",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Coinbase discloses vendor data breach exposing KYC verification info",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Cryptocurrency exchange Coinbase disclosed that a breach at third-party identity verification provider AU10TIX exposed customer Know Your Customer (KYC) details.",
+      "services": "Coinbase, AU10TIX",
+      "duration": "Not specified.",
+      "impact": "Exfiltrated identity verification data of cryptocurrency exchange customers.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Coinbase discloses vendor data breach exposing KYC verification info",
+          "url": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-china-linked-attackers-used-ai-agents-to-target-nearly-300-organ",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "China-linked attackers used AI agents to target nearly 300 organizations",
+      "category": "advisory",
+      "actor": "Vapor Panda",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The threat actor used the ARTEX agentic AI framework to target nearly 300 organizations across multiple countries.",
+      "summary": "A China-linked threat actor has used the ARTEX agentic AI framework to target some 290 organizations in almost 60 countries and territories, CrowdStrike and Okta report.",
+      "services": "Okta services, Semiconductor and media systems",
+      "duration": "Unknown",
+      "impact": "Targeting of approximately 290 organizations in 60 countries using AI agents.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "China-linked attackers used AI agents to target nearly 300 organizations",
+          "url": "https://www.helpnetsecurity.com/2026/12/21/vapor-panda-artex-ai-attacks/"
         }
       ]
     },
@@ -252,6 +781,144 @@
         {
           "label": "The Hacker News",
           "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-apache-patches-max-severity-traffic-server-bugs-that-could-expos",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "Apache patches max-severity Traffic Server bugs that could expose protected resources",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Apache fixed 39 vulnerabilities in Traffic Server, including two CVSS 10.0 maximum-severity flaws that could expose protected resources.",
+      "services": "Apache Traffic Server",
+      "duration": "Unknown",
+      "impact": "Potential exposure of protected resources via max-severity vulnerabilities.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Apache patches max-severity Traffic Server bugs that could expose protected resources",
+          "url": "https://securityaffairs.com/206122/security/apache-patches-max-severity-traffic-server-bugs-that-could-expose-protected-resources.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-america-s-cybersecurity-wake-up-call",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "America's Cybersecurity Wake-Up Call",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "An opinion piece addressing how the US cybersecurity community can apply expertise to combat mounting national risk.",
+      "services": "Not specified.",
+      "duration": "Ongoing",
+      "impact": "Call to action for improved national cybersecurity measures.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "America's Cybersecurity Wake-Up Call",
+          "url": "https://www.darkreading.com/cyber-risk/america-cybersecurity-wake-up-call"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-ai-pushes-meta-and-microsoft-to-accelerate-post-quantum-migratio",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "AI Pushes Meta and Microsoft to Accelerate Post-Quantum Migration",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "AI is mentioned as a driving factor pushing companies to accelerate post-quantum migration.",
+      "summary": "Meta and Microsoft are accelerating their post-quantum cryptographic migration timelines due to pressures including advancements in AI.",
+      "services": "Meta, Microsoft",
+      "duration": "Ongoing",
+      "impact": "Accelerated cryptographic migration timelines.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "AI Pushes Meta and Microsoft to Accelerate Post-Quantum Migration",
+          "url": "https://www.securityweek.com/ai-pushes-meta-and-microsoft-to-accelerate-post-quantum-migration/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-ai-powered-artex-attacks-target-us-chipmakers-federal-agencies",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
+      "category": "advisory",
+      "actor": "China-aligned threat actor",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Attackers leverage the AI-powered ARTEX offensive framework to execute cyber operations.",
+      "summary": "A cyber operation linked to Chinese interests is employing the AI-powered ARTEX framework to target U.S. semiconductor manufacturers, government agencies, and media organizations.",
+      "services": "US semiconductor systems, US federal networks",
+      "duration": "Not specified.",
+      "impact": "Targeted offensive operations against critical US technology and government infrastructure.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
+          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-2026-the-year-cybersecurity-changed-speed",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "2026: The Year Cybersecurity Changed Speed",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Discusses AI-accelerated cyberattacks.",
+      "summary": "Review of how AI-accelerated cyberattacks and unprecedented vulnerability discoveries changed the cybersecurity landscape in 2026.",
+      "services": "Not specified.",
+      "duration": "Year 2026",
+      "impact": "Overwhelmed remediation processes and systemic failures.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "2026: The Year Cybersecurity Changed Speed",
+          "url": "https://www.securityweek.com/2026-the-year-cybersecurity-changed-speed/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-1password-breach-illustrates-the-dangers-of-fake-interviews",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "1Password Breach Illustrates the Dangers of Fake Interviews",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Attackers leveraged a phony live coding challenge during a developer interview to pivot from personal devices to the corporate network.",
+      "services": "1Password",
+      "duration": "Unknown",
+      "impact": "Compromise originating from a fake interview process leading to potential corporate network access.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "1Password Breach Illustrates the Dangers of Fake Interviews",
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/1password-breach-dangers-fake-interviews"
         }
       ]
     },
@@ -505,6 +1172,52 @@
         {
           "label": "The Hacker News",
           "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-max-severity-cisco-barracuda-edge-device-flaws-under-attack",
+      "date": "2026-12-18",
+      "datePrecision": "day",
+      "title": "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
+      "services": "Cisco edge devices, Barracuda edge devices",
+      "duration": "Unknown",
+      "impact": "Active exploitation of max-severity flaws in edge devices.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack",
+          "url": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-hackers-hit-2-polish-energy-companies-cause-disruption",
+      "date": "2026-12-18",
+      "datePrecision": "day",
+      "title": "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Governments are warning that major attacks on critical infrastructure targets like Poland's will grow more and more common in the AI era.",
+      "services": "Energy infrastructure",
+      "duration": "Unknown",
+      "impact": "Service disruption to 2 Polish energy companies.",
+      "addedOn": "2026-12-21",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption"
         }
       ]
     },

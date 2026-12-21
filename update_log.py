@@ -110,20 +110,19 @@ OVERALL_DEADLINE_SECONDS = int(os.environ.get("OVERALL_DEADLINE_SECONDS", "600")
 ID_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*$")
 ISO_DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
-MODEL_CHAIN = list(
-    dict.fromkeys(
-        [
-            m.strip()
-            for m in (
-                os.environ.get(
-                    "GEMINI_MODEL_CHAIN",
-                    "gemini-2.5-flash,gemini-2.5-flash-lite",
-                ).split(",")
-            )
-            if m.strip()
-        ]
-    )
-)
+DEFAULT_MODEL_CHAIN = "gemini-3.5-flash-lite,gemini-3.5-flash,gemini-3.1-flash-lite"
+
+
+def parse_model_chain(raw: str | None) -> list[str]:
+    """Comma-separated model ids -> de-duplicated list; empty/blank input uses the default chain."""
+    for candidate in (raw or "", DEFAULT_MODEL_CHAIN):
+        chain = list(dict.fromkeys(m.strip() for m in candidate.split(",") if m.strip()))
+        if chain:
+            return chain
+    return []
+
+
+MODEL_CHAIN = parse_model_chain(os.environ.get("GEMINI_MODEL_CHAIN"))
 
 REQUEST_TIMEOUT = 60
 MAX_ATTEMPTS_PER_MODEL = 2
@@ -623,7 +622,10 @@ def call_gemini_and_parse(prompt: str, api_key: str, deadline_monotonic: float) 
                 )
                 delay = min(backoff, 30.0, remaining * 0.5)
                 time.sleep(max(0.0, delay))
-    raise RuntimeError(last_error or "Unknown Gemini API error")
+    raise RuntimeError(
+        (last_error or "Unknown Gemini API error")
+        + f" | model chain tried: {', '.join(MODEL_CHAIN)} (override with GEMINI_MODEL_CHAIN if models were retired)"
+    )
 
 
 def merge_events(

@@ -26,6 +26,29 @@
       ]
     },
     {
+      "id": "2026-12-22-vercel-removes-9-100-malicious-ai-skills-stealing-windows-creden",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+      "category": "breach",
+      "actor": "Threat actors",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The malicious payloads were distributed disguised as AI agent skills.",
+      "summary": "Threat actors flooded Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware that steals browser data, cryptocurrency wallets, and Steam and Roblox sessions.",
+      "services": "Vercel, skills.sh",
+      "duration": "unknown",
+      "impact": "9,100 malicious AI skills deployed; Windows credentials, browser data, crypto wallets, and gaming sessions compromised.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+          "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22-usps-confirms-cyberattack-after-the-cabal-claims-data-theft",
       "date": "2026-12-22",
       "datePrecision": "day",
@@ -298,6 +321,29 @@
         {
           "label": "Hackers use espionage-grade iPhone exploit kits to steal crypto, hijack social media accounts",
           "url": "https://www.helpnetsecurity.com/2026/12/22/iphone-exploit-kits-coruna-darksword-crypto-theft/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-hackers-accessed-data-of-26-5-million-yazio-users",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Hackers Accessed Data of 26.5 Million Yazio Users",
+      "category": "breach",
+      "actor": "Hackers",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Hackers breached internal systems of Yazio and accessed names, email addresses, and nutrition and fitness profile information belonging to 26.5 million users.",
+      "services": "Yazio",
+      "duration": "unknown",
+      "impact": "Data of 26.5 million users, including names, emails, and fitness profiles, was accessed.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Accessed Data of 26.5 Million Yazio Users",
+          "url": "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/"
         }
       ]
     },

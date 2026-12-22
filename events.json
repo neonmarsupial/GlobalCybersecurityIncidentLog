@@ -26,6 +26,29 @@
       ]
     },
     {
+      "id": "2026-12-22-usps-confirms-cyberattack-after-the-cabal-claims-data-theft",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+      "category": "breach",
+      "actor": "The Cabal",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "The United States Postal Service (USPS) confirmed a cybersecurity incident after extortion group The Cabal claimed to have stolen customer, employee, and financial data.",
+      "services": "USPS",
+      "duration": "unknown",
+      "impact": "Potential theft of customer, employee, and financial data.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+          "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22-us-charges-two-suspected-shinyhunters-hackers-held-in-france",
       "date": "2026-12-22",
       "datePrecision": "day",
@@ -279,6 +302,29 @@
       ]
     },
     {
+      "id": "2026-12-22-hackers-abuse-pymilvus-release-pipeline-to-target-cloud-and-ai-d",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+      "category": "disruption",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A software supply chain attack targeted PyMilvus, the official Python SDK for Zilliz's Milvus vector database, shipping a credential stealer in version 3.0.6 via the release pipeline.",
+      "services": "PyMilvus, PyPI",
+      "duration": "unknown",
+      "impact": "Compromise of cloud and AI developer credentials via malicious package version.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+          "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22-cyberattack-disrupts-healthcare-platform-used-by-65-000-us-pract",
       "date": "2026-12-22",
       "datePrecision": "day",
@@ -528,6 +574,29 @@
         {
           "label": "Airia expands AI control plane with agent identity and delegation controls",
           "url": "https://www.helpnetsecurity.com/2026/12/22/airia-ai-agent-identity/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-ai-agents-target-over-130-defense-and-aerospace-organizations-in",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "AI Agents Target Over 130 Defense and Aerospace Organizations in Hacking Campaign",
+      "category": "advisory",
+      "actor": "unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "AI agents are utilized to automate attacks against defense targets, including selecting targets and exploiting vulnerabilities.",
+      "summary": "AI agents automated attacks against more than 130 defense and aerospace organizations, managing tasks from target selection to vulnerability exploitation under human operator oversight.",
+      "services": "Defense and aerospace infrastructure",
+      "duration": "unknown",
+      "impact": "Over 130 defense and aerospace organizations targeted by automated AI agents.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "AI Agents Target Over 130 Defense and Aerospace Organizations in Hacking Campaign",
+          "url": "https://securityaffairs.com/206169/hacking/ai-agents-target-over-130-defense-and-aerospace-organizations-in-hacking-campaign.html"
         }
       ]
     },

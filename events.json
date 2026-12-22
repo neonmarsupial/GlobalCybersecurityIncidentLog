@@ -95,6 +95,29 @@
       ]
     },
     {
+      "id": "2026-12-22-openai-s-new-gpt-6-2-cyber-finds-and-patches-flaws-without-sourc",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "OpenAI’s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code",
+      "category": "advisory",
+      "actor": "OpenAI",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The tool involved is an AI model (GPT-6.2 Cyber) capable of reverse engineering software, finding vulnerabilities, and crafting patches.",
+      "summary": "GPT-6.2 Cyber can reverse engineer compiled software and firmware to find vulnerabilities, build exploits, and craft patches.",
+      "services": "compiled software, firmware",
+      "duration": "unknown",
+      "impact": "Ability to automatically discover vulnerabilities and build exploits or patches without source code.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "OpenAI’s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code",
+          "url": "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22-openai-s-gpt-6-2-cyber-finds-and-fixes-vulnerabilities-without-s",
       "date": "2026-12-22",
       "datePrecision": "day",
@@ -302,6 +325,75 @@
       ]
     },
     {
+      "id": "2026-12-22-brava-voyage-brings-real-world-secops-to-the-ctf-arena",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Brava Voyage brings real-world SecOps to the CTF arena",
+      "category": "advisory",
+      "actor": "unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The SecOps environment highlighted heavily integrates AI assistants, scripts, and automated tools.",
+      "summary": "Security operations (SecOps) has evolved into a blend of human judgment and machine speed utilizing AI assistants, scripts, and automated tools.",
+      "services": "SecOps tooling, CTF arena",
+      "duration": "unknown",
+      "impact": "Integration of automated tools and AI assistants into SecOps workflows and training.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Brava Voyage brings real-world SecOps to the CTF arena",
+          "url": "https://www.helpnetsecurity.com/2026/12/22/brava-security-voyage/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-australia-says-criminal-groups-not-state-actors-are-behind-a-wav",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Australia Says Criminal Groups, Not State Actors, Are Behind a Wave of Cyberattacks",
+      "category": "disruption",
+      "actor": "Criminal groups",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A wave of cyberattacks by criminal groups wrought havoc at Australia’s biggest supermarket chain, Woolworths, which suspended online shopping and grocery deliveries.",
+      "services": "Woolworths online shopping, grocery deliveries",
+      "duration": "unknown",
+      "impact": "Suspension of online shopping and grocery deliveries at Woolworths.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Australia Says Criminal Groups, Not State Actors, Are Behind a Wave of Cyberattacks",
+          "url": "https://www.securityweek.com/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-attackers-breach-yodeck-cloud-push-malware-to-devices-running-cu",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Attackers breach Yodeck cloud, push malware to devices running customers’ screens",
+      "category": "breach",
+      "actor": "unauthorized party",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Attackers gained access to Yodeck's cloud infrastructure on December 19 and pushed a malicious widget to Yodeck Players, causing screens to show blank displays or behave unexpectedly.",
+      "services": "Yodeck cloud infrastructure, Yodeck Players",
+      "duration": "Started on December 19, 2026",
+      "impact": "Compromised digital signage screens showing blank displays or unexpected behavior.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Attackers breach Yodeck cloud, push malware to devices running customers’ screens",
+          "url": "https://www.helpnetsecurity.com/2026/12/22/yodeck-breach-customer-data-exposed/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22-archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison",
       "date": "2026-12-22",
       "datePrecision": "day",
@@ -413,6 +505,29 @@
         {
           "label": "Anthropic puts limits on Claude Opus 5.6’s hacking skills",
           "url": "https://www.helpnetsecurity.com/2026/12/22/anthropic-introduces-claude-opus-5-6-and-sonnet-5-6/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-airia-expands-ai-control-plane-with-agent-identity-and-delegatio",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Airia expands AI control plane with agent identity and delegation controls",
+      "category": "advisory",
+      "actor": "Airia",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The product is an enterprise AI control plane managing AI agent identities, platform calls, and delegation.",
+      "summary": "Airia announced an expansion of its enterprise AI control plane with built-in agent identity and granular controls over how agents exercise and delegate authority across platforms like LangChain, Microsoft Copilot, Claude Code, and Cursor.",
+      "services": "Airia enterprise AI control plane, LangChain, Microsoft Copilot Studio, Microsoft Foundry, Claude Code, Cursor",
+      "duration": "unknown",
+      "impact": "Enhanced security controls and verified agent identities for enterprise AI platforms.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Airia expands AI control plane with agent identity and delegation controls",
+          "url": "https://www.helpnetsecurity.com/2026/12/22/airia-ai-agent-identity/"
         }
       ]
     },
@@ -1310,6 +1425,29 @@
         {
           "label": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
           "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-ai-auditors-are-training-up-to-find-proof-of-governance-in-actio",
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "title": "AI Auditors Are Training Up to Find Proof of Governance In Action",
+      "category": "advisory",
+      "actor": "unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The article discusses training auditors specifically for AI governance evaluation.",
+      "summary": "A new certificate teaches auditors how to ask for and evaluate proof that AI governance is being followed and enforced.",
+      "services": "AI governance compliance",
+      "duration": "unknown",
+      "impact": "New certification and auditing standards for AI governance.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "AI Auditors Are Training Up to Find Proof of Governance In Action",
+          "url": "https://www.darkreading.com/cybersecurity-careers/ai-auditors-trust-issues-job-requirement"
         }
       ]
     },

@@ -1,7 +1,444 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-21",
+  "lastUpdated": "2026-12-22",
   "events": [
+    {
+      "id": "2026-12-22-your-ai-agent-installed-a-package-but-who-checked-what-came-with",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Your AI agent installed a package, but who checked what came with it?",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The article addresses risks associated with AI coding agents installing software packages with known vulnerabilities.",
+      "summary": "Researchers highlighted that AI coding agents will install software packages with known security holes unless checked, posing risks to developers allowing agents to run install commands.",
+      "services": "AI coding agents, Python package management",
+      "duration": "unknown",
+      "impact": "Potential execution of arbitrary code or installation of vulnerable packages by AI agents.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Your AI agent installed a package, but who checked what came with it?",
+          "url": "https://www.helpnetsecurity.com/2026/12/22/ai-agent-package-installs-danger/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-us-charges-two-suspected-shinyhunters-hackers-held-in-france",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "US Charges Two Suspected ShinyHunters Hackers Held in France",
+      "category": "advisory",
+      "actor": "ShinyHunters (Adel Zohair El Mainy, Rafael Lenoir)",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Adel Zohair El Mainy and Rafael Lenoir were charged by the US for allegedly participating in ShinyHunters operations starting in 2020 and establishing BreachForums v2 in 2023.",
+      "services": "BreachForums v2",
+      "duration": "unknown",
+      "impact": "Two suspected hackers charged by US authorities.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "US Charges Two Suspected ShinyHunters Hackers Held in France",
+          "url": "https://www.securityweek.com/us-charges-two-suspected-shinyhunters-hackers-held-in-france/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-us-charges-shinyhunters-members-of-operating-breachforums-hacker",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "US charges ShinyHunters members of operating BreachForums hacker forum",
+      "category": "breach",
+      "actor": "ShinyHunters",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "The US Department of Justice charged two French nationals for their involvement in the ShinyHunters extortion group and operating BreachForums.",
+      "services": "BreachForums",
+      "duration": "N/A",
+      "impact": "Legal action against threat actors",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "US charges ShinyHunters members of operating BreachForums hacker forum",
+          "url": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-openwrt-patches-13-year-old-router-web-interface-flaw-that-can-g",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "OpenWrt released version 25.12.7 to fix a critical flaw in uhttpd that allows unauthenticated remote command execution as root.",
+      "services": "OpenWrt, uhttpd",
+      "duration": "N/A",
+      "impact": "Full root access to affected routers",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access",
+          "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-openai-s-gpt-6-2-cyber-finds-and-fixes-vulnerabilities-without-s",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "OpenAI’s GPT-6.2 Cyber finds and fixes vulnerabilities without source code",
+      "category": "advisory",
+      "actor": "OpenAI",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The article details OpenAI's GPT-6.2 Cyber model designed for discovering and patching software vulnerabilities.",
+      "summary": "OpenAI introduced GPT-6.2 Cyber, an AI model capable of discovering software vulnerabilities and developing patches without requiring access to the original source code.",
+      "services": "GPT-6.2 Cyber, GPT-6.3 Astra",
+      "duration": "unknown",
+      "impact": "None reported (product introduction)",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "OpenAI’s GPT-6.2 Cyber finds and fixes vulnerabilities without source code",
+          "url": "https://www.helpnetsecurity.com/2026/12/22/openai-gpt-6-2-cyber/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-open-weight-ai-models-are-just-a-few-months-behind-the-best-clos",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Open-weight AI models are just a few months behind the best closed ones at hacking",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The article evaluates the offensive cyber capabilities and multi-stage attack execution of open-weight AI models.",
+      "summary": "Tests by Irregular show that open-weight AI models can carry out multi-stage cyberattacks with minimal assistance, trailing closed frontier models by roughly 3 to 4 months.",
+      "services": "Open-weight AI models",
+      "duration": "unknown",
+      "impact": "Increased offensive cyber capabilities for downloadable AI models.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Open-weight AI models are just a few months behind the best closed ones at hacking",
+          "url": "https://www.helpnetsecurity.com/2026/12/22/ai-models-offensive-cyber-capabilities/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-microsoft-links-ivanti-credential-abuse-to-suspected-ai-assisted",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
+      "category": "breach",
+      "actor": "Storm-3429",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Microsoft identified the campaign as AI-assisted.",
+      "summary": "Microsoft disclosed an AI-assisted campaign targeting Ivanti's service principals and application integrations within Entra ID tenants.",
+      "services": "Ivanti, Entra ID",
+      "duration": "Since 2026-12-19",
+      "impact": "Unauthorized access to application credentials",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
+          "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-konami-warns-of-data-breach-affecting-up-to-2-24-million-custome",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Konami Warns of Data Breach Affecting Up to 2.24 Million Customers",
+      "category": "breach",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Konami Digital Entertainment warned that attackers broke into its online store, potentially exposing up to 2.24 million customer records, delivery details, and digital game codes.",
+      "services": "Konami online store",
+      "duration": "unknown",
+      "impact": "Up to 2.24 million customer registrations and delivery details potentially exposed.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Konami Warns of Data Breach Affecting Up to 2.24 Million Customers",
+          "url": "https://securityaffairs.com/206134/data-breach/konami-warns-of-data-breach-affecting-up-to-2-24-million-customers.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-ivanti-shuts-down-itsm-cloud-services-after-ai-driven-cyberattac",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
+      "category": "disruption",
+      "actor": "Storm-3429",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The attack is explicitly described as AI-powered/AI-driven.",
+      "summary": "Ivanti suspended all IT Service Management (ITSM) cloud environments to respond to an AI-powered cyberattack affecting the Washington data center region.",
+      "services": "Ivanti ITSM cloud",
+      "duration": "Ongoing",
+      "impact": "Service suspension and unauthorized access",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
+          "url": "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack",
+      "category": "disruption",
+      "actor": "unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The article explicitly mentions the incident was an AI-assisted cyberattack.",
+      "summary": "Ivanti halted its ITSM Cloud in response to an AI-assisted cyberattack where the attacker used harvested credentials to target customer environments.",
+      "services": "Ivanti ITSM Cloud",
+      "duration": "unknown",
+      "impact": "ITSM Cloud halted; customer environments targeted with harvested credentials.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack",
+          "url": "https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-hackers-use-espionage-grade-iphone-exploit-kits-to-steal-crypto",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Hackers use espionage-grade iPhone exploit kits to steal crypto, hijack social media accounts",
+      "category": "breach",
+      "actor": "Cybercriminals",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Cybercriminals are using espionage-grade exploit kits named Coruna and DarkSword to empty cryptocurrency wallets and hijack social media accounts on iPhones running iOS 13 through 18.",
+      "services": "iOS, Instagram, Telegram",
+      "duration": "unknown",
+      "impact": "Cryptocurrency theft and social media account hijackings on target iPhones.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers use espionage-grade iPhone exploit kits to steal crypto, hijack social media accounts",
+          "url": "https://www.helpnetsecurity.com/2026/12/22/iphone-exploit-kits-coruna-darksword-crypto-theft/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-cyberattack-disrupts-healthcare-platform-used-by-65-000-us-pract",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners",
+      "category": "disruption",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "AdvancedMD took its cloud platform offline after detecting unauthorized activity, leaving 65,000 US medical practices without key tools.",
+      "services": "AdvancedMD cloud platform",
+      "duration": "unknown",
+      "impact": "Cloud platform taken offline, leaving 65,000 US practitioners without key tools.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners",
+          "url": "https://www.securityweek.com/cyberattack-disrupts-healthcare-platform-used-by-65000-us-practitioners/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-clickdimensions-takes-platform-offline-as-hackers-abuse-app-secr",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants",
+      "category": "disruption",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Marketing automation platform Click (formerly ClickDimensions) has taken its service offline amid reports of unauthorized abuse of customer application secrets across 18 tenants.",
+      "services": "ClickDimensions marketing automation platform",
+      "duration": "unknown",
+      "impact": "Platform taken offline temporarily; technical teams investigating unusual activity.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants",
+          "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Archetyp dark web marketplace admin gets nine years in prison",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "The founder of Archetyp Market, the world's largest dark web drug marketplace before its shutdown in June 2025, was sentenced to nine years in prison in Germany.",
+      "services": "Archetyp Market",
+      "duration": "N/A",
+      "impact": "Marketplace shutdown and legal sentencing",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Archetyp dark web marketplace admin gets nine years in prison",
+          "url": "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-apple-resolves-ios-zero-day-linked-to-highly-targeted-attack",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack",
+      "category": "zeroday",
+      "actor": "unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "OpenAI's GPT-6.2 Cyber model assisted the investigation into the zero-day flaw.",
+      "summary": "Apple resolved an iOS zero-day flaw (CVE-2026-145459) linked to a highly targeted attack that can lead to arbitrary code execution.",
+      "services": "iOS, MobileBackup",
+      "duration": "unknown",
+      "impact": "Arbitrary code execution vulnerability addressed via updates.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack",
+          "url": "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Apple released security updates to fix a high-severity zero-day flaw in MobileBackup exploited in targeted attacks against iOS devices.",
+      "services": "iOS, MobileBackup",
+      "duration": "N/A",
+      "impact": "Arbitrary code execution",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-apple-fixes-exploited-iphone-zero-day-and-serious-tls-security-f",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Apple Fixes Exploited iPhone Zero-Day and Serious TLS Security Flaw",
+      "category": "zeroday",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Apple released new versions of iOS and iPadOS to fix an exploited zero-day (CVE-2026-145459), a serious TLS certificate validation flaw, and a recurring Private Relay IP leak.",
+      "services": "iOS, iPadOS, MobileBackup, Private Relay",
+      "duration": "unknown",
+      "impact": "Active exploitation of zero-day flaw patched.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Apple Fixes Exploited iPhone Zero-Day and Serious TLS Security Flaw",
+          "url": "https://securityaffairs.com/206148/hacking/apple-fixes-exploited-iphone-zero-day-and-serious-tls-security-flaw.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-anthropic-puts-limits-on-claude-opus-5-6-s-hacking-skills",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Anthropic puts limits on Claude Opus 5.6’s hacking skills",
+      "category": "advisory",
+      "actor": "Anthropic",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The article discusses the capabilities and safeguards of Anthropic's Claude Opus 5.6 and Sonnet 5.6 models in vulnerability discovery.",
+      "summary": "Anthropic introduced Claude Opus 5.6 and Sonnet 5.6 with advanced vulnerability discovery and software development capabilities, delaying the general release of Opus 5.6 to implement safeguards against misuse.",
+      "services": "Claude Opus 5.6, Sonnet 5.6",
+      "duration": "unknown",
+      "impact": "None reported (pre-release safeguards)",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Anthropic puts limits on Claude Opus 5.6’s hacking skills",
+          "url": "https://www.helpnetsecurity.com/2026/12/22/anthropic-introduces-claude-opus-5-6-and-sonnet-5-6/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-1-million-email-addresses-exposed-in-nestle-data-breach",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "1 Million Email Addresses Exposed in Nestle Data Breach",
+      "category": "breach",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A leaked copy of Nestle’s Entra ID directory contains employee and guest information, including email addresses and names, exposing 1 million email addresses.",
+      "services": "Nestle Entra ID directory",
+      "duration": "unknown",
+      "impact": "1 million email addresses and names exposed.",
+      "addedOn": "2026-12-22",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "1 Million Email Addresses Exposed in Nestle Data Breach",
+          "url": "https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/"
+        }
+      ]
+    },
     {
       "id": "2026-12-21-your-browser-tabs-can-spy-on-each-other-through-the-gpu",
       "date": "2026-12-21",

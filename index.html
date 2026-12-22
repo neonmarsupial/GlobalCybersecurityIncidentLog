@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
+<script>
+  // Match the OS theme before first paint. System is the default on every load; nothing is stored.
+  (function () {
+    var m = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+    document.documentElement.setAttribute("data-theme", m && m.matches ? "dark" : "light");
+  })();
+</script>
 <title>Global Cybersecurity Incident Log</title>
 <style>
   :root {
@@ -53,6 +61,75 @@
     --unverified-bg: #e2e8f0;
     --unverified-text: #475569;
     --unverified-border: #94a3b8;
+
+    /* Theme helpers (Day values) */
+    --ev-zeroday-bg: #fffbeb;
+    --ev-disruption-bg: #f5f3ff;
+    --ev-advisory-bg: #f1f5f9;
+    --ctrl-hover: #bae6fd;
+    --hover-overlay: rgba(15, 23, 42, 0.05);
+    --ring: #0f172a;
+    --on-accent: #ffffff;
+    color-scheme: light;
+  }
+
+  /* Night theme. <html data-theme> is set by the theme toggle; "System" mirrors the OS setting. */
+  :root[data-theme="dark"] {
+    --bg: #0b1220;
+    --surface: #111a2c;
+    --surface-muted: #16233a;
+    --border: #3b4a63;
+    --border-soft: #263349;
+    --text: #e5ecf6;
+    --text-muted: #a8b6ca;
+    --accent: #38bdf8;
+    --accent-dark: #7dd3fc;
+    --accent-bg: #0c2a43;
+    --accent-border: #2b7fb0;
+    --detail-bg: #0e2237;
+    --badge-bg: #1e3a5f;
+    --badge-text: #bfdbfe;
+
+    --cat-zeroday-bg: #3a2a06;
+    --cat-zeroday-text: #fcd34d;
+    --cat-zeroday-border: #c58a14;
+
+    --cat-breach-bg: #0b2a45;
+    --cat-breach-text: #7dd3fc;
+    --cat-breach-border: #2a8fc4;
+
+    --cat-disruption-bg: #2a1f4d;
+    --cat-disruption-text: #c4b5fd;
+    --cat-disruption-border: #7c5fd1;
+
+    --cat-advisory-bg: #263447;
+    --cat-advisory-text: #cbd5e1;
+    --cat-advisory-border: #64748b;
+
+    --cat-ai-bg: #3b1347;
+    --cat-ai-text: #f0abfc;
+    --cat-ai-border: #c04fd8;
+
+    --new-bg: #3a2a06;
+    --new-text: #fcd34d;
+    --new-border: #c58a14;
+
+    --updated-bg: #0f3320;
+    --updated-text: #86efac;
+    --updated-border: #34a35a;
+
+    --unverified-bg: #263447;
+    --unverified-text: #cbd5e1;
+    --unverified-border: #64748b;
+
+    --ev-zeroday-bg: #2a2008;
+    --ev-disruption-bg: #1f1838;
+    --ev-advisory-bg: #1b2638;
+    --ctrl-hover: #123a5c;
+    --hover-overlay: rgba(255, 255, 255, 0.07);
+    --ring: #e2e8f0;
+    --on-accent: #04121f;
+    color-scheme: dark;
   }
 
   * {
@@ -194,7 +271,8 @@
     text-align: center;
   }
 
-  button.ctrl {
+  button.ctrl,
+  a.ctrl {
     appearance: none;
     border: 1px solid var(--accent-border);
     background: var(--accent-bg);
@@ -207,14 +285,15 @@
     transition: background 0.12s ease;
   }
 
-  button.ctrl:hover {
-    background: #bae6fd;
+  button.ctrl:hover,
+  a.ctrl:hover {
+    background: var(--ctrl-hover);
   }
 
   button.ctrl[aria-pressed="true"] {
     background: var(--accent);
     border-color: var(--accent-dark);
-    color: #ffffff;
+    color: var(--on-accent);
   }
 
   .legend-bar {
@@ -267,7 +346,7 @@
   }
 
   .legend-btn[aria-pressed="true"] {
-    box-shadow: 0 0 0 2px #0f172a;
+    box-shadow: 0 0 0 2px var(--ring);
     opacity: 1;
   }
 
@@ -559,7 +638,7 @@
   }
 
   .event-item.cat-border-zeroday {
-    background: #fffbeb;
+    background: var(--ev-zeroday-bg);
     border-color: var(--cat-zeroday-border);
   }
 
@@ -569,17 +648,17 @@
   }
 
   .event-item.cat-border-disruption {
-    background: #f5f3ff;
+    background: var(--ev-disruption-bg);
     border-color: var(--cat-disruption-border);
   }
 
   .event-item.cat-border-advisory {
-    background: #f1f5f9;
+    background: var(--ev-advisory-bg);
     border-color: var(--cat-advisory-border);
   }
 
   .event-item.highlight-jump {
-    box-shadow: 0 0 0 2px #0f172a;
+    box-shadow: 0 0 0 2px var(--ring);
   }
 
   .event-toggle {
@@ -601,7 +680,7 @@
   }
 
   .event-toggle:hover {
-    background: rgba(15, 23, 42, 0.05);
+    background: var(--hover-overlay);
   }
 
   .event-title-wrap {
@@ -726,7 +805,7 @@
     display: inline-block;
     font-size: 0.8rem;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--on-accent);
     background: var(--accent);
     border: 1px solid var(--accent-dark);
     padding: 6px 14px;
@@ -761,11 +840,126 @@
       gap: 5px;
     }
   }
+
+  /* ---------- Keyboard focus ---------- */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .search-input:focus-visible {
+    outline: none;
+  }
+
+  .search-input::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+
+  /* ---------- Theme toggle (System / Day / Night) ---------- */
+  .theme-switch {
+    align-self: flex-end;
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-muted);
+    overflow: hidden;
+  }
+
+  .theme-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.2;
+    min-height: 40px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+
+  .theme-btn + .theme-btn {
+    border-left: 1px solid var(--border);
+  }
+
+  .theme-btn:hover {
+    background: var(--accent-bg);
+    color: var(--text);
+  }
+
+  .theme-btn[aria-pressed="true"],
+  .theme-btn[aria-pressed="true"]:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .theme-btn:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -4px;
+  }
+
+  @media (pointer: coarse) {
+    .theme-btn {
+      min-height: 44px;
+      padding: 6px 14px;
+    }
+  }
+
+  /* Desktop: pin the toggle to the header's top-right corner. Below 900px it sits on its own
+     right-aligned row above the title so it can never overlap it. */
+  @media (min-width: 900px) {
+    .masthead {
+      position: relative;
+    }
+
+    .theme-switch {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+    }
+  }
+
+  /* ---------- Feedback + empty state ---------- */
+  a.ctrl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    text-decoration: none;
+  }
+
+  .feedback-row {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .empty-msg {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
 </style>
 </head>
 <body>
   <div class="app">
     <header class="masthead">
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" class="theme-btn" data-theme-mode="system" aria-pressed="true">System</button>
+        <button type="button" class="theme-btn" data-theme-mode="day" aria-pressed="false">Day</button>
+        <button type="button" class="theme-btn" data-theme-mode="night" aria-pressed="false">Night</button>
+      </div>
       <h1>Global Cybersecurity Incident Log</h1>
       <p class="last-updated" id="last-updated">Last updated: loading…</p>
       <div class="search-wrap">
@@ -837,6 +1031,10 @@
         </span>
         <span id="ip-hidden-note">Hidden for privacy</span>
         <button type="button" class="ctrl" id="toggle-ip" aria-expanded="false">Show My IP</button>
+      </div>
+      <div class="feedback-row">
+        <span>Found an error or have an idea?</span>
+        <a class="ctrl" id="send-feedback" href="mailto:neonmarsupial@gmail.com?subject=HopSec%20Incident%20Log%20Feedback">Send Feedback</a>
       </div>
     </footer>
   </div>
@@ -1510,9 +1708,7 @@
     const advisoriesVisible = !document.getElementById("advisories-panel").hidden;
     if (!container.children.length && !advisoriesVisible) {
       const empty = document.createElement("p");
-      empty.style.textAlign = "center";
-      empty.style.color = "#475569";
-      empty.style.fontSize = "0.82rem";
+      empty.className = "empty-msg";
       empty.textContent = hasSearch
         ? "No incidents match your search"
         : "No incidents match the current filter.";
@@ -1678,6 +1874,39 @@
     }
   });
 
+  // ---- Theme: System by default on every load; deliberately never persisted ----
+  const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  let themeMode = "system";
+
+  function resolveTheme() {
+    if (themeMode === "day") return "light";
+    if (themeMode === "night") return "dark";
+    return darkQuery && darkQuery.matches ? "dark" : "light";
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", resolveTheme());
+    document.querySelectorAll(".theme-btn").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.themeMode === themeMode));
+    });
+  }
+
+  document.querySelectorAll(".theme-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      themeMode = btn.dataset.themeMode;
+      applyTheme();
+    });
+  });
+
+  if (darkQuery) {
+    const onSchemeChange = () => {
+      if (themeMode === "system") applyTheme();
+    };
+    if (darkQuery.addEventListener) darkQuery.addEventListener("change", onSchemeChange);
+    else if (darkQuery.addListener) darkQuery.addListener(onSchemeChange);
+  }
+
+  applyTheme();
   loadEvents();
 </script>
 <script data-goatcounter="https://neonmarsupial.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

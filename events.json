@@ -118,6 +118,29 @@
       ]
     },
     {
+      "id": "2026-12-23-syncpress-campaign-kicks-off-wordpress-attackapalooza",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "'SyncPress' Campaign Kicks Off WordPress Attackapalooza",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A single campaign combines credential-stealing malware, ClickFix attacks, and payment skimming to profit off compromised WordPress admins, visitors, and shoppers.",
+      "services": "WordPress websites",
+      "duration": "Ongoing",
+      "impact": "Credential theft, ClickFix attacks, and payment skimming on WordPress sites",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "'SyncPress' Campaign Kicks Off WordPress Attackapalooza",
+          "url": "https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza"
+        }
+      ]
+    },
+    {
       "id": "2026-12-23-servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks",
       "date": "2026-12-23",
       "datePrecision": "day",
@@ -509,6 +532,98 @@
       ]
     },
     {
+      "id": "2026-12-23-casio-says-yotpo-breach-exposed-1-35-million-customer-records",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Casio says Yotpo breach exposed 1.35 million customer records",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers.",
+      "services": "Yotpo, Casio customer service platform",
+      "duration": "Unknown",
+      "impact": "1.35 million customer records exposed",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Casio says Yotpo breach exposed 1.35 million customer records",
+          "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-carnegie-mellon-duke-face-ai-assisted-cyberattacks",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Carnegie Mellon, Duke Face AI-Assisted Cyberattacks",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The cyberattacks targeting Carnegie Mellon and Duke were explicitly characterized as AI-assisted.",
+      "summary": "Carnegie Mellon and Duke faced AI-assisted cyberattacks, prompting significant cyber defense overhauls for both institutions.",
+      "services": "University network and security systems",
+      "duration": "Unknown",
+      "impact": "Prompted significant cyber defense overhauls",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Carnegie Mellon, Duke Face AI-Assisted Cyberattacks",
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-australian-agencies-pause-online-services-over-holidays-to-thwar",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Australian agencies pause online services over holidays to thwart hackers",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution.",
+      "services": "Australian federal agency online services",
+      "duration": "Holiday season",
+      "impact": "Temporary suspension of online services",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Australian agencies pause online services over holidays to thwart hackers",
+          "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-attackers-exploit-critical-trellix-hx-vulnerabilities-before-pat",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Attackers Exploit Critical Trellix HX Vulnerabilities Before Patches",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Trellix confirms attacks exploiting three critical HX vulnerabilities, allowing remote access to exposed appliances, prompting immediate patching advice.",
+      "services": "Trellix HX endpoint security appliances",
+      "duration": "Unknown",
+      "impact": "Remote access gained by attackers on vulnerable appliances before patches",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Attackers Exploit Critical Trellix HX Vulnerabilities Before Patches",
+          "url": "https://securityaffairs.com/206270/security/attackers-exploit-critical-trellix-hx-vulnerabilities-before-patches.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-23-attacker-uses-ai-to-hijack-five-gaming-and-software-download-sit",
       "date": "2026-12-23",
       "datePrecision": "day",
@@ -528,6 +643,29 @@
         {
           "label": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
           "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-anthropic-says-its-oss-scanner-helped-fix-more-than-21-000-vulne",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Anthropic Says Its OSS Scanner Helped Fix More Than 21,000 Vulnerabilities",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Anthropic's AI-powered OSS Scanner was used to identify and fix over 21,000 vulnerabilities.",
+      "summary": "Anthropic says its AI scanner helped open-source maintainers fix 21,337 vulnerabilities in two months, while human review remains essential.",
+      "services": "OSS Scanner, open-source repositories",
+      "duration": "Two months",
+      "impact": "Over 21,000 vulnerabilities identified and patched",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Anthropic Says Its OSS Scanner Helped Fix More Than 21,000 Vulnerabilities",
+          "url": "https://securityaffairs.com/206287/ai/anthropic-says-its-oss-scanner-helped-fix-more-than-21000-vulnerabilities.html"
         }
       ]
     },

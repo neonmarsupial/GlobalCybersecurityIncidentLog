@@ -1,7 +1,306 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-22",
+  "lastUpdated": "2026-12-23",
   "events": [
+    {
+      "id": "2026-12-23-voya-financial-discloses-data-breach-impacting-thousands",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Voya Financial Discloses Data Breach Impacting Thousands",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Voya Financial disclosed that hackers accessed two of its portals in October and stole financial advisors' personal data, including Social Security numbers.",
+      "services": "Voya Portals",
+      "duration": "October (accessed)",
+      "impact": "Theft of personal data including Social Security numbers for thousands of financial advisors",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Voya Financial Discloses Data Breach Impacting Thousands",
+          "url": "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-u-s-cisa-adds-servicenow-and-apple-flaws-to-its-known-exploited",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "U.S. CISA adds ServiceNow and Apple flaws to its Known Exploited Vulnerabilities catalog",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "CISA added ServiceNow AI Platform Unsafe Reflection Vulnerability (CVE-2026-138442) and an Apple iOS/iPadOS SQL injection flaw (CVE-2026-145459) to its KEV catalog.",
+      "services": "ServiceNow AI Platform, Apple iOS, Apple iPadOS",
+      "duration": "Unknown",
+      "impact": "Active exploitation cataloged by CISA",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "U.S. CISA adds ServiceNow and Apple flaws to its Known Exploited Vulnerabilities catalog",
+          "url": "https://securityaffairs.com/206230/hacking/u-s-cisa-adds-servicenow-and-apple-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+      "category": "zeroday",
+      "actor": "Threat actors",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The vulnerability exists in ServiceNow's AI Platform.",
+      "summary": "ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform that threat actors have been exploiting in the wild.",
+      "services": "ServiceNow AI Platform",
+      "duration": "Unknown",
+      "impact": "Critical zero-day vulnerability exploited in the wild.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-scylla-attacker-got-back-in-using-stolen-credentials-scylladb-ha",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins",
+      "category": "breach",
+      "actor": "Unknown attacker",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "An attacker who broke into Scylla Cloud accessed it again using credentials that ScyllaDB had deleted from its Jenkins build server, because the underlying services still accepted them.",
+      "services": "Scylla Cloud, Jenkins build server",
+      "duration": "From last week to Saturday",
+      "impact": "Unauthorized re-entry into cloud database service.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins",
+          "url": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-hei",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Man pleads guilty to laundering crypto stolen in $190 million heist",
+      "category": "breach",
+      "actor": "Dual Israeli-Russian citizen (launderer)",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A dual Israeli-Russian citizen pleaded guilty to laundering nearly $3 million stolen in the August 2022 Nomad Bridge cryptocurrency heist.",
+      "services": "Nomad Bridge",
+      "duration": "From August 2022 onwards",
+      "impact": "Crypto theft totaling $190 million, with nearly $3 million laundered by the defendant.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Man pleads guilty to laundering crypto stolen in $190 million heist",
+          "url": "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-hackers-behind-ivanti-breach-signed-in-to-microsoft-tenants-usin",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created",
+      "category": "breach",
+      "actor": "Hackers behind Ivanti breach",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Attackers who accessed Microsoft environments using credentials stolen from Ivanti's cloud service desk created their own application secrets to maintain access.",
+      "services": "Ivanti cloud service desk, Microsoft environments",
+      "duration": "Unknown",
+      "impact": "Persistent unauthorized access to client Microsoft environments.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created",
+          "url": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-german-police-investigate-teen-who-ran-ai-powered-darknet-drug-m",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "German Police Investigate Teen Who Ran AI-Powered darknet drug market",
+      "category": "breach",
+      "actor": "Teenager (Prime Market operator)",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The suspect used AI agents to build and run the darknet drug market 'Prime Market'.",
+      "summary": "German police investigated a teenager accused of running an AI-assisted darknet drug market named 'Prime Market' that accumulated 11,000 customers and nearly €600,000 in sales.",
+      "services": "Prime Market",
+      "duration": "Active prior to December 17, 2026",
+      "impact": "Operation of an illicit darknet drug market with nearly €600,000 in sales",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "German Police Investigate Teen Who Ran AI-Powered darknet drug market",
+          "url": "https://securityaffairs.com/206239/cyber-crime/german-police-investigate-teen-who-ran-ai-powered-darknet-drug-market.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-financial-services-giant-voya-discloses-data-breach-affecting-ad",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Financial services giant Voya discloses data breach affecting advisors",
+      "category": "breach",
+      "actor": "Unknown attackers",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Voya Financial disclosed a data breach after attackers breached its online portals and stole the personal information of thousands of financial advisors.",
+      "services": "Online portals",
+      "duration": "Unknown",
+      "impact": "The personal information of thousands of financial advisors was stolen.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Financial services giant Voya discloses data breach affecting advisors",
+          "url": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-critical-trellix-vulnerabilities-linked-to-zero-day-attacks",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Critical Trellix Vulnerabilities Linked to Zero-Day Attacks",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Trellix patched three HX appliance flaws linked to zero-day attacks, though the exact extent of prior exploitation remains unclear.",
+      "services": "Trellix HX appliance",
+      "duration": "Unknown",
+      "impact": "Critical vulnerabilities potentially exploited in the wild",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Critical Trellix Vulnerabilities Linked to Zero-Day Attacks",
+          "url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-z",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "CISA issued an urgent warning regarding a sandbox escape vulnerability in ServiceNow being actively exploited as a zero-day, allowing remote unauthenticated attackers to execute arbitrary code.",
+      "services": "ServiceNow",
+      "duration": "Unknown",
+      "impact": "Remote code execution on affected instances",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day",
+          "url": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-alleged-shinyhunters-members-accused-of-hacking-over-60-companie",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Alleged ShinyHunters members accused of hacking over 60 companies, founding BreachForums",
+      "category": "breach",
+      "actor": "ShinyHunters (Adel Zohair El Mainy, Rafael Lenoir)",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Two Frenchmen accused of hacking over 60 companies under the ShinyHunters name and founding BreachForums have been charged in the US, with prosecutors stating El Mainy collected over $6.9 million in ransoms.",
+      "services": "BreachForums",
+      "duration": "unknown",
+      "impact": "Over 60 companies breached and $6.9 million collected in ransoms.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Alleged ShinyHunters members accused of hacking over 60 companies, founding BreachForums",
+          "url": "https://www.helpnetsecurity.com/2026/12/23/shinyhunters-breachforums-suspects-charged/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-ai-driven-attack-forces-ivanti-to-shut-down-its-cloud-itsm-platf",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "AI-driven attack forces Ivanti to shut down its cloud ITSM platform",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The attack was executed using AI-driven techniques to compromise the database.",
+      "summary": "Ivanti shut down all commercial cloud environments of its IT service management (ITSM) platform following an AI-driven attack that exposed a database containing customer credentials for connected services, email, and login systems.",
+      "services": "Ivanti cloud ITSM platform",
+      "duration": "ongoing",
+      "impact": "Complete shutdown of commercial cloud environments and exposure of customer credentials.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "AI-driven attack forces Ivanti to shut down its cloud ITSM platform",
+          "url": "https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-zero-click-rce-chain-opens-devices-to-takeover-via-google-messag",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Zero-Click RCE Chain Opens Devices to Takeover via Google Messages",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A researcher chained a path traversal flaw with other issues in Google Messages to achieve zero-click remote code execution and device takeover without user interaction.",
+      "services": "Google Messages",
+      "duration": "Unknown",
+      "impact": "Zero-click remote code execution and potential device takeover",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Zero-Click RCE Chain Opens Devices to Takeover via Google Messages",
+          "url": "https://www.darkreading.com/mobile-security/zero-click-rce-chain-devices-takeover-google-messages"
+        }
+      ]
+    },
     {
       "id": "2026-12-22-your-ai-agent-installed-a-package-but-who-checked-what-came-with",
       "date": "2026-12-22",
@@ -22,6 +321,29 @@
         {
           "label": "Your AI agent installed a package, but who checked what came with it?",
           "url": "https://www.helpnetsecurity.com/2026/12/22/ai-agent-package-installs-danger/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-yazio-data-breach-impacts-26-5-million-users",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Yazio Data Breach Impacts 26.5 Million Users",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A data breach at German app Yazio exposed the personal and health data of 26.5 million users after attackers used stolen technical credentials to breach an internal data analytics system.",
+      "services": "Yazio app",
+      "duration": "Unknown",
+      "impact": "Exposure of personal and health data of 26.5 million users",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Yazio Data Breach Impacts 26.5 Million Users",
+          "url": "https://securityaffairs.com/206212/data-breach/yazio-data-breach-impacts-26-5-million-users.html"
         }
       ]
     },
@@ -72,6 +394,29 @@
       ]
     },
     {
+      "id": "2026-12-22-us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-h",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "US unseals indictment unmasking two allegedly key ShinyHunters hackers",
+      "category": "breach",
+      "actor": "ShinyHunters",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "The US unsealed an indictment unmasking two allegedly key hackers belonging to the ShinyHunters group, who face decades in prison if convicted.",
+      "services": "Unknown",
+      "duration": "Unknown",
+      "impact": "Indictment of cybercrime actors associated with data breaches",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "US unseals indictment unmasking two allegedly key ShinyHunters hackers",
+          "url": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22-us-charges-two-suspected-shinyhunters-hackers-held-in-france",
       "date": "2026-12-22",
       "datePrecision": "day",
@@ -114,6 +459,29 @@
         {
           "label": "US charges ShinyHunters members of operating BreachForums hacker forum",
           "url": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-shinyhunters-us-unmasks-two-suspects-behind-major-data-theft-cam",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "ShinyHunters: US Unmasks Two Suspects Behind Major Data Theft Campaigns",
+      "category": "breach",
+      "actor": "ShinyHunters members (two French nationals)",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "US prosecutors charged two alleged members of ShinyHunters with data theft, extortion, and running BreachForums via an unsealed grand jury indictment.",
+      "services": "BreachForums",
+      "duration": "Ongoing / Multi-year campaigns",
+      "impact": "Indictment of individuals linked to major data theft campaigns and BreachForums",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "ShinyHunters: US Unmasks Two Suspects Behind Major Data Theft Campaigns",
+          "url": "https://securityaffairs.com/206197/cyber-crime/shinyhunters-us-unmasks-two-suspects-behind-major-data-theft-campaigns.html"
         }
       ]
     },
@@ -210,6 +578,29 @@
       ]
     },
     {
+      "id": "2026-12-22-new-demon-cookies-phishing-kit-enables-microsoft-365-account-tak",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Researchers disclosed details of the Demon Cookies adversary-in-the-middle (AitM) phishing kit used to steal Microsoft 365 accounts even when multi-factor authentication (MFA) is enabled, using an Adobe Sign request lure.",
+      "services": "Microsoft 365, Adobe Sign",
+      "duration": "Unknown",
+      "impact": "Potential account takeover bypassing MFA",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
+          "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22-microsoft-links-ivanti-credential-abuse-to-suspected-ai-assisted",
       "date": "2026-12-22",
       "datePrecision": "day",
@@ -302,6 +693,29 @@
       ]
     },
     {
+      "id": "2026-12-22-insurance-giant-sompo-warns-of-breach-exposing-27-6-million-reco",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records.",
+      "services": "Sompo Japan Insurance systems",
+      "duration": "Unknown",
+      "impact": "Exposed up to 27.57 million customer data records.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Insurance giant Sompo warns of breach exposing 27.6 million records",
+          "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22-hackers-use-espionage-grade-iphone-exploit-kits-to-steal-crypto",
       "date": "2026-12-22",
       "datePrecision": "day",
@@ -321,6 +735,29 @@
         {
           "label": "Hackers use espionage-grade iPhone exploit kits to steal crypto, hijack social media accounts",
           "url": "https://www.helpnetsecurity.com/2026/12/22/iphone-exploit-kits-coruna-darksword-crypto-theft/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-hackers-breach-microsoft-cloud-partner-environments-at-dicker-da",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+      "category": "breach",
+      "actor": "Hackers",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Dicker Data confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several tenancies.",
+      "services": "Microsoft Cloud Solution Provider (CSP) management environments",
+      "duration": "Unknown",
+      "impact": "Access to several tenancies at Dicker Data.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/"
         }
       ]
     },
@@ -367,6 +804,52 @@
         {
           "label": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
           "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-hacker-breaches-w3c-via-critical-html-validator-flaw-steals-acco",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+      "category": "breach",
+      "actor": "Hacker",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "The World Wide Web Consortium (W3C) reset all account passwords after an attacker broke into its network via its public HTML validator and copied hashed account passwords.",
+      "services": "Public HTML validator, W3C internal systems",
+      "duration": "32 hours",
+      "impact": "Account password hashes stolen, internal systems accessed for 32 hours, and all account passwords reset.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+          "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-german-police-investigate-teen-behind-ai-built-prime-market-drug",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "German police investigate teen behind AI-built Prime Market drug platform",
+      "category": "disruption",
+      "actor": "A teenager",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The Prime Market darkweb platform was developed using AI agents.",
+      "summary": "German authorities identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents.",
+      "services": "Prime Market darkweb platform",
+      "duration": "Unknown",
+      "impact": "Illegal drug platform operated and investigated by German police.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "German police investigate teen behind AI-built Prime Market drug platform",
+          "url": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/"
         }
       ]
     },
@@ -597,6 +1080,52 @@
         {
           "label": "Anthropic puts limits on Claude Opus 5.6’s hacking skills",
           "url": "https://www.helpnetsecurity.com/2026/12/22/anthropic-introduces-claude-opus-5-6-and-sonnet-5-6/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-an-8-year-old-linux-kernel-flaw-gives-attackers-root-access",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "An 8-year-old Linux kernel flaw gives attackers root access",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A privilege escalation flaw known as Dirty Wrap in the Linux kernel, dating back to December 2018, allows attackers to gain root access.",
+      "services": "Linux Kernel",
+      "duration": "Unknown",
+      "impact": "Root access / privilege escalation",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "An 8-year-old Linux kernel flaw gives attackers root access",
+          "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-alleged-shinyhunters-members-breachforums-founders-indicted",
+      "date": "2026-12-22",
+      "datePrecision": "day",
+      "title": "Alleged ShinyHunters Members, BreachForums Founders Indicted",
+      "category": "breach",
+      "actor": "ShinyHunters members",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Two French nationals face trial for allegedly playing key roles in ShinyHunters' extortion schemes and operating the BreachForums cybercrime marketplace.",
+      "services": "BreachForums",
+      "duration": "Ongoing",
+      "impact": "Legal action against key cybercrime marketplace founders and extortionists",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Alleged ShinyHunters Members, BreachForums Founders Indicted",
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/alleged-shinyhunters-hackers-breachforums-founders-indicted"
         }
       ]
     },

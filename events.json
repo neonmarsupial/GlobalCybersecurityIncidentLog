@@ -26,6 +26,29 @@
       ]
     },
     {
+      "id": "2026-12-23-w3c-resets-all-account-passwords-after-hackers-breach-its-system",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "W3C resets all account passwords after hackers breach its systems",
+      "category": "breach",
+      "actor": "Unknown hackers",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code.",
+      "services": "W3C systems, account authentication",
+      "duration": "Unknown",
+      "impact": "Exposure of account credentials, internal databases, emails, confidential documents, and source code.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "W3C resets all account passwords after hackers breach its systems",
+          "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-23-voya-financial-discloses-data-breach-impacting-thousands",
       "date": "2026-12-23",
       "datePrecision": "day",
@@ -160,6 +183,29 @@
         {
           "label": "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach",
           "url": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-new-wa-sync-malware-steals-whatsapp-web-sessions-browser-cookies",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
+      "category": "breach",
+      "actor": "Unknown threat actors",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Cybersecurity researchers disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, stealing WhatsApp web sessions, browser cookies, and saved passwords via a corrupted agent.",
+      "services": "WhatsApp Web, browsers, email, cloud, and bank accounts",
+      "duration": "Unknown",
+      "impact": "Corporate WhatsApp account takeovers, fake invoices sent to customers, and theft of email, cloud, and bank account credentials.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
+          "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html"
         }
       ]
     },
@@ -371,6 +417,29 @@
       ]
     },
     {
+      "id": "2026-12-23-digicert-barnes-noble-sites-compromised-to-steal-credit-cards",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
+      "category": "breach",
+      "actor": "Unknown hackers",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page.",
+      "services": "DigiCert checkout, Barnes & Noble sites",
+      "duration": "Unknown",
+      "impact": "Theft of payment card data from users.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
+          "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-23-critical-trellix-vulnerabilities-linked-to-zero-day-attacks",
       "date": "2026-12-23",
       "datePrecision": "day",
@@ -390,6 +459,29 @@
         {
           "label": "Critical Trellix Vulnerabilities Linked to Zero-Day Attacks",
           "url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-critical-mongodb-ops-manager-flaw-lets-unauthenticated-attackers",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A critical flaw in MongoDB Ops Manager (CVE-2026-155101) lets unauthenticated attackers set the password of another local user account, including the Global Owner.",
+      "services": "MongoDB Ops Manager",
+      "duration": "Unknown",
+      "impact": "Potential unauthenticated administrative account takeover for vulnerable installations.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+          "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
         }
       ]
     },

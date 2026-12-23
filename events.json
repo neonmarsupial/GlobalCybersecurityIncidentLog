@@ -187,6 +187,29 @@
       ]
     },
     {
+      "id": "2026-12-23-infratrust-warns-of-exploited-network-device-flaws-ai-powered-at",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+      "category": "advisory",
+      "actor": "Unspecified threat actors",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Threat actors are increasingly using AI agents to exploit vulnerabilities in network appliances.",
+      "summary": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks using AI agents.",
+      "services": "Fortinet, F5, Cisco, Palo Alto Networks",
+      "duration": "Unknown",
+      "impact": "Exploitation of network device flaws.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-23-hackers-deploy-darksword-on-news-sites-to-steal-iphone-passwords",
       "date": "2026-12-23",
       "datePrecision": "day",
@@ -233,6 +256,29 @@
       ]
     },
     {
+      "id": "2026-12-23-grafana-patches-critical-sql-expressions-flaw-that-could-let-vie",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Grafana Labs has patched a critical vulnerability in Grafana that could crash a server and execute arbitrary code as the Grafana process.",
+      "services": "Grafana",
+      "duration": "Unknown",
+      "impact": "Potential server crash and arbitrary code execution.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code",
+          "url": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-23-german-police-investigate-teen-who-ran-ai-powered-darknet-drug-m",
       "date": "2026-12-23",
       "datePrecision": "day",
@@ -252,6 +298,29 @@
         {
           "label": "German Police Investigate Teen Who Ran AI-Powered darknet drug market",
           "url": "https://securityaffairs.com/206239/cyber-crime/german-police-investigate-teen-who-ran-ai-powered-darknet-drug-market.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-game-marketplace-itch-io-discloses-data-breach-affecting-early-u",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Game marketplace itch.io discloses data breach affecting early users",
+      "category": "breach",
+      "actor": "Hackers",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Indie game marketplace itch.io disclosed a data breach after hackers stole information on accounts registered before April 2015 and website source code from an older server.",
+      "services": "itch.io",
+      "duration": "Unknown",
+      "impact": "Theft of user information for accounts registered before April 2015 and website source code.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Game marketplace itch.io discloses data breach affecting early users",
+          "url": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/"
         }
       ]
     },
@@ -348,6 +417,29 @@
       ]
     },
     {
+      "id": "2026-12-23-attacker-uses-ai-to-hijack-five-gaming-and-software-download-sit",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+      "category": "disruption",
+      "actor": "Russian-language operator",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Operator used an artificial intelligence (AI)-powered penetration testing tool to compromise five websites.",
+      "summary": "A Russian-language operator used an AI-powered penetration testing tool to compromise five gaming and software download websites and replace legitimate downloads with malware.",
+      "services": "Vimm's Lair, MyRealGames, Ziperto",
+      "duration": "Unknown",
+      "impact": "Compromise of five websites and distribution of malware granting remote access.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+          "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-23-alleged-shinyhunters-members-accused-of-hacking-over-60-companie",
       "date": "2026-12-23",
       "datePrecision": "day",
@@ -390,6 +482,29 @@
         {
           "label": "AI-driven attack forces Ivanti to shut down its cloud ITSM platform",
           "url": "https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-e",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The campaign is described as AI-assisted.",
+      "summary": "Attackers targeted more than 130 organizations, including component suppliers, weapons manufacturers, and policy institutions in an AI-assisted campaign.",
+      "services": "Aerospace and Defense sector organizations",
+      "duration": "Unknown",
+      "impact": "Targeting of over 130 organizations including component suppliers and weapons manufacturers.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe",
+          "url": "https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/"
         }
       ]
     },

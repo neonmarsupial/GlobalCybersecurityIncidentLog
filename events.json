@@ -3,6 +3,29 @@
   "lastUpdated": "2026-12-23",
   "events": [
     {
+      "id": "2026-12-23-why-helpdesk-verification-has-to-work-both-ways",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Why Helpdesk Verification Has to Work Both Ways",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Advisory discussing social engineering tactics targeting helpdesks via Microsoft Teams and remote assistance tools like Quick Assist.",
+      "services": "Microsoft Teams, Quick Assist",
+      "duration": "N/A",
+      "impact": "Risk of social engineering and unauthorized remote access.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Why Helpdesk Verification Has to Work Both Ways",
+          "url": "https://thehackernews.com/2026/12/why-helpdesk-verification-has-to-work.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-23-voya-financial-discloses-data-breach-impacting-thousands",
       "date": "2026-12-23",
       "datePrecision": "day",
@@ -22,6 +45,29 @@
         {
           "label": "Voya Financial Discloses Data Breach Impacting Thousands",
           "url": "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Hackers breached i-entry, a customer survey system operated by third-party service provider Scala Communications, putting up to 27.57 million Sompo records at risk.",
+      "services": "i-entry, Scala Communications",
+      "duration": "Unknown",
+      "impact": "Up to 27.57 million Sompo records put at risk.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk",
+          "url": "https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/"
         }
       ]
     },
@@ -95,6 +141,29 @@
       ]
     },
     {
+      "id": "2026-12-23-redis-confirms-stolen-credentials-were-used-to-gain-unauthorized",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Credentials exposed in a breach of Redis's development systems were used to gain unauthorized access, prompting access restrictions.",
+      "services": "Redis development systems",
+      "duration": "Ongoing attempts",
+      "impact": "Unauthorized access using stolen development credentials.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach",
+          "url": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-23-man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-hei",
       "date": "2026-12-23",
       "datePrecision": "day",
@@ -114,6 +183,29 @@
         {
           "label": "Man pleads guilty to laundering crypto stolen in $190 million heist",
           "url": "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-hackers-deploy-darksword-on-news-sites-to-steal-iphone-passwords",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A cluster of nine news sites was observed serving Coruna and DarkSword exploit chains to steal sensitive user data like iPhone passwords, messages, and crypto wallets.",
+      "services": "News sites (including Khaleej Times)",
+      "duration": "Unknown",
+      "impact": "Theft of iPhone passwords, messages, and crypto wallets from site visitors.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets",
+          "url": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"
         }
       ]
     },
@@ -183,6 +275,29 @@
         {
           "label": "Financial services giant Voya discloses data breach affecting advisors",
           "url": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-dnssec-flaw-let-attackers-trick-major-dns-resolvers-into-authent",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A flaw in DNSSEC validation allowed three widely used DNS resolvers, BIND, Knot Resolver, and PowerDNS Recursor, to return forged addresses for nonexistent names and mark the answers as authenticated.",
+      "services": "BIND, Knot Resolver, PowerDNS Recursor, DNSSEC",
+      "duration": "Unknown",
+      "impact": "Potential DNS poisoning and forged answers for nonexistent names.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers",
+          "url": "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html"
         }
       ]
     },
@@ -275,6 +390,29 @@
         {
           "label": "AI-driven attack forces Ivanti to shut down its cloud ITSM platform",
           "url": "https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-548-linux-kernel-cves-land-in-one-day-led-by-14-year-old-local-k",
+      "date": "2026-12-23",
+      "datePrecision": "day",
+      "title": "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "The Linux kernel project announced 548 CVEs in a single day, including a 14-year-old flaw in the TUN network driver allowing unprivileged local users to read kernel memory.",
+      "services": "Linux Kernel, TUN network driver",
+      "duration": "Unknown",
+      "impact": "548 vulnerabilities disclosed, including kernel memory read exposure.",
+      "addedOn": "2026-12-23",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
+          "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html"
         }
       ]
     },

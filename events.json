@@ -95,6 +95,29 @@
       ]
     },
     {
+      "id": "2026-12-24-papercut-warns-of-ai-generated-attacks-targeting-internet-facing",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "PaperCut Warns of AI-Generated Attacks Targeting Internet-Facing NG/MF Servers",
+      "category": "advisory",
+      "actor": "Unknown threat actors",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Threat actors are using artificial intelligence tools to devise sophisticated, multi-step attacks against internet-exposed servers.",
+      "summary": "PaperCut issued an advance warning about threat actors using AI tools to conduct targeted exploitation and complex multi-step attacks against internet-exposed PaperCut NG/MF servers.",
+      "services": "PaperCut NG/MF",
+      "duration": "Unknown",
+      "impact": "Potential compromise of internet-facing servers via targeted AI-generated exploitation.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "PaperCut Warns of AI-Generated Attacks Targeting Internet-Facing NG/MF Servers",
+          "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks",
       "date": "2026-12-24",
       "datePrecision": "day",
@@ -229,6 +252,29 @@
         {
           "label": "KFC Japan warns of data breach affecting up to 17.45 million customers",
           "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-kfc-japan-data-breach-may-expose-personal-information-of-17-45-m",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "KFC Japan Data Breach May Expose Personal Information of 17.45 Million Users",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "KFC Japan disclosed a data breach involving a cloud-based analytics service run by an external provider, potentially exposing personal information of up to 17.45 million app members.",
+      "services": "KFC Japan app, Cloud-based analytics service",
+      "duration": "Unknown",
+      "impact": "Exposure of personal information for up to 17.45 million app members.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "KFC Japan Data Breach May Expose Personal Information of 17.45 Million Users",
+          "url": "https://securityaffairs.com/206366/uncategorized/kfc-japan-data-breach-may-expose-personal-information-of-17-45-million-users.html"
         }
       ]
     },

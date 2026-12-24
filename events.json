@@ -3,6 +3,98 @@
   "lastUpdated": "2026-12-24",
   "events": [
     {
+      "id": "2026-12-24-mobile-phishing-on-employee-devices-is-up-380",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Mobile phishing on employee devices is up 380%",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Zimperium's Global Mobile Threat Report indicates a 380% rise in phishing events detected on employee mobile devices since January 2025.",
+      "services": "Employee mobile devices",
+      "duration": "Since January 2025",
+      "impact": "380% increase in mobile phishing events providing potential entry points into corporate systems.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Mobile phishing on employee devices is up 380%",
+          "url": "https://www.helpnetsecurity.com/2026/12/24/zimperium-report-mobile-phishing-employee-devices/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-healthcare-has-the-worst-record-on-identity-recovery-testing",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Healthcare has the worst record on identity recovery testing",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Quest’s State of ITDR report reveals that non-human identities, including AI agents and API keys, are increasingly difficult to monitor, particularly in the healthcare sector.",
+      "services": "Identity infrastructure, Service accounts, API keys",
+      "duration": "Unknown",
+      "impact": "Increased difficulty in monitoring and securing non-human identities for 65% of organizations.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Healthcare has the worst record on identity recovery testing",
+          "url": "https://www.helpnetsecurity.com/2026/12/24/quest-identity-threat-detection/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-hackers-exploit-two-quantum-catdv-zero-days-to-create-admin-acco",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "CISA added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its KEV catalog due to active exploitation, including CVE-2026-156441.",
+      "services": "Quantum CatDV Server, Six Apart Movable Type",
+      "duration": "Unknown",
+      "impact": "Active exploitation allowing unauthorized admin account creation and file writing.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-cybercriminals-find-new-ways-to-weaponize-ai-in-android-malware",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Cybercriminals find new ways to weaponize AI in Android malware",
+      "category": "advisory",
+      "actor": "Cybercriminals",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Cybercriminals are integrating AI into Android malware for distribution, control, and execution beyond simple code generation.",
+      "summary": "Zscaler’s ThreatLabz report highlights the weaponization of AI in Android malware, with nearly 22 million transactions blocked.",
+      "services": "Android malware infrastructure",
+      "duration": "Ongoing",
+      "impact": "Nearly 22 million malware transactions blocked; increased sophistication in mobile threat distribution and control.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Cybercriminals find new ways to weaponize AI in Android malware",
+          "url": "https://www.helpnetsecurity.com/2026/12/24/zscaler-ai-powered-android-malware-report/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-anthropic-says-open-source-maintainers-patched-21-337-flaws-foun",
       "date": "2026-12-24",
       "datePrecision": "day",

@@ -3,6 +3,52 @@
   "lastUpdated": "2026-12-24",
   "events": [
     {
+      "id": "2026-12-24-u-s-cisa-adds-quantum-catdv-server-and-six-apart-movable-type-fl",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "U.S. CISA adds Quantum CatDV Server and Six Apart Movable Type flaws to its Known Exploited Vulnerabilities catalog",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "U.S. CISA added Quantum CatDV Server and Six Apart Movable Type OS command injection flaws to its Known Exploited Vulnerabilities catalog.",
+      "services": "Quantum CatDV Server, Six Apart Movable Type",
+      "duration": "Unknown",
+      "impact": "Added to KEV catalog due to active exploitation in the wild.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "U.S. CISA adds Quantum CatDV Server and Six Apart Movable Type flaws to its Known Exploited Vulnerabilities catalog",
+          "url": "https://securityaffairs.com/206312/security/u-s-cisa-adds-quantum-catdv-server-and-six-apart-movable-type-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-researchers-uncover-40-hugging-face-repositories-used-to-test-at",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The campaign specifically targeted artificial intelligence model infrastructure using malicious pickle payloads and crafted model files.",
+      "summary": "Researchers uncovered a coordinated campaign abusing over 40 Hugging Face repositories to test attacks on AI infrastructure using malicious payloads and crafted model files.",
+      "services": "Hugging Face",
+      "duration": "Unknown",
+      "impact": "Compromise or targeting of AI model infrastructure via malicious repositories.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
+          "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-open-source-projects-fix-21-000-issues-reported-by-anthropic-s-a",
       "date": "2026-12-24",
       "datePrecision": "day",
@@ -22,6 +68,29 @@
         {
           "label": "Open Source Projects Fix 21,000 Issues Reported by Anthropic’s AI Scanner",
           "url": "https://www.securityweek.com/open-source-projects-fix-21000-issues-reported-by-anthropics-ai-scanner/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-mongodb-warns-of-critical-flaw-enabling-admin-password-resets",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "MongoDB warns of critical flaw enabling admin password resets",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges.",
+      "services": "MongoDB Ops Manager",
+      "duration": "Unknown",
+      "impact": "Potential full admin privilege escalation via password reset.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "MongoDB warns of critical flaw enabling admin password resets",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/"
         }
       ]
     },
@@ -114,6 +183,29 @@
         {
           "label": "Cybercriminals find new ways to weaponize AI in Android malware",
           "url": "https://www.helpnetsecurity.com/2026/12/24/zscaler-ai-powered-android-malware-report/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-attackers-exploit-3-critical-trellix-hx-flaws-including-a-cvss-1",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Multiple security vulnerabilities impacting Trellix HX appliances, including a CVSS 10.0 command execution flaw and authentication bypass, have come under active exploitation.",
+      "services": "Trellix HX appliances",
+      "duration": "Unknown",
+      "impact": "Active exploitation of critical vulnerabilities allowing remote code execution and unauthorized access.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+          "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html"
         }
       ]
     },

@@ -1,7 +1,30 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-23",
+  "lastUpdated": "2026-12-24",
   "events": [
+    {
+      "id": "2026-12-24-anthropic-says-open-source-maintainers-patched-21-337-flaws-foun",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+      "category": "advisory",
+      "actor": "Anthropic",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The reported vulnerabilities were discovered using an AI scanner tool developed by Anthropic.",
+      "summary": "Anthropic announced that open-source maintainers fixed 21,337 vulnerabilities identified by its opt-in AI vulnerability scanner since its launch in October 2026.",
+      "services": "OSS Scanner",
+      "duration": "unknown",
+      "impact": "21,337 open-source vulnerabilities patched.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+          "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"
+        }
+      ]
+    },
     {
       "id": "2026-12-23-why-helpdesk-verification-has-to-work-both-ways",
       "date": "2026-12-23",

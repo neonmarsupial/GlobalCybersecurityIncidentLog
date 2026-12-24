@@ -199,7 +199,11 @@
   }
 
   .event-calendar {
-    margin-top: 24px;
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
   }
 
   /* Frameless: search, jump bar, buttons and legend sit directly on the page, under the section title */
@@ -604,6 +608,10 @@
     border-radius: 10px;
     margin-bottom: 10px;
     overflow: hidden;
+  }
+
+  .month-group:last-child {
+    margin-bottom: 0;
   }
 
   .month-group.highlight-jump {
@@ -2061,13 +2069,12 @@
     return advisories.length;
   }
 
-  function renderAll({ initial = false, forceOpenMonthId = "" } = {}) {
+  function renderAll({ forceOpenMonthId = "" } = {}) {
     const months = buildAllMonths();
     ALL_MONTHS_CACHE = months;
     syncMonthJumpOptions(months);
     renderBreakingNews(months);
 
-    const newestMonthId = getNewestMonthId(months);
     const terms = getSearchTerms(searchQuery);
     const hasSearch = terms.length > 0;
 

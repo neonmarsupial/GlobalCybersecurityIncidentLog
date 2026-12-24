@@ -49,6 +49,29 @@
       ]
     },
     {
+      "id": "2026-12-24-singapore-healthcare-data-breach-impacts-1-1-million-people",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Singapore healthcare data breach impacts 1.1 million people",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Threat actors may have used AI tools in the attack.",
+      "summary": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack.",
+      "services": "NHG Health",
+      "duration": "Unknown",
+      "impact": "1.1 million people affected by data breach",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Singapore healthcare data breach impacts 1.1 million people",
+          "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-scylladb-cloud-breach-exposes-customer-data-and-source-code",
       "date": "2026-12-24",
       "datePrecision": "day",

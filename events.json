@@ -26,6 +26,52 @@
       ]
     },
     {
+      "id": "2026-12-24-three-movable-type-vulnerabilities-exploited-in-attacks",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Three Movable Type Vulnerabilities Exploited in Attacks",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Three Movable Type vulnerabilities were exploited in attacks, allowing attackers to execute OS commands and obtain sensitive information.",
+      "services": "Movable Type",
+      "duration": "Unknown",
+      "impact": "OS command execution and sensitive information disclosure.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Three Movable Type Vulnerabilities Exploited in Attacks",
+          "url": "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-scylladb-cloud-breach-exposes-customer-data-and-source-code",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
+      "category": "breach",
+      "actor": "Threat actor",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A threat actor exploited a zero-day vulnerability and gained access to ScyllaDB’s development, CI/CD, and production environments, exposing customer data and source code.",
+      "services": "ScyllaDB Cloud",
+      "duration": "Unknown",
+      "impact": "Exposure of customer data and source code across development, CI/CD, and production environments.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
+          "url": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-researchers-uncover-40-hugging-face-repositories-used-to-test-at",
       "date": "2026-12-24",
       "datePrecision": "day",
@@ -45,6 +91,29 @@
         {
           "label": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
           "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "category": "zeroday",
+      "actor": "Unknown hackers",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Hackers utilized AI tools to exploit complex chains of vulnerabilities.",
+      "summary": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers.",
+      "services": "PaperCut NG, PaperCut MF",
+      "duration": "Unknown",
+      "impact": "Potential server compromise via zero-day exploits.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
         }
       ]
     },
@@ -118,6 +187,29 @@
       ]
     },
     {
+      "id": "2026-12-24-microsoft-shares-mitigations-for-unpatched-windows-smb-flaw",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials.",
+      "services": "Windows SMB",
+      "duration": "Unknown",
+      "impact": "Unauthorized read, modification, or deletion of shared files.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Microsoft shares mitigations for unpatched Windows SMB flaw",
+          "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-healthcare-has-the-worst-record-on-identity-recovery-testing",
       "date": "2026-12-24",
       "datePrecision": "day",
@@ -183,6 +275,29 @@
         {
           "label": "Cybercriminals find new ways to weaponize AI in Android malware",
           "url": "https://www.helpnetsecurity.com/2026/12/24/zscaler-ai-powered-android-malware-report/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "CISA ordered urgent fixes for two Quantum CatDV zero-day vulnerabilities that could allow attackers to create administrator accounts and access the application.",
+      "services": "Quantum CatDV",
+      "duration": "Unknown",
+      "impact": "Unauthorized administrator account creation and application access.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days",
+          "url": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/"
         }
       ]
     },

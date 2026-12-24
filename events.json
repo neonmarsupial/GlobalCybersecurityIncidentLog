@@ -210,6 +210,29 @@
       ]
     },
     {
+      "id": "2026-12-24-kfc-japan-warns-of-data-breach-affecting-up-to-17-45-million-cus",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+      "category": "breach",
+      "actor": "Hackers",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users.",
+      "services": "Third-party cloud-based data analytics service, KFC app",
+      "duration": "Unknown",
+      "impact": "Exposure of personal information for up to 17.45 million customers.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+          "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-healthcare-has-the-worst-record-on-identity-recovery-testing",
       "date": "2026-12-24",
       "datePrecision": "day",
@@ -229,6 +252,29 @@
         {
           "label": "Healthcare has the worst record on identity recovery testing",
           "url": "https://www.helpnetsecurity.com/2026/12/24/quest-identity-threat-detection/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-hackers-plant-card-skimming-loaders-on-300-payment-pages-includi",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Card-skimming loaders and card stealers were deployed across more than 300 payment pages in eight countries, associated with portals for parking fines, utilities, taxes, and social security.",
+      "services": "Payment pages, Tax portals, Social Security portals, Parking fine and utility payment pages",
+      "duration": "Unknown",
+      "impact": "Card-skimming loaders planted on over 300 payment pages across eight countries.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
+          "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html"
         }
       ]
     },
@@ -275,6 +321,29 @@
         {
           "label": "Cybercriminals find new ways to weaponize AI in Android malware",
           "url": "https://www.helpnetsecurity.com/2026/12/24/zscaler-ai-powered-android-malware-report/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-cyberattack-on-france-s-interior-ministry-exposes-sensitive-poli",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Cyberattack on France’s Interior Ministry Exposes Sensitive Police Data",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "France’s Interior Ministry confirms a cyberattack exposed police email accounts and access codes, allowing attackers to reach sensitive files at the Place Beauvau ministry.",
+      "services": "Place Beauvau ministry email accounts, Police internal file systems",
+      "duration": "Unknown",
+      "impact": "Exposed police email accounts, access codes, and sensitive files used by the police.",
+      "addedOn": "2026-12-24",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Cyberattack on France’s Interior Ministry Exposes Sensitive Police Data",
+          "url": "https://securityaffairs.com/206335/data-breach/cyberattack-on-frances-interior-ministry-exposes-sensitive-police-data.html"
         }
       ]
     },

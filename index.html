@@ -172,6 +172,32 @@
     width: 100%;
   }
 
+  .top-btc-strip {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border-soft);
+    font-size: 0.72rem;
+    max-width: 100%;
+  }
+
+  .top-btc-strip .btc-address {
+    font-size: 0.7rem;
+  }
+
+  .top-btc-strip button.ctrl,
+  .top-btc-strip a.donate-link {
+    min-height: 30px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+  }
+
   .event-calendar {
     margin-top: 24px;
   }
@@ -864,16 +890,63 @@
     word-break: break-word;
   }
 
-  .advisories-panel {
+  /* Collapsible Related News & Advisories */
+  .advisories-details {
     margin-top: 18px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 12px 14px;
+    overflow: hidden;
   }
 
-  .advisories-panel[hidden] {
+  .advisories-details[hidden] {
     display: none;
+  }
+
+  .advisories-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    min-height: 46px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--surface);
+  }
+
+  .advisories-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .advisories-summary:hover {
+    background: var(--accent-bg);
+  }
+
+  .advisories-summary-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .advisories-summary-text h2 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+
+  .advisories-details[open] > .advisories-summary .chevron {
+    transform: rotate(180deg);
+  }
+
+  .advisories-body {
+    border-top: 1px solid var(--border-soft);
+    padding: 12px 14px;
+    background: var(--surface-muted);
   }
 
   .advisories-list {
@@ -1189,6 +1262,11 @@
         <h1>Global Cybersecurity Incident Log</h1>
         <p class="byline">By : neonmarsupial</p>
         <p class="last-updated" id="last-updated">Last updated: loading…</p>
+        <div class="top-btc-strip" aria-label="Quick Bitcoin support">
+          <span class="btc-address" data-btc-addr>bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3</span>
+          <button type="button" class="ctrl copy-btc-btn">Copy</button>
+          <a href="bitcoin:bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3" class="donate-link">Donate BTC</a>
+        </div>
       </div>
     </header>
 
@@ -1248,20 +1326,30 @@
       <main id="months-container"></main>
     </section>
 
-    <section class="advisories-panel" id="advisories-panel" aria-label="Related News and Advisories">
-      <div class="breaking-header">
-        <h2>Related News &amp; Advisories</h2>
-        <span class="breaking-sub">Non-breach advisories, sanctions, and preventive cutoffs</span>
+    <details class="advisories-details" id="advisories-panel" aria-label="Related News and Advisories">
+      <summary class="advisories-summary">
+        <span class="advisories-summary-text">
+          <h2>Related News &amp; Advisories</h2>
+          <span class="breaking-sub">Non-breach advisories, sanctions, and preventive cutoffs</span>
+        </span>
+        <span class="month-summary-right">
+          <span class="count-pill" id="advisories-count">0</span>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" class="chevron">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" />
+          </svg>
+        </span>
+      </summary>
+      <div class="advisories-body">
+        <div class="advisories-list" id="advisories-list"></div>
       </div>
-      <div class="advisories-list" id="advisories-list"></div>
-    </section>
+    </details>
 
     <footer class="donate-box">
       <h2>Enjoying our work?</h2>
       <p>Support ongoing updates and hosting by sending Bitcoin to the wallet address below.</p>
       <div class="btc-row">
-        <span class="btc-address" id="btc-addr">bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3</span>
-        <button type="button" class="ctrl" id="copy-btc">Copy</button>
+        <span class="btc-address" id="btc-addr" data-btc-addr>bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3</span>
+        <button type="button" class="ctrl copy-btc-btn" id="copy-btc">Copy</button>
       </div>
       <div>
         <a href="bitcoin:bc1qppy8k2gkwnjt2373uj507v4vykdzylekkhkvn3" class="donate-link">Donate</a>
@@ -1936,9 +2024,10 @@
   function renderAdvisories(months, terms) {
     const panel = document.getElementById("advisories-panel");
     const list = document.getElementById("advisories-list");
+    const countPill = document.getElementById("advisories-count");
     list.innerHTML = "";
 
-    const autoExpand = terms.length > 0;
+    const autoExpand = terms.length > 0 || showAdvisoriesOnly || activeCategory === "advisory";
     const advisories = [];
     months.forEach((m) => {
       m.days.forEach((d) => {
@@ -1964,8 +2053,10 @@
     }
 
     panel.hidden = false;
+    countPill.textContent = `${advisories.length}`;
+    panel.open = autoExpand;
     advisories.forEach((item) => {
-      list.appendChild(makeEventNode(item.ev, item.id, item.dayLabel, autoExpand));
+      list.appendChild(makeEventNode(item.ev, item.id, item.dayLabel, terms.length > 0));
     });
     return advisories.length;
   }
@@ -2098,8 +2189,8 @@
     }
     const target = document.getElementById(rawHash);
     if (target) {
-      const parentMonth = target.closest(".month-group");
-      if (parentMonth) parentMonth.open = true;
+      const parentDetails = target.closest("details");
+      if (parentDetails) parentDetails.open = true;
       target.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }
@@ -2202,6 +2293,13 @@
     showAdvisoriesOnly = !showAdvisoriesOnly;
     e.currentTarget.setAttribute("aria-pressed", String(showAdvisoriesOnly));
     renderAll();
+    if (showAdvisoriesOnly) {
+      const panel = document.getElementById("advisories-panel");
+      if (!panel.hidden) {
+        panel.open = true;
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
   });
 
   document.querySelectorAll(".legend-btn[data-cat]").forEach((btn) => {
@@ -2225,29 +2323,33 @@
     renderAll();
   });
 
-  document.getElementById("copy-btc").addEventListener("click", async (e) => {
-    const addr = document.getElementById("btc-addr").textContent.trim();
-    const btn = e.currentTarget;
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(addr);
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = addr;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        const ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        if (!ok) throw new Error("copy failed");
+  document.querySelectorAll(".copy-btc-btn").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      const addrEl = document.querySelector("[data-btc-addr]");
+      const addr = addrEl ? addrEl.textContent.trim() : "";
+      const btnEl = e.currentTarget;
+      if (!addr) return;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(addr);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = addr;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (!ok) throw new Error("copy failed");
+        }
+        btnEl.textContent = "Copied!";
+        setTimeout(() => (btnEl.textContent = "Copy"), 1500);
+      } catch {
+        btnEl.textContent = "Select manually";
+        setTimeout(() => (btnEl.textContent = "Copy"), 1500);
       }
-      btn.textContent = "Copied!";
-      setTimeout(() => (btn.textContent = "Copy"), 1500);
-    } catch {
-      btn.textContent = "Select manually";
-      setTimeout(() => (btn.textContent = "Copy"), 1500);
-    }
+    });
   });
 
   document.getElementById("toggle-ip").addEventListener("click", (e) => {

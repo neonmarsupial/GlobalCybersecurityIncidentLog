@@ -49,6 +49,29 @@
       ]
     },
     {
+      "id": "2026-12-25-papercut-warns-of-exploit-chains-targeting-internet-exposed-serv",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "PaperCut Warns of Exploit Chains Targeting Internet-Exposed Servers",
+      "category": "advisory",
+      "actor": "unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The summary mentions AI-assisted attacks targeting internet-exposed servers.",
+      "summary": "PaperCut urges customers to disconnect internet-facing servers as it prepares security fixes for AI-assisted attacks due on December 29, recommending customers pull servers off the internet before the holidays.",
+      "services": "PaperCut NG/MF",
+      "duration": "unknown",
+      "impact": "Potential exploitation of internet-exposed servers requiring disconnection.",
+      "addedOn": "2026-12-25",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "PaperCut Warns of Exploit Chains Targeting Internet-Exposed Servers",
+          "url": "https://securityaffairs.com/206388/security/papercut-warns-of-exploit-chains-targeting-internet-exposed-servers.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-leaked-adoptium-key-used-to-sign-temurin-17-marketplace-listing",
       "date": "2026-12-25",
       "datePrecision": "day",
@@ -160,6 +183,29 @@
         {
           "label": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
           "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-k",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "category": "breach",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root.",
+      "services": "Debian, Ubuntu, Kali Linux, Anacron",
+      "duration": "unknown",
+      "impact": "Privilege escalation to root on affected Linux distributions.",
+      "addedOn": "2026-12-25",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+          "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
         }
       ]
     },

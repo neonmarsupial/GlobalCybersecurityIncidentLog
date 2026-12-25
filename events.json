@@ -256,6 +256,29 @@
       ]
     },
     {
+      "id": "2026-12-25-from-the-russian-business-network-to-modern-cybercrime-empires",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "From the Russian Business Network to Modern Cybercrime Empires",
+      "category": "breach",
+      "actor": "Russian Business Network",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "An analysis of the Russian Business Network (RBN) as an early example of organized cybercrime, providing infrastructure and services for phishing, malware distribution, and spam.",
+      "services": "phishing, malware distribution, spam",
+      "duration": "unknown",
+      "impact": "Established early organized infrastructure for global cybercrime and illicit services.",
+      "addedOn": "2026-12-25",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "From the Russian Business Network to Modern Cybercrime Empires",
+          "url": "https://securityaffairs.com/206387/cyber-crime/from-the-russian-business-network-to-modern-cybercrime-empires.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-attacker-abuses-university-s-firewall-in-wordpress-campaign-that",
       "date": "2026-12-25",
       "datePrecision": "day",

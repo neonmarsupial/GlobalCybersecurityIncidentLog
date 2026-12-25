@@ -1,7 +1,30 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2026-12-25",
   "events": [
+    {
+      "id": "2026-12-25-singapore-healthcare-breach-attackers-accessed-data-of-1-1-milli",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "Singapore Healthcare Breach: Attackers Accessed Data of 1.1 Million People",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Singapore’s NHG Health confirms unauthorized access to personal data of 1.1 million people via its CRM system, though no evidence of data exfiltration was found.",
+      "services": "CRM system, External cloud-based service",
+      "duration": "Unknown",
+      "impact": "Unauthorized access to personal information of 1.1 million individuals.",
+      "addedOn": "2026-12-25",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Singapore Healthcare Breach: Attackers Accessed Data of 1.1 Million People",
+          "url": "https://securityaffairs.com/206378/data-breach/singapore-healthcare-breach-attackers-accessed-data-of-1-1-million-people.html"
+        }
+      ]
+    },
     {
       "id": "2026-12-24-u-s-cisa-adds-quantum-catdv-server-and-six-apart-movable-type-fl",
       "date": "2026-12-24",

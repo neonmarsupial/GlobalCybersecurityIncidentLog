@@ -26,6 +26,75 @@
       ]
     },
     {
+      "id": "2026-12-25-leaked-adoptium-key-used-to-sign-temurin-17-marketplace-listing",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+      "category": "breach",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A compromised Eclipse Adoptium bot account and leaked CI signing keys were used to sign a marketplace listing for a Linux build of Eclipse Temurin 17, redirecting the download URL to an external host for just over four minutes.",
+      "services": "Eclipse Adoptium, Eclipse Temurin 17 Marketplace",
+      "duration": "just over four minutes",
+      "impact": "Marketplace download link altered to point to an external host using valid project signatures.",
+      "addedOn": "2026-12-25",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+          "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-ios-certificate-flaw-could-let-nearby-attackers-force-iphones-to",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+      "category": "zeroday",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A certificate flaw in iOS (CVE-2026-114015) allowed a nearby attacker to pose as an iPhone's owner via AirDrop and push a file that opened without user interaction, even when restricted to contacts. Apple patched the vulnerability in iOS 27.3.1.",
+      "services": "iOS, AirDrop",
+      "duration": "unknown",
+      "impact": "Potential unauthorized file execution and traffic interception on vulnerable iPhones.",
+      "addedOn": "2026-12-25",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+          "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-google-uncovers-linux-backdoor-hidden-in-anacron-package-shipped",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+      "category": "advisory",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Researchers discovered a backdoor inserted into Debian's anacron package (versions 2.3-46 through 2.3-53, originally occurring in December 2025) capable of executing a preselected payload with root privileges.",
+      "services": "Debian, Ubuntu, Anacron",
+      "duration": "unknown",
+      "impact": "Potential root privilege execution via compromised anacron packages shipped with Debian and Ubuntu.",
+      "addedOn": "2026-12-25",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+          "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-u-s-cisa-adds-quantum-catdv-server-and-six-apart-movable-type-fl",
       "date": "2026-12-24",
       "datePrecision": "day",

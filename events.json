@@ -26,6 +26,29 @@
       ]
     },
     {
+      "id": "2026-12-25-researcher-finds-3-wolfssl-client-certificate-bypasses-all-patch",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Security researcher Abhinav Agarwal discovered three vulnerabilities in the wolfSSL TLS library that allow authentication bypasses of client certificates.",
+      "services": "wolfSSL, nginx",
+      "duration": "Not specified.",
+      "impact": "Bypass of TLS client certificate authentication mechanisms",
+      "addedOn": "2026-12-25",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+          "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-leaked-adoptium-key-used-to-sign-temurin-17-marketplace-listing",
       "date": "2026-12-25",
       "datePrecision": "day",
@@ -49,6 +72,29 @@
       ]
     },
     {
+      "id": "2026-12-25-lazarus-deploys-rewritten-blindingcan-with-tools-to-decrypt-chro",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+      "category": "advisory",
+      "actor": "Lazarus Group",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Cybersecurity researchers identified a new version of the BLINDINGCAN backdoor used by North Korea's Lazarus Group, targeting systems in Japan with tools to decrypt passwords stored in Google Chrome and Microsoft Edge.",
+      "services": "Google Chrome, Microsoft Edge",
+      "duration": "Not specified.",
+      "impact": "Credential theft and unauthorized access via remote backdoor deployment",
+      "addedOn": "2026-12-25",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+          "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-ios-certificate-flaw-could-let-nearby-attackers-force-iphones-to",
       "date": "2026-12-25",
       "datePrecision": "day",
@@ -68,6 +114,29 @@
         {
           "label": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
           "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-in-other-news-rsa-quantum-research-polish-energy-firms-hacked-un",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A roundup of cyber incidents including attacks on Polish energy firms, a USPS cyber incident, Chinese espionage targeting The Intercept, and MOTT.ADB botnet targeting Android devices.",
+      "services": "Polish Energy Grid, USPS, The Intercept, Windows SMB, Android",
+      "duration": "Not specified.",
+      "impact": "Network compromises, potential operational disruption, and espionage targetings",
+      "addedOn": "2026-12-25",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
+          "url": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/"
         }
       ]
     },

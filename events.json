@@ -72,6 +72,29 @@
       ]
     },
     {
+      "id": "2026-12-25-nexi-confirms-data-breach-involving-payment-card-details-and-som",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "Nexi Confirms Data Breach Involving Payment Card Details and Some CVVs",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Nexi confirmed a data breach where unauthorized access to one of its systems led to the theft of payment transaction data, including payment card details and some CVVs for a small fraction of cards.",
+      "services": "Nexi payment systems",
+      "duration": "Unknown",
+      "impact": "Exposure of payment card details and CVVs for a small fraction of cards.",
+      "addedOn": "2026-12-25",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Nexi Confirms Data Breach Involving Payment Card Details and Some CVVs",
+          "url": "https://securityaffairs.com/206405/data-breach/nexi-confirms-data-breach-involving-payment-card-details-and-some-cvvs.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-leaked-adoptium-key-used-to-sign-temurin-17-marketplace-listing",
       "date": "2026-12-25",
       "datePrecision": "day",
@@ -164,6 +187,29 @@
       ]
     },
     {
+      "id": "2026-12-25-hackers-exploit-coinbase-deposit-processing-bug-to-steal-corpora",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Attackers exploited a deposit processing bug at Coinbase to steal a small amount of corporate funds. Customer funds and systems were not affected, and the bug has been patched.",
+      "services": "Coinbase deposit processing",
+      "duration": "Unknown",
+      "impact": "Theft of a small amount of corporate cash.",
+      "addedOn": "2026-12-25",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-google-uncovers-linux-backdoor-hidden-in-anacron-package-shipped",
       "date": "2026-12-25",
       "datePrecision": "day",
@@ -206,6 +252,52 @@
         {
           "label": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
           "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-attacker-abuses-university-s-firewall-in-wordpress-campaign-that",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A threat actor used an Indonesian university's FreeBSD-based OPNsense firewall as attack infrastructure to scan over 351,000 WordPress websites.",
+      "services": "Firewall, WordPress",
+      "duration": "Unknown",
+      "impact": "Infrastructure abuse and scanning of over 351,000 WordPress sites.",
+      "addedOn": "2026-12-25",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+          "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-adminer-fixes-critical-pre-auth-rce-flaw-but-official-docker-ima",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Adminer released version 6.3.4 to fix a critical pre-authentication RCE flaw (rated 9.8/10) via PostgreSQL connection code. The official Docker image continues to ship with the vulnerable version.",
+      "services": "Adminer, Docker, PostgreSQL",
+      "duration": "Unknown",
+      "impact": "Potential remote code execution on web servers running vulnerable versions of Adminer.",
+      "addedOn": "2026-12-25",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+          "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
         }
       ]
     },

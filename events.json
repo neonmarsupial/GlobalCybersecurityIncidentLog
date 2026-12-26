@@ -348,6 +348,29 @@
       ]
     },
     {
+      "id": "2026-12-25-coinbase-confirms-christmas-day-exploit-after-80-million-in-cryp",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "category": "breach",
+      "actor": "Unknown threat actors",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Cryptocurrency exchange Coinbase confirmed that threat actors exploited a vulnerability in its platform on Christmas Day, resulting in the theft of corporate funds following suspicious cryptocurrency withdrawals exceeding $80 million.",
+      "services": "Coinbase",
+      "duration": "Unknown",
+      "impact": "Theft of over $80 million in corporate funds.",
+      "addedOn": "2026-12-26",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+          "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-attackers-exploit-coinbase-software-flaw-to-steal-85-million",
       "date": "2026-12-25",
       "datePrecision": "day",
@@ -5154,6 +5177,29 @@
       "addedOn": "2026-11-16",
       "updatedOn": null,
       "links": []
+    },
+    {
+      "id": "2026-11-01-lazarus-rewrites-blindingcan-backdoor-after-intrusion-in-japan",
+      "date": "2026-11-01",
+      "datePrecision": "month",
+      "title": "Lazarus Rewrites BLINDINGCAN Backdoor After Intrusion in Japan",
+      "category": "advisory",
+      "actor": "Lazarus",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Gen Threat Labs documented a Lazarus group intrusion in Japan involving a rewritten BLINDINGCAN backdoor, sideloaded malware, and browser credential theft tools.",
+      "services": "Windows",
+      "duration": "Unknown",
+      "impact": "Compromise of systems in Japan with rewritten malware and credential theft.",
+      "addedOn": "2026-12-26",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Lazarus Rewrites BLINDINGCAN Backdoor After Intrusion in Japan",
+          "url": "https://securityaffairs.com/206492/cyber-warfare-2/lazarus-rewrites-blindingcan-backdoor-after-intrusion-in-japan.html"
+        }
+      ]
     },
     {
       "id": "2026-11-01-canadian-government-cyberattack",

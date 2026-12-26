@@ -1,7 +1,30 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-25",
+  "lastUpdated": "2026-12-26",
   "events": [
+    {
+      "id": "2026-12-26-interpol-led-cyber-fraud-operation-seizes-142-million-identifies",
+      "date": "2026-12-26",
+      "datePrecision": "day",
+      "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
+      "category": "disruption",
+      "actor": "INTERPOL and global law enforcement",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A global law enforcement operation dubbed Operation HAECHI-VII led to the identification of 5,760 suspects and the seizure of about $142 million in assets to tackle cyber-enabled financial crimes.",
+      "services": "Not specified.",
+      "duration": "5 months",
+      "impact": "$142 million in assets seized and 5,760 suspects identified.",
+      "addedOn": "2026-12-26",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
+          "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html"
+        }
+      ]
+    },
     {
       "id": "2026-12-25-singapore-healthcare-breach-attackers-accessed-data-of-1-1-milli",
       "date": "2026-12-25",
@@ -275,6 +298,29 @@
         {
           "label": "From the Russian Business Network to Modern Cybercrime Empires",
           "url": "https://securityaffairs.com/206387/cyber-crime/from-the-russian-business-network-to-modern-cybercrime-empires.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-attackers-exploit-coinbase-software-flaw-to-steal-85-million",
+      "date": "2026-12-25",
+      "datePrecision": "day",
+      "title": "Attackers Exploit Coinbase Software Flaw to Steal $85 million",
+      "category": "breach",
+      "actor": "Unknown attackers",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Attackers exploited a deposit-processing software bug on Coinbase to steal $85 million in company funds before the vulnerability was fixed by the exchange.",
+      "services": "Coinbase deposit processing",
+      "duration": "Unknown",
+      "impact": "$85 million stolen from the company.",
+      "addedOn": "2026-12-26",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Attackers Exploit Coinbase Software Flaw to Steal $85 million",
+          "url": "https://securityaffairs.com/206468/cyber-crime/attackers-exploit-coinbase-software-flaw-to-steal-85-million.html"
         }
       ]
     },

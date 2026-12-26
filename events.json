@@ -49,6 +49,29 @@
       ]
     },
     {
+      "id": "2026-12-26-cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-an",
+      "date": "2026-12-26",
+      "datePrecision": "day",
+      "title": "CVE-2026-159651: Google Uncovers Hidden Root Backdoor in Linux Anacron",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Google researchers discovered a hidden root backdoor (CVE-2026-159651) in Debian's Anacron package that existed in the source for a year, allowing attackers with local access to run payloads as root. Ubuntu 26.10 was also affected.",
+      "services": "Linux Anacron, Debian, Ubuntu 26.10",
+      "duration": "1 year",
+      "impact": "Local privilege escalation allowing attackers with limited access to run payloads as root.",
+      "addedOn": "2026-12-26",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "CVE-2026-159651: Google Uncovers Hidden Root Backdoor in Linux Anacron",
+          "url": "https://securityaffairs.com/206448/security/cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-anacron.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-singapore-healthcare-breach-attackers-accessed-data-of-1-1-milli",
       "date": "2026-12-25",
       "datePrecision": "day",
@@ -4633,6 +4656,29 @@
         {
           "label": "Security Affairs — TURNTAG Malware Targets US Water Utilities",
           "url": "https://securityaffairs.com/205155/malware/turntag-malware-targets-us-water-utilities-through-exposed-industrial-controllers.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-nexi-breach-exposes-card-data-from-about-42-000-transactions-inc",
+      "date": "2026-12-10",
+      "datePrecision": "day",
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Italian payments group Nexi disclosed unauthorized access to its systems detected on December 10, 2026, allowing attackers to harvest sensitive payment transaction data from a limited number of customers, including card details and some CVVs.",
+      "services": "Nexi payment systems",
+      "duration": "Unknown",
+      "impact": "Exposure of card data from about 42,000 transactions, including some CVVs.",
+      "addedOn": "2026-12-26",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+          "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html"
         }
       ]
     },

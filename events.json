@@ -26,6 +26,52 @@
       ]
     },
     {
+      "id": "2026-12-26-orlando-health-confirms-disruption-caused-by-ai-powered-artex-cy",
+      "date": "2026-12-26",
+      "datePrecision": "day",
+      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "category": "disruption",
+      "actor": "ARTEX",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The cyberattack was explicitly described as AI-powered.",
+      "summary": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline.",
+      "services": "IT systems",
+      "duration": "unknown",
+      "impact": "Forced the organization to take IT systems offline, causing operational disruptions.",
+      "addedOn": "2026-12-26",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+          "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root",
+      "date": "2026-12-26",
+      "datePrecision": "day",
+      "title": "Linux TCP Exploit Chains Two Old Kernel Bugs to Gain Remote Root Access",
+      "category": "zeroday",
+      "actor": "Hyunwoo Kim (researcher demonstration)",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A Linux exploit chains kernel bugs to bypass KASLR and gain unauthenticated root access through a standard TCP listener. The security researcher Hyunwoo Kim has demonstrated a way to gain remote root access to a Linux system by exploiting flaws in its TCP implementation.",
+      "services": "Linux TCP implementation, TCP listener",
+      "duration": "unknown",
+      "impact": "Allowed unauthenticated remote root access to vulnerable Linux systems in a demonstration.",
+      "addedOn": "2026-12-26",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Linux TCP Exploit Chains Two Old Kernel Bugs to Gain Remote Root Access",
+          "url": "https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-26-interpol-led-cyber-fraud-operation-seizes-142-million-identifies",
       "date": "2026-12-26",
       "datePrecision": "day",

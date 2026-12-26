@@ -3,6 +3,29 @@
   "lastUpdated": "2026-12-26",
   "events": [
     {
+      "id": "2026-12-26-webrtc-skimmer-may-have-stolen-32-000-supr-customers-credit-card",
+      "date": "2026-12-26",
+      "datePrecision": "day",
+      "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Australian fashion retailer Supré disclosed that more than 32,000 customers may have had their credit card information stolen in a skimming attack. The skimmer was active on the checkout page from November 10 until December 24, 2026.",
+      "services": "Supré checkout page",
+      "duration": "approx. 1.5 months",
+      "impact": "Over 32,000 customers potentially had their credit card data stolen.",
+      "addedOn": "2026-12-26",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
+          "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-26-interpol-led-cyber-fraud-operation-seizes-142-million-identifies",
       "date": "2026-12-26",
       "datePrecision": "day",

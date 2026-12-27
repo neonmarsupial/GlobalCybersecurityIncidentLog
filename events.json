@@ -3,6 +3,29 @@
   "lastUpdated": "2026-12-27",
   "events": [
     {
+      "id": "2026-12-27-rogers-warns-of-data-breach-impacting-internet-and-tv-customers",
+      "date": "2026-12-27",
+      "datePrecision": "day",
+      "title": "Rogers warns of data breach impacting internet and TV customers",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information.",
+      "services": "internet, TV",
+      "duration": "Unknown",
+      "impact": "Exposure of customer information for internet and TV customers.",
+      "addedOn": "2026-12-27",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Rogers warns of data breach impacting internet and TV customers",
+          "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-27-orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it",
       "date": "2026-12-27",
       "datePrecision": "day",

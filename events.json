@@ -3,6 +3,52 @@
   "lastUpdated": "2026-12-27",
   "events": [
     {
+      "id": "2026-12-27-vodafone-data-breach-exposes-banking-details-of-some-uk-customer",
+      "date": "2026-12-27",
+      "datePrecision": "day",
+      "title": "Vodafone data breach exposes banking details of some UK customers",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Vodafone confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information.",
+      "services": "Vodafone customer service",
+      "duration": "Unknown",
+      "impact": "Exposed personal information, bank account details, and partial payment card information for fewer than 25,000 UK customers.",
+      "addedOn": "2026-12-27",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Vodafone data breach exposes banking details of some UK customers",
+          "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-russia-suspected-of-gps-spoofing-against-thousands-of-british-fl",
+      "date": "2026-12-27",
+      "datePrecision": "day",
+      "title": "Russia Suspected of GPS Spoofing Against Thousands of British Flights",
+      "category": "disruption",
+      "actor": "Russia",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "More than 2,300 UK airline flights faced GPS spoofing over the course of a year, with suspected Russian interference raising concerns over aviation safety.",
+      "services": "Aviation GPS, UK airline flights",
+      "duration": "1 year",
+      "impact": "Affected more, than 2,300 UK airline flights with GPS spoofing, raising aviation safety concerns.",
+      "addedOn": "2026-12-27",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Russia Suspected of GPS Spoofing Against Thousands of British Flights",
+          "url": "https://securityaffairs.com/206627/cyber-warfare-2/russia-suspected-of-gps-spoofing-against-thousands-of-british-flights.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-27-rogers-warns-of-data-breach-impacting-internet-and-tv-customers",
       "date": "2026-12-27",
       "datePrecision": "day",

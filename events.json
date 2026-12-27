@@ -3,6 +3,29 @@
   "lastUpdated": "2026-12-27",
   "events": [
     {
+      "id": "2026-12-27-orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it",
+      "date": "2026-12-27",
+      "datePrecision": "day",
+      "title": "Orlando Health Confirms Artex AI Cyberattack Behind Hospital IT Outage",
+      "category": "disruption",
+      "actor": "Artex AI",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The attack utilized the Artex AI-driven hacking tool to cause the hospital IT outage.",
+      "summary": "Orlando Health confirms an Artex AI attack forced hospitals to use paper records as it works to restore systems and contain the breach, resulting in an IT outage that reverted hospitals to paper charts.",
+      "services": "Hospital IT systems",
+      "duration": "unknown",
+      "impact": "Hospitals were forced to use paper records due to an IT outage caused by a cyberattack.",
+      "addedOn": "2026-12-27",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Orlando Health Confirms Artex AI Cyberattack Behind Hospital IT Outage",
+          "url": "https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-26-webrtc-skimmer-may-have-stolen-32-000-supr-customers-credit-card",
       "date": "2026-12-26",
       "datePrecision": "day",

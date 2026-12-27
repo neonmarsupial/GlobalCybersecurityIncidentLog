@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-26",
+  "lastUpdated": "2026-12-27",
   "events": [
     {
       "id": "2026-12-26-webrtc-skimmer-may-have-stolen-32-000-supr-customers-credit-card",
@@ -114,6 +114,29 @@
         {
           "label": "CVE-2026-159651: Google Uncovers Hidden Root Backdoor in Linux Anacron",
           "url": "https://securityaffairs.com/206448/security/cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-anacron.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-ai-powered-cyberattacks-hit-more-than-50-chinese-payment-firms",
+      "date": "2026-12-26",
+      "datePrecision": "day",
+      "title": "AI-Powered Cyberattacks Hit More Than 50 Chinese Payment Firms",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The attacks were explicitly described as AI-driven/AI-powered, utilizing automation to exploit enterprise resource planning (ERP) and office systems.",
+      "summary": "AI-driven attacks targeted over 50 Chinese payment firms by exploiting ERP and office systems to manipulate fund transfers and steal millions of yuan.",
+      "services": "ERP systems, Office systems, Payment processing systems",
+      "duration": "Unknown",
+      "impact": "More than 50 Chinese payment companies affected, with some suffering losses amounting to millions of yuan.",
+      "addedOn": "2026-12-27",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "AI-Powered Cyberattacks Hit More Than 50 Chinese Payment Firms",
+          "url": "https://securityaffairs.com/206545/hacking/ai-powered-cyberattacks-hit-more-than-50-chinese-payment-firms.html"
         }
       ]
     },

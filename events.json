@@ -26,6 +26,144 @@
       ]
     },
     {
+      "id": "2026-12-28-papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The attacks utilized artificial intelligence assistance.",
+      "summary": "PaperCut NG/MF zero-day vulnerabilities are being actively exploited in AI-assisted attacks, prompting a recommendation to disconnect servers from the internet.",
+      "services": "PaperCut NG/MF",
+      "duration": "Unknown",
+      "impact": "Active zero-day exploitation requiring servers to be taken offline.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+          "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-intruder-breached-mistral-ai-s-vibe-sandboxes-exposure-of-custom",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+      "category": "breach",
+      "actor": "Unidentified intruder",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "An unidentified intruder accessed a limited number of Vibe sandboxes at Mistral AI, potentially exposing customer source code and uploaded files.",
+      "services": "Mistral AI Vibe sandboxes",
+      "duration": "Early November",
+      "impact": "Exposure of customer source code and secrets.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+          "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-halo-takes-its-entire-hosted-psa-platform-offline-after-a-no-log",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Halo took its entire hosted PSA platform offline after a no-login remote code execution exploit chain for HaloPSA was published publicly.",
+      "services": "HaloPSA",
+      "duration": "Unknown",
+      "impact": "Platform taken completely offline due to critical exploit vulnerability.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+          "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-critical-cacti-flaw-lets-attackers-create-admin-accounts-without",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account via nginx and PHP-FPM misconfigurations.",
+      "services": "Cacti, Nginx, PHP-FPM",
+      "duration": "Unknown",
+      "impact": "Potential unauthorized permanent administrator account creation.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
+          "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-critical-apache-activemq-flaw-allows-unauthenticated-rce-on-brok",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A critical vulnerability in Apache ActiveMQ Classic allows unauthenticated remote code execution on installations with WebSockets enabled.",
+      "services": "Apache ActiveMQ Classic",
+      "duration": "Unknown",
+      "impact": "Unauthenticated remote code execution.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
+          "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-canadian-telecom-giant-rogers-discloses-second-data-breach-of-20",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
+      "category": "breach",
+      "actor": "Hackers",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Rogers disclosed its second data breach of 2026 after hackers gained access to an internal system storing customer data across three Canadian provinces.",
+      "services": "Rogers internal systems",
+      "duration": "Unknown",
+      "impact": "Unauthorized access to internal customer data.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
+          "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-27-vodafone-uk-contacts-25-000-customers-after-cyberattack",
       "date": "2026-12-27",
       "datePrecision": "day",

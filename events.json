@@ -3,6 +3,29 @@
   "lastUpdated": "2026-12-28",
   "events": [
     {
+      "id": "2026-12-28-vim-flaw-can-run-commands-when-users-open-a-text-file-despite-st",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the user. The strict modeline setting does not prevent this. Patch 9.2.1608 addresses the vulnerability tracked as CVE-2026-160591 with a severity rating of 8.5 (High).",
+      "services": "Vim",
+      "duration": "Unknown",
+      "impact": "Remote code execution with the privileges of the user who opened the file.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
+          "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-27-vodafone-uk-contacts-25-000-customers-after-cyberattack",
       "date": "2026-12-27",
       "datePrecision": "day",

@@ -26,6 +26,29 @@
       ]
     },
     {
+      "id": "2026-12-28-uk-telecommunications-company-vodafone-says-digital-business-hit",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Vodafone's digital business suffered a cyberattack resulting in limited customer information being accessed, with affected users notified by email.",
+      "services": "Digital business, Customer communications",
+      "duration": "Unknown",
+      "impact": "Limited customer data accessed",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack",
+          "url": "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks",
       "date": "2026-12-28",
       "datePrecision": "day",
@@ -95,6 +118,75 @@
       ]
     },
     {
+      "id": "2026-12-28-eztv-hacked-hundreds-of-tv-downloads-swapped-for-windows-malware",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "EZTV Hacked: Hundreds of TV Downloads Swapped for Windows Malware",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Torrent site EZTV was hacked, with attackers replacing hundreds of TV show download links with Windows malware designed to evade antivirus detection.",
+      "services": "EZTV torrent platform, Download links",
+      "duration": "Unknown",
+      "impact": "Download links replaced with evasive Windows malware",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "EZTV Hacked: Hundreds of TV Downloads Swapped for Windows Malware",
+          "url": "https://securityaffairs.com/206695/hacking/eztv-hacked-hundreds-of-tv-downloads-swapped-for-windows-malware.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-p",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Dutch Court Bans Sales of Meta Glasses in the Netherlands Over Privacy Concerns",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A Dutch court banned the sales of Meta smart glasses in the Netherlands due to privacy concerns regarding built-in cameras potentially leading to structural privacy breaches.",
+      "services": "Meta smart glasses sales",
+      "duration": "Ongoing",
+      "impact": "Sales ban in the Netherlands",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Dutch Court Bans Sales of Meta Glasses in the Netherlands Over Privacy Concerns",
+          "url": "https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-cyberattacks-put-banks-on-alert-as-ai-accelerates-threats-agains",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Cyberattacks Put Banks on Alert as AI Accelerates Threats Against Financial Institutions",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "AI is mentioned as accelerating threats and powering attacks against financial institutions such as Bank of Cyprus and India's Axis Bank.",
+      "summary": "Financial institutions including Bank of Cyprus and India's Axis Bank are facing heightened risks as AI accelerates cyber threats, threatening digital services, payment systems, and customer data.",
+      "services": "Digital services, Payment systems, Customer data",
+      "duration": "Unknown",
+      "impact": "Increased risk of digital service disruption and customer information exposure",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Cyberattacks Put Banks on Alert as AI Accelerates Threats Against Financial Institutions",
+          "url": "https://securityaffairs.com/206713/cyber-crime/cyberattacks-put-banks-on-alert-as-ai-accelerates-threats-against-financial-institutions.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-critical-cacti-flaw-lets-attackers-create-admin-accounts-without",
       "date": "2026-12-28",
       "datePrecision": "day",
@@ -160,6 +252,29 @@
         {
           "label": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
           "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-blackboard-breach-triggers-global-learning-platform-outage",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Blackboard Breach Triggers Global Learning Platform Outage",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A security breach at Blackboard triggered a global learning platform outage affecting customers across the Americas, Europe, Middle East, Africa, Asia Pacific, and the US government cloud.",
+      "services": "Learning platform, US government cloud",
+      "duration": "Unknown",
+      "impact": "Global service outage for learning platform customers",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Blackboard Breach Triggers Global Learning Platform Outage",
+          "url": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/"
         }
       ]
     },

@@ -49,6 +49,29 @@
       ]
     },
     {
+      "id": "2026-12-28-the-hidden-links-between-dataflow-security-mossad-veterans-and-i",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "The Hidden Links Between Dataflow Security, Mossad Veterans and Israel’s Cyber Industry",
+      "category": "advisory",
+      "actor": "Dataflow Security",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Italian offensive cyber firm Dataflow Security has established connections with Israeli intelligence, raising concerns regarding exploit sales and operational oversight.",
+      "services": "Dataflow Security exploit products",
+      "duration": "Not specified.",
+      "impact": "Increased scrutiny regarding commercial zero-day exploit development and oversight.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "The Hidden Links Between Dataflow Security, Mossad Veterans and Israel’s Cyber Industry",
+          "url": "https://securityaffairs.com/206739/intelligence/the-hidden-links-between-dataflow-mossad-veterans-and-israels-cyber-industry.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks",
       "date": "2026-12-28",
       "datePrecision": "day",
@@ -68,6 +91,75 @@
         {
           "label": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
           "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-mistral-ai-discloses-breach-asks-users-to-rotate-credentials",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Mistral AI is an artificial intelligence company; breach affected Vibe sandboxes.",
+      "summary": "Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November.",
+      "services": "Mistral AI Vibe sandboxes",
+      "duration": "Not specified.",
+      "impact": "Unauthorized access to customer Vibe sandboxes and requirement for users to rotate credentials.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Mistral AI discloses breach, asks users to rotate credentials",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-microsoft-to-disable-exchange-online-basic-auth-by-default-in-ja",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Microsoft to disable Exchange Online basic auth by default in January",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Microsoft alerted customers that it will begin disabling SMTP basic authentication for Exchange Online by default starting in late January 2027.",
+      "services": "Microsoft Exchange Online",
+      "duration": "Not specified.",
+      "impact": "SMTP basic authentication disabled by default for Exchange Online users.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Microsoft to disable Exchange Online basic auth by default in January",
+          "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-microsoft-teams-now-lets-admins-block-custom-file-extensions",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Microsoft Teams now lets admins block custom file extensions",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Microsoft Teams introduced a feature enabling administrators to customize and block file extensions associated with security threats.",
+      "services": "Microsoft Teams",
+      "duration": "Not specified.",
+      "impact": "Administrators can restrict file sharing of specific security threat-associated extensions.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Microsoft Teams now lets admins block custom file extensions",
+          "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/"
         }
       ]
     },
@@ -275,6 +367,52 @@
         {
           "label": "Blackboard Breach Triggers Global Learning Platform Outage",
           "url": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-big-scientific-publisher-down-for-five-days-due-to-cybersecurity",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Big scientific publisher down for five days due to cybersecurity incident",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A major scientific publisher suffered a five-day outage caused by a cybersecurity incident, with no timeline established for full recovery.",
+      "services": "Publishing platform",
+      "duration": "5 days",
+      "impact": "Operational downtime and loss of system availability lasting five days.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Big scientific publisher down for five days due to cybersecurity incident",
+          "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-anthropic-removes-claude-app-system-scanner-after-privacy-backla",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Anthropic removes Claude app system scanner after privacy backlash",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Anthropic develops Claude, an AI assistant platform, whose desktop application contained a system scanning module.",
+      "summary": "Anthropic disabled a device-fingerprinting module called Umber Finch in Claude Desktop for Windows and macOS following privacy backlash.",
+      "services": "Claude Desktop",
+      "duration": "Not specified.",
+      "impact": "System fingerprinting and data collection functionality removed from Claude Desktop app.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Anthropic removes Claude app system scanner after privacy backlash",
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/"
         }
       ]
     },

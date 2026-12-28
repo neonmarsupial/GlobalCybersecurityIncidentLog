@@ -1,7 +1,30 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-27",
+  "lastUpdated": "2026-12-28",
   "events": [
+    {
+      "id": "2026-12-27-vodafone-uk-contacts-25-000-customers-after-cyberattack",
+      "date": "2026-12-27",
+      "datePrecision": "day",
+      "title": "Vodafone UK Contacts 25,000 Customers After Cyberattack",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Vodafone UK reported that hackers accessed limited data from fewer than 25,000 customers after a cyberattack on its systems on December 22.",
+      "services": "Vodafone UK systems",
+      "duration": "Unknown",
+      "impact": "Data breach affecting fewer than 25,000 UK customers",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Vodafone UK Contacts 25,000 Customers After Cyberattack",
+          "url": "https://securityaffairs.com/206666/data-breach/vodafone-uk-contacts-25000-customers-after-cyberattack.html"
+        }
+      ]
+    },
     {
       "id": "2026-12-27-vodafone-data-breach-exposes-banking-details-of-some-uk-customer",
       "date": "2026-12-27",

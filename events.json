@@ -233,6 +233,29 @@
       ]
     },
     {
+      "id": "2026-12-28-halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-atta",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available.",
+      "services": "HaloPSA",
+      "duration": "Unknown",
+      "impact": "Active exploitation of unpatched self-hosted platforms requiring systems to be taken offline",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-halo-takes-its-entire-hosted-psa-platform-offline-after-a-no-log",
       "date": "2026-12-28",
       "datePrecision": "day",
@@ -325,6 +348,29 @@
       ]
     },
     {
+      "id": "2026-12-28-cryraster-hides-64-mb-windows-installer-for-crybound-rat-in-npm",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
+      "category": "breach",
+      "actor": "CryRaster (malware campaign)",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Cybersecurity researchers disclosed details of a malware campaign dubbed CryRaster that employs three npm packages to distribute a Windows remote access trojan.",
+      "services": "npm",
+      "duration": "Unknown",
+      "impact": "Distribution of Windows RAT through malicious npm packages",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
+          "url": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-critical-cacti-flaw-lets-attackers-create-admin-accounts-without",
       "date": "2026-12-28",
       "datePrecision": "day",
@@ -371,6 +417,29 @@
       ]
     },
     {
+      "id": "2026-12-28-claude-desktop-secretly-collected-136-device-data-fields-researc",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Claude Desktop Secretly Collected 136 Device Data Fields, Researchers Find",
+      "category": "breach",
+      "actor": "Anthropic (developer of Claude Desktop)",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The application involved is Claude Desktop, an AI assistant client application that secretly collected extensive device telemetry.",
+      "summary": "Anthropic removed a hidden Claude Desktop scanner that collected 136 device data fields after researchers exposed the undisclosed feature.",
+      "services": "Claude Desktop",
+      "duration": "Unknown",
+      "impact": "Undisclosed collection of 136 device data fields from users",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Claude Desktop Secretly Collected 136 Device Data Fields, Researchers Find",
+          "url": "https://securityaffairs.com/206760/ai/claude-desktop-secretly-collected-136-device-data-fields-researchers-find.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-canadian-telecom-giant-rogers-discloses-second-data-breach-of-20",
       "date": "2026-12-28",
       "datePrecision": "day",
@@ -390,6 +459,29 @@
         {
           "label": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
           "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-blackboard-confirms-security-breach-behind-global-lms-outage",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Blackboard confirms security breach behind global LMS outage",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments.",
+      "services": "Blackboard LMS",
+      "duration": "Unknown",
+      "impact": "Global LMS outage and potential compromise of customer environments",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Blackboard confirms security breach behind global LMS outage",
+          "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/"
         }
       ]
     },
@@ -1494,6 +1586,29 @@
         {
           "label": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
           "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-hackers-backdoor-9-adalflow-releases-on-pypi-with-stealer-that-c",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The malicious Python library targeted artificial intelligence API keys and cloud credentials.",
+      "summary": "Unknown threat actors managed to push nine malicious versions of a Python library named adalflow to PyPI to distribute a credential stealer targeting AI API keys and cloud credentials.",
+      "services": "PyPI, adalflow",
+      "duration": "2 hours (publishing window)",
+      "impact": "Compromise of nine library releases on PyPI with persistent credential stealers targeting AI API keys",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
+          "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html"
         }
       ]
     },

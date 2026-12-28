@@ -1406,6 +1406,29 @@
       ]
     },
     {
+      "id": "2026-12-24-academic-publishing-giant-springer-nature-hit-by-cyberattack",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Academic publishing giant Springer Nature hit by cyberattack",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Academic publishing giant Springer Nature took some systems and digital platforms offline while investigating a cyberattack detected on Christmas Eve.",
+      "services": "Digital platforms, Internal systems",
+      "duration": "Unknown",
+      "impact": "Systems taken offline for investigation.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Academic publishing giant Springer Nature hit by cyberattack",
+          "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-23-why-helpdesk-verification-has-to-work-both-ways",
       "date": "2026-12-23",
       "datePrecision": "day",
@@ -5660,6 +5683,29 @@
       "addedOn": "2026-11-16",
       "updatedOn": null,
       "links": []
+    },
+    {
+      "id": "2026-11-01-mistral-ai-discloses-security-breach-affecting-vibe-users",
+      "date": "2026-11-01",
+      "datePrecision": "month",
+      "title": "Mistral AI Discloses Security Breach Affecting Vibe Users",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The incident involves unauthorized access to AI service sandboxes (Mistral AI Vibe users), exposing customer source code, files, and session histories.",
+      "summary": "An intruder accessed some Vibe sandboxes in early November, potentially exposing customer source code, files and session histories.",
+      "services": "Mistral AI Vibe",
+      "duration": "Unknown",
+      "impact": "Potential exposure of customer source code, files, and session histories.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Mistral AI Discloses Security Breach Affecting Vibe Users",
+          "url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/"
+        }
+      ]
     },
     {
       "id": "2026-11-01-lazarus-rewrites-blindingcan-backdoor-after-intrusion-in-japan",

@@ -72,6 +72,52 @@
       ]
     },
     {
+      "id": "2026-12-28-recap-iphone-0-day-halo2shell-uncensored-ai-models-w3c-breach-co",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A weekly recap covering multiple security incidents including an iPhone zero-day, Halo2Shell, a W3C breach, and a Coinbase hack involving email and developer tool compromises.",
+      "services": "iPhone, W3C, Coinbase",
+      "duration": "Unknown",
+      "impact": "Compromise of emails, databases, and customer-facing systems.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+          "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-react2shell-attacker-steals-litellm-master-key-creates-virtual-k",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+      "category": "breach",
+      "actor": "Unknown threat actor",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The campaign specifically targeted AI infrastructure, stealing a LiteLLM master key and creating a virtual key with a $1 million budget.",
+      "summary": "An unknown threat actor targeted AI infrastructure between October 10 and 16, 2026, stealing a LiteLLM master key and creating a virtual key with a $1 million budget.",
+      "services": "LiteLLM, AI infrastructure, Cloud accounts",
+      "duration": "October 10 - October 16, 2026",
+      "impact": "Theft of credentials, cloud account compromise, and unauthorized creation of high-budget AI virtual keys.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+          "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks",
       "date": "2026-12-28",
       "datePrecision": "day",
@@ -551,6 +597,29 @@
         {
           "label": "Orlando Health Confirms Artex AI Cyberattack Behind Hospital IT Outage",
           "url": "https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-google-bans-use-of-gemini-to-crack-encryption-following-openai-a",
+      "date": "2026-12-27",
+      "datePrecision": "day",
+      "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
+      "category": "advisory",
+      "actor": "Google",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Google updated its Generative AI Prohibited Use Policy for Gemini models to prevent them from being used to crack cryptographic schemes.",
+      "summary": "Google updated its Generative AI Prohibited Use Policy to explicitly ban the use of Gemini models for breaking or reducing the security of cryptographic schemes, following similar policy updates by OpenAI and Anthropic.",
+      "services": "Gemini AI",
+      "duration": "Ongoing",
+      "impact": "Policy restriction preventing the misuse of generative AI models for cryptographic cracking.",
+      "addedOn": "2026-12-28",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
+          "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html"
         }
       ]
     },

@@ -26,6 +26,98 @@
       ]
     },
     {
+      "id": "2026-12-29-vim-flaw-allows-command-execution-when-opening-text-files",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Vim Flaw Allows Command Execution When Opening Text Files",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Vim flaw CVE-2026-160591 lets attackers execute commands through malicious text files. Update to version 9.2.1608 or later.",
+      "services": "Vim",
+      "duration": "Unknown",
+      "impact": "Potential remote command execution when opening malicious text files.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Vim Flaw Allows Command Execution When Opening Text Files",
+          "url": "https://securityaffairs.com/206785/security/vim-flaw-allows-command-execution-when-opening-text-files.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-u-s-cisa-adds-sonicwall-sma1000-six-apart-movable-type-and-rocke",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "U.S. CISA adds SonicWall SMA1000, Six Apart Movable Type, and Rocket flaws to its Known Exploited Vulnerabilities catalog",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "CISA added SonicWall SMA1000, Six Apart Movable Type (CVE-2026-139968), and Rocket flaws to its KEV catalog following active exploitation.",
+      "services": "SonicWall SMA1000, Six Apart Movable Type, Rocket Software",
+      "duration": "Unknown",
+      "impact": "Added to KEV catalog due to active exploitation.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "U.S. CISA adds SonicWall SMA1000, Six Apart Movable Type, and Rocket flaws to its Known Exploited Vulnerabilities catalog",
+          "url": "https://securityaffairs.com/206828/security/u-s-cisa-adds-sonicwall-sma1000-six-apart-movable-type-and-rocket-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-red-hat-takes-ansible-galaxy-offline-following-security-breach",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Red Hat takes Ansible Galaxy offline following security breach",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Red Hat has taken its Ansible Galaxy community hub offline while it investigates a security breach reported by cybersecurity firm Lava.",
+      "services": "Ansible Galaxy",
+      "duration": "Unknown",
+      "impact": "Ansible Galaxy taken offline for investigation.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Red Hat takes Ansible Galaxy offline following security breach",
+          "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-red-hat-investigating-ansible-galaxy-hack",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Red Hat Investigating Ansible Galaxy Hack",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A zero-day flaw allowed an attacker to run code during collection imports and expose sensitive credentials, including API and GitHub tokens, in public logs.",
+      "services": "Ansible Galaxy",
+      "duration": "Unknown",
+      "impact": "Exposure of API tokens, GitHub tokens, and admin credentials.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Red Hat Investigating Ansible Galaxy Hack",
+          "url": "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-product-showcase-straja-checks-suspicious-messages-and-links-for",
       "date": "2026-12-29",
       "datePrecision": "day",
@@ -95,6 +187,29 @@
       ]
     },
     {
+      "id": "2026-12-29-new-bunkerbuster-linux-kernel-flaw-lets-attackers-reach-services",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A Linux kernel flaw tracked as CVE-2026-157642 ('BunkerBuster') allows traffic from the public IPv6 internet to reach services like SSH that are blocked by a server's own firewall.",
+      "services": "Linux Kernel, SSH",
+      "duration": "Unknown",
+      "impact": "Bypassing of IPv6 firewall rules to reach internal services.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+          "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-most-public-safety-workers-worry-about-colleagues-snooping-in-se",
       "date": "2026-12-29",
       "datePrecision": "day",
@@ -118,6 +233,29 @@
       ]
     },
     {
+      "id": "2026-12-29-microsoft-defender-fails-to-block-malicious-sites-on-iphones",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Microsoft Defender fails to block malicious sites on iPhones",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Microsoft reports that iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection.",
+      "services": "Microsoft Defender for Endpoint, iOS 27",
+      "duration": "Unknown",
+      "impact": "Web protection bypass on iOS allowing access to blocked malicious websites.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Microsoft Defender fails to block malicious sites on iPhones",
+          "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-mailcow-warns-of-attacks-targeting-sogo-flaw-that-can-expose-eve",
       "date": "2026-12-29",
       "datePrecision": "day",
@@ -137,6 +275,29 @@
         {
           "label": "mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server",
           "url": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-laravel-livewire-patches-critical-flaw-that-could-let-unauthenti",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Laravel Livewire patched a critical security flaw tracked as GHSA-cj62-77f8-5j8p resulting from unvalidated external input that could lead to remote code execution.",
+      "services": "Laravel Livewire",
+      "duration": "Unknown",
+      "impact": "Potential remote code execution by unauthenticated attackers.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code",
+          "url": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html"
         }
       ]
     },
@@ -183,6 +344,29 @@
         {
           "label": "Industrial Automation Giant Phoenix Contact Hit by Cyberattack",
           "url": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure",
+      "category": "zeroday",
+      "actor": "Threat actors",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Threat actors are actively targeting self-hosted deployments of HaloPSA using the Halo2Shell zero-day vulnerability just one day after disclosure.",
+      "services": "HaloPSA",
+      "duration": "1 day",
+      "impact": "Active exploitation of self-hosted deployments.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure",
+          "url": "https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/"
         }
       ]
     },
@@ -325,6 +509,52 @@
       ]
     },
     {
+      "id": "2026-12-29-citrix-cloud-service-hacked-via-known-apache-vulnerability",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Citrix Cloud Service Hacked via Known Apache Vulnerability",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "An attacker exploited an Apache Axis vulnerability in Citrix's Endpoint Management cloud service, resulting in customer data theft.",
+      "services": "Citrix Endpoint Management cloud service, Apache Axis",
+      "duration": "Unknown",
+      "impact": "Theft of customer data.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Citrix Cloud Service Hacked via Known Apache Vulnerability",
+          "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-cisa-warns-of-active-attacks-exploiting-sonicwall-movable-type-a",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type and Rocket Software Flaws",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "CISA added security flaws impacting Six Apart Movable Type, SonicWall Secure Mobile Access 1000 series, and Rocket Software Rocket Terminal Emulator to its KEV catalog due to active exploitation.",
+      "services": "SonicWall SMA 1000, Six Apart Movable Type, Rocket Terminal Emulator",
+      "duration": "Unknown",
+      "impact": "Active exploitation in the wild.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type and Rocket Software Flaws",
+          "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks",
       "date": "2026-12-29",
       "datePrecision": "day",
@@ -413,6 +643,29 @@
         {
           "label": "AI agent attacks are noisy, predictable and beatable, says Defused CEO",
           "url": "https://www.helpnetsecurity.com/2026/12/29/simo-kohonen-defused-ai-agent-attacks/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-a-defensive-framework-to-mitigate-agentic-attacks",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "A Defensive Framework to Mitigate Agentic Attacks",
+      "category": "advisory",
+      "actor": "AI agents",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The article discusses the rise of automated agentic offensive frameworks utilizing AI agents to conduct continuous intrusion attacks.",
+      "summary": "Discussion of agentic offensive frameworks where AI agents are given goals and hacking tools to autonomously scan and attack targets.",
+      "services": "Not specified.",
+      "duration": "Unknown",
+      "impact": "Increased automation and frequency of intrusion attacks.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "A Defensive Framework to Mitigate Agentic Attacks",
+          "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html"
         }
       ]
     },

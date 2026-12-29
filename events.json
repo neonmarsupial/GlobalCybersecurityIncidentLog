@@ -118,6 +118,29 @@
       ]
     },
     {
+      "id": "2026-12-29-qemu-vm-escape-flaw-forces-vps-power-cycles-as-hosting-provider",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Customers of hosting provider netcup must perform a hard power cycle on their virtual servers to fix a high-severity QEMU VM escape flaw allowing host code execution.",
+      "services": "QEMU virtualization, netcup VPS",
+      "duration": "Unknown",
+      "impact": "Required physical power cycles for virtual private servers",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
+          "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-product-showcase-straja-checks-suspicious-messages-and-links-for",
       "date": "2026-12-29",
       "datePrecision": "day",
@@ -486,6 +509,29 @@
       ]
     },
     {
+      "id": "2026-12-29-google-working-to-identify-hacker-who-stole-gemini-ai-code",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Google Working to Identify Hacker Who Stole Gemini AI Code",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Incident involves the theft of Gemini 4 AI model code.",
+      "summary": "A hacker broke into a Google cloud testing environment and took code from two widely available Gemini 4 models.",
+      "services": "Google cloud testing environment",
+      "duration": "Unknown",
+      "impact": "Unauthorized access and theft of Gemini 4 model code",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Google Working to Identify Hacker Who Stole Gemini AI Code",
+          "url": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach",
       "date": "2026-12-29",
       "datePrecision": "day",
@@ -505,6 +551,29 @@
         {
           "label": "Google confirms hackers stole Gemini 4 AI model code in breach",
           "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-dutch-banks-face-cyber-threats-as-customers-lose-online-access",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Dutch Banks Face Cyber Threats as Customers Lose Online Access",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Three Dutch banks (NIBC, Ayvens Bank, and BNG) restricted online services due to increased cyber threats and activity, causing customer disruption.",
+      "services": "Online banking services for NIBC, Ayvens Bank, and BNG",
+      "duration": "Ongoing",
+      "impact": "Customers lost online access to banking services",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Dutch Banks Face Cyber Threats as Customers Lose Online Access",
+          "url": "https://securityaffairs.com/206840/security/dutch-banks-face-cyber-threats-as-customers-lose-online-access.html"
         }
       ]
     },
@@ -647,6 +716,29 @@
       ]
     },
     {
+      "id": "2026-12-29-anthropic-removes-hidden-claude-desktop-fingerprinting-module-di",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
+      "category": "advisory",
+      "actor": "Anthropic",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The incident involves the Claude Desktop app and AI model account profiling/fraud prevention tests.",
+      "summary": "Anthropic removed an intrusive 'fraud prevention test' module quietly slipped into the Claude Desktop app and plans to remove similar code from Android and iOS apps.",
+      "services": "Claude Desktop, Android, and iOS apps",
+      "duration": "Unknown",
+      "impact": "Intrusive fingerprinting module deployed to under 10% of user accounts",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
+          "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-ai-is-changing-cybersecurity-from-the-codebase-to-the-factory-fl",
       "date": "2026-12-29",
       "datePrecision": "day",
@@ -712,6 +804,29 @@
         {
           "label": "A Defensive Framework to Mitigate Agentic Attacks",
           "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-wyoming-declares-state-of-emergency-after-flood-of-cyberattacks",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Wyoming declares state of emergency after flood of cyberattacks",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, affecting government systems.",
+      "services": "Government systems",
+      "duration": "Ongoing",
+      "impact": "State of emergency declared, government systems affected",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Wyoming declares state of emergency after flood of cyberattacks",
+          "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/"
         }
       ]
     },
@@ -2345,6 +2460,29 @@
         {
           "label": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
           "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-google-confirms-hackers-stole-gemini-4-ai-model-code-in-christma",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Attackers stole Gemini 4 Hydrogen and Carbon AI model code from a cloud testing environment.",
+      "summary": "Google disclosed that an unknown attacker exploited an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code.",
+      "services": "Google cloud testing environment, Gemini 4",
+      "duration": "December 24-25, 2026",
+      "impact": "Theft of Gemini 4 AI model source code",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
         }
       ]
     },

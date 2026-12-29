@@ -3,6 +3,190 @@
   "lastUpdated": "2026-12-29",
   "events": [
     {
+      "id": "2026-12-29-what-happens-when-security-teams-give-ai-a-goal-instead-of-a-tas",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "What Happens When Security Teams Give AI a Goal Instead of a Task",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Article details the usage of autonomous AI agents by attackers to scan targets and dynamically rewrite exploits, as well as AI agent deployment in security operations.",
+      "summary": "Analysis of autonomous AI agents used by attackers to execute multi-step cyber attacks and defense strategies using AI security agents.",
+      "services": "Not specified.",
+      "duration": "Not specified.",
+      "impact": "Automated and autonomous attack execution against enterprise infrastructure.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "What Happens When Security Teams Give AI a Goal Instead of a Task",
+          "url": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-papercut-ships-urgent-patches-after-attackers-chain-up-to-4-flaw",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "PaperCut released urgent security patches for NG and MF print management products following targeted attacks chaining up to four flaws for remote code execution.",
+      "services": "PaperCut NG, PaperCut MF",
+      "duration": "Not specified.",
+      "impact": "Remote code execution on internet-facing servers.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+          "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-most-public-safety-workers-worry-about-colleagues-snooping-in-se",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Most public safety workers worry about colleagues snooping in sensitive records",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A survey of US public safety personnel highlights insider misuse and unauthorized record access as a major cybersecurity worry over ransomware.",
+      "services": "Not specified.",
+      "duration": "Not specified.",
+      "impact": "Unauthorized insider access to sensitive law enforcement and emergency response records.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Most public safety workers worry about colleagues snooping in sensitive records",
+          "url": "https://www.helpnetsecurity.com/2026/12/29/public-safety-cybersecurity-report/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-mailcow-warns-of-attacks-targeting-sogo-flaw-that-can-expose-eve",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Mailcow warned of active exploitation of a SOGo vulnerability enabling unauthenticated file reading that exposes all mailboxes hosted on the server.",
+      "services": "mailcow, SOGo",
+      "duration": "Not specified.",
+      "impact": "Unauthenticated access to internal configuration files and potential compromise of all server mailboxes.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server",
+          "url": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-lantern-vpn-breach-exposed-android-and-linux-signing-keys-direct",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Lantern VPN suffered a security breach exposing Android and Linux signing keys, with direct APK downloads continuing to use an exposed key.",
+      "services": "Lantern VPN",
+      "duration": "Not specified.",
+      "impact": "Exposure of application signing keys risking unauthorized executable signing.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+          "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-halo-confirms-hackers-are-exploiting-halo2shell-on-unpatched-sel",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Halo confirmed active exploitation of a newly disclosed zero-day critical vulnerability (Halo2Shell) in unpatched self-hosted HaloPSA instances.",
+      "services": "HaloPSA",
+      "duration": "Not specified.",
+      "impact": "Unpatched self-hosted HaloPSA servers exposed to potential remote compromise.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+          "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-hackers-breached-ansible-galaxy-and-planted-code-targeting-users",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Attackers compromised Ansible Galaxy public registry and uploaded malicious collections designed to query database records and exfiltrate GitHub OAuth tokens.",
+      "services": "Ansible Galaxy, GitHub OAuth",
+      "duration": "Not specified.",
+      "impact": "Unauthorized access to Ansible Galaxy infrastructure and potential theft of GitHub OAuth tokens.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
+          "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-citrix-says-hacker-stole-customer-data-in-endpoint-management-cl",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "An unauthorized attacker breached Citrix Endpoint Management (CEM) cloud service and exfiltrated customer data, triggering a global credential rotation advisory.",
+      "services": "Citrix Endpoint Management",
+      "duration": "Not specified.",
+      "impact": "Theft of customer data and potential exposure of secrets configured in the CEM service.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+          "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-vim-flaw-can-run-commands-when-users-open-a-text-file-despite-st",
       "date": "2026-12-28",
       "datePrecision": "day",

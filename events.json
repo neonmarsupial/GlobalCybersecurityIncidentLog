@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-28",
+  "lastUpdated": "2026-12-29",
   "events": [
     {
       "id": "2026-12-28-vim-flaw-can-run-commands-when-users-open-a-text-file-despite-st",
@@ -206,6 +206,29 @@
         {
           "label": "Microsoft Teams now lets admins block custom file extensions",
           "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-japan-suspends-some-online-services-after-my-number-portal-breac",
+      "date": "2026-12-28",
+      "datePrecision": "day",
+      "title": "Japan suspends some online services after My Number Portal breach",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Japan's Digital Agency has disclosed a cybersecurity incident involving unauthorized access to government application systems that has potentially exposed the data of 300,000 people, leading to the suspension of some online services.",
+      "services": "My Number Portal, government application systems",
+      "duration": "Unknown",
+      "impact": "Potential exposure of data for 300,000 people and suspension of online services",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Japan suspends some online services after My Number Portal breach",
+          "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/"
         }
       ]
     },

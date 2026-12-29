@@ -72,6 +72,29 @@
       ]
     },
     {
+      "id": "2026-12-29-papercut-rolls-out-patches-for-exploited-zero-days",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "PaperCut Rolls Out Patches for Exploited Zero-Days",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "PaperCut fixed 7 flaws after discovering attackers were chaining up to 4 zero-day vulnerabilities to achieve remote code execution.",
+      "services": "PaperCut",
+      "duration": "Unknown",
+      "impact": "Remote code execution via chained vulnerabilities.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "PaperCut Rolls Out Patches for Exploited Zero-Days",
+          "url": "https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-most-public-safety-workers-worry-about-colleagues-snooping-in-se",
       "date": "2026-12-29",
       "datePrecision": "day",
@@ -141,6 +164,29 @@
       ]
     },
     {
+      "id": "2026-12-29-industrial-automation-giant-phoenix-contact-hit-by-cyberattack",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Industrial Automation Giant Phoenix Contact Hit by Cyberattack",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Phoenix Contact took IT systems offline after hackers stole data in a suspected preparation for a ransomware attack.",
+      "services": "Phoenix Contact IT systems",
+      "duration": "Unknown",
+      "impact": "IT systems taken offline and data theft.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Industrial Automation Giant Phoenix Contact Hit by Cyberattack",
+          "url": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-halo-confirms-hackers-are-exploiting-halo2shell-on-unpatched-sel",
       "date": "2026-12-29",
       "datePrecision": "day",
@@ -160,6 +206,52 @@
         {
           "label": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
           "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-unpatched",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The vulnerability impacts ByteDance UI-TARS, which is an open-source artificial intelligence (AI) agent.",
+      "summary": "A maximum-severity CVSS 10.0 vulnerability in ByteDance UI-TARS, tracked as CVE-2026-81735, is under active exploitation allowing arbitrary command execution.",
+      "services": "ByteDance UI-TARS, npm Packages",
+      "duration": "Unknown",
+      "impact": "Arbitrary command execution and active exploitation of AI agent software.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-hackers-breached-samsung-through-a-vendor-south-korean-lawmaker",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Hackers Breached Samsung Through a Vendor, South Korean Lawmaker Says",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Hackers breached Samsung using a compromised vendor certificate, exposing over 1,600 phone numbers and 145 employee names.",
+      "services": "Samsung",
+      "duration": "Unknown",
+      "impact": "Exposure of 1,600+ phone numbers and 145 employee names via vendor compromise.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Breached Samsung Through a Vendor, South Korean Lawmaker Says",
+          "url": "https://securityaffairs.com/206805/security/hackers-breached-samsung-through-a-vendor-south-korean-lawmaker-says.html"
         }
       ]
     },
@@ -206,6 +298,52 @@
         {
           "label": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
           "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-citrix-discloses-breach-urges-customers-to-rotate-credentials",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Citrix discloses breach, urges customers to rotate credentials",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Citrix disclosed a breach of its Endpoint Management cloud service where attackers stole sensitive data including credentials and API keys.",
+      "services": "Citrix Endpoint Management cloud service",
+      "duration": "Unknown",
+      "impact": "Theft of sensitive data, credentials, and API keys.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Citrix discloses breach, urges customers to rotate credentials",
+          "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "CISA confirmed that a patched SonicWall authentication bypass flaw is under active attack and ordered federal agencies to secure systems.",
+      "services": "SonicWall",
+      "duration": "Unknown",
+      "impact": "Active exploitation of authentication bypass vulnerability.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "CISA confirms SonicWall auth bypass now exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/"
         }
       ]
     },

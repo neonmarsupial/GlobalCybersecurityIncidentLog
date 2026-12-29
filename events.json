@@ -210,6 +210,29 @@
       ]
     },
     {
+      "id": "2026-12-29-papercut-patches-seven-flaws-exploited-in-zero-day-attacks",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "PaperCut released emergency security updates for its NG and MF print management software to address seven vulnerabilities, some of which were exploited in attacks against internet-exposed servers.",
+      "services": "PaperCut NG, PaperCut MF",
+      "duration": "Unknown",
+      "impact": "Exploitation of internet-exposed servers.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "PaperCut patches seven flaws exploited in zero-day attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-new-bunkerbuster-linux-kernel-flaw-lets-attackers-reach-services",
       "date": "2026-12-29",
       "datePrecision": "day",
@@ -463,6 +486,29 @@
       ]
     },
     {
+      "id": "2026-12-29-hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The targeted service is ByteDance's open-source AI agent project, UI-TARS.",
+      "summary": "A critical remote code execution vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being actively exploited to execute commands without authentication.",
+      "services": "UI-TARS AI agent",
+      "duration": "Unknown",
+      "impact": "Unauthenticated remote command execution.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-hackers-breached-samsung-through-a-vendor-south-korean-lawmaker",
       "date": "2026-12-29",
       "datePrecision": "day",
@@ -505,6 +551,29 @@
         {
           "label": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
           "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-hackers-breach-google-testing-environment-and-steal-gemini-code",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Hackers Breach Google Testing Environment and Steal Gemini Code",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The incident involved the theft of source code for Google's Gemini AI models.",
+      "summary": "Hackers breached Google's cloud testing environment over a single weekend and stole source code belonging to Gemini AI models.",
+      "services": "Google cloud testing environment, Gemini AI models",
+      "duration": "A single weekend",
+      "impact": "Theft of proprietary Gemini AI model source code.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Breach Google Testing Environment and Steal Gemini Code",
+          "url": "https://securityaffairs.com/206852/ai/hackers-breach-google-testing-environment-and-steal-gemini-code.html"
         }
       ]
     },

@@ -26,6 +26,29 @@
       ]
     },
     {
+      "id": "2026-12-29-product-showcase-straja-checks-suspicious-messages-and-links-for",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Product showcase: Straja checks suspicious messages and links for signs of fraud",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A review and showcase of the Straja security app designed to detect phishing attempts and online fraud across iOS, iPadOS, Android, and web tools.",
+      "services": "Straja",
+      "duration": "Unknown",
+      "impact": "None reported",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Product showcase: Straja checks suspicious messages and links for signs of fraud",
+          "url": "https://www.helpnetsecurity.com/2026/12/29/product-showcase-straja/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-papercut-ships-urgent-patches-after-attackers-chain-up-to-4-flaw",
       "date": "2026-12-29",
       "datePrecision": "day",
@@ -183,6 +206,75 @@
         {
           "label": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
           "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-automation-overtakes-humans-in-responding-to-high-impact-securit",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "Automation overtakes humans in responding to high-impact security incidents",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Report details the increased reliance on automated systems and AI-related decision authority during high-impact security incidents.",
+      "summary": "An Anomali survey of U.S. cybersecurity leaders shows that organizations using automated systems under human oversight during high-impact incidents grew from 9% to 40% in a year.",
+      "services": "Not specified.",
+      "duration": "Unknown",
+      "impact": "Shift in decision authority during high-impact security incidents toward automated systems.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Automation overtakes humans in responding to high-impact security incidents",
+          "url": "https://www.helpnetsecurity.com/2026/12/29/anomali-report-ai-decision-authority-security/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-ai-is-changing-cybersecurity-from-the-codebase-to-the-factory-fl",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "AI is changing cybersecurity from the codebase to the factory floor",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The article discusses the integration of AI in software development, vulnerability research, and security spending.",
+      "summary": "Review of how AI impacted cybersecurity in 2026 across software development, penetration testing, vulnerability research, and IT operations, alongside governance challenges.",
+      "services": "Not specified.",
+      "duration": "Unknown",
+      "impact": "Increased spending and growing operational security concerns regarding AI autonomy.",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "AI is changing cybersecurity from the codebase to the factory floor",
+          "url": "https://www.helpnetsecurity.com/2026/12/29/ai-cybersecurity-2026-reports/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-ai-agent-attacks-are-noisy-predictable-and-beatable-says-defused",
+      "date": "2026-12-29",
+      "datePrecision": "day",
+      "title": "AI agent attacks are noisy, predictable and beatable, says Defused CEO",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Discussion focuses on AI agents conducting attacks against decoys and how defenders can identify them.",
+      "summary": "In an interview, Defused CEO Simo Kohonen discusses characteristics of AI agent attacks observed on company decoys, noting they are noisy and predictable, and outlines defense strategies.",
+      "services": "Not specified.",
+      "duration": "Unknown",
+      "impact": "None reported",
+      "addedOn": "2026-12-29",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "AI agent attacks are noisy, predictable and beatable, says Defused CEO",
+          "url": "https://www.helpnetsecurity.com/2026/12/29/simo-kohonen-defused-ai-agent-attacks/"
         }
       ]
     },

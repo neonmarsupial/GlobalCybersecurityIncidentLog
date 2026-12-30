@@ -26,6 +26,52 @@
       ]
     },
     {
+      "id": "2026-12-30-webinar-why-protecting-passwords-is-no-longer-enough",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Webinar: Why protecting passwords is no longer enough",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "BleepingComputer and Nord Security hosted a live webinar discussing browser-based attacks and security blind spots beyond traditional password protection.",
+      "services": "Authentication Services",
+      "duration": "Not specified.",
+      "impact": "Educational advisory on browser-based account compromise risks",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Webinar: Why protecting passwords is no longer enough",
+          "url": "https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-ubiquiti-patches-critical-authentication-bypass-flaw-in-unifi-ro",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Ubiquiti released patches addressing 10 security flaws in UniFi OS, including critical authentication bypass bug CVE-2026-162355.",
+      "services": "UniFi OS, UniFi Routers, UniFi Gateways, UniFi Firewalls",
+      "duration": "Not specified.",
+      "impact": "Risk of sensitive information exposure and unauthorized authentication bypass",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+          "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-30-two-students-hack-starlink-dishes-without-physical-access",
       "date": "2026-12-30",
       "datePrecision": "day",
@@ -187,6 +233,52 @@
       ]
     },
     {
+      "id": "2026-12-30-hacker-exploits-critical-citrix-netscaler-flaw-to-obtain-94-unau",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A mass exploitation campaign targeted 9,337 Citrix NetScaler endpoints using critical authentication bypass vulnerability CVE-2026-19490.",
+      "services": "Citrix NetScaler",
+      "duration": "8 seconds",
+      "impact": "Exploitation of 9,337 endpoints across 69 countries and creation of unauthorized sessions",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+          "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-m",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+      "category": "breach",
+      "actor": "Fake IT Support Hackers",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated over 43 GB of data from an organization in approximately 80 minutes.",
+      "services": "Cloud Storage, IT Support",
+      "duration": "80 minutes",
+      "impact": "Exfiltration of over 43 GB of data from a single organization",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+          "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-30-eztaxreturn-data-breach-impacts-2-6-million-people",
       "date": "2026-12-30",
       "datePrecision": "day",
@@ -206,6 +298,52 @@
         {
           "label": "ezTaxReturn Data Breach Impacts 2.6 Million People",
           "url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-cybercrime-in-2026-an-industry-that-keeps-breaking-records",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Cybercrime in 2026: An Industry That Keeps Breaking Records",
+      "category": "advisory",
+      "actor": "Various Cybercriminals",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The item explicitly identifies AI-powered fraud as a key driver of rising cybercrime levels.",
+      "summary": "Cybercrime expanded in 2026 into a record-breaking global industry driven by organized ransomware campaigns and AI-powered fraud.",
+      "services": "Not specified.",
+      "duration": "2026",
+      "impact": "Escalating global financial losses and widespread ransomware attacks",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Cybercrime in 2026: An Industry That Keeps Breaking Records",
+          "url": "https://securityaffairs.com/206911/cyber-crime/cybercrime-in-2026-an-industry-that-keeps-breaking-records.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-customers-paid-the-price-for-smart-gadget-companies-growing-pain",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "An analysis of consumer smart devices in 2026 highlighting security vulnerabilities and operational reliance on continuous vendor software support.",
+      "services": "Smart Devices, IoT",
+      "duration": "2026",
+      "impact": "Consumer inconvenience and functional failures in IoT smart devices",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Customers paid the price for smart gadget companies’ growing pains in 2026",
+          "url": "https://arstechnica.com/gadgets/2026/12/smart-gadget-vendors-made-dumb-devices-feel-smart-in-2026/"
         }
       ]
     },
@@ -298,6 +436,52 @@
         {
           "label": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
           "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-apache-software-foundation-discloses-breach-resets-credentials",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Apache Software Foundation discloses breach, resets credentials",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "The Apache Software Foundation disclosed a security breach after attackers gained unauthorized access to internal systems and backups in early December.",
+      "services": "Internal Systems, Backups",
+      "duration": "Not specified.",
+      "impact": "Unauthorized access to internal systems and backups, triggering credential resets",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Apache Software Foundation discloses breach, resets credentials",
+          "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-africa-latin-america-face-cyber-risks-as-digital-transformation",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Rapid digital transformation in Africa and Latin America led to heightened cyber risk, with targeted organizations experiencing over 3,400 attack attempts per week.",
+      "services": "Not specified.",
+      "duration": "2026",
+      "impact": "High-volume weekly attack attempts targeting regional organizations",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates",
+          "url": "https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation"
         }
       ]
     },

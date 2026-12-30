@@ -3,6 +3,167 @@
   "lastUpdated": "2026-12-30",
   "events": [
     {
+      "id": "2026-12-30-wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-decem",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
+      "category": "disruption",
+      "actor": "unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Two of the four December cyberattacks were reported to be AI-assisted.",
+      "summary": "Wyoming declared a cyber emergency following a series of attacks that disrupted state services and exposed personal information.",
+      "services": "State government services",
+      "duration": "December 2026",
+      "impact": "disruption of state services and data exposure",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
+          "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-thousands-of-iphones-infected-with-malware-that-reads-c2-address",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
+      "category": "breach",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "An active campaign using steganography in brand logos to hide C2 servers has infected thousands of iPhones globally with the P7 data stealer.",
+      "services": "iOS",
+      "duration": "December 2026",
+      "impact": "theft of passwords, cryptocurrency wallet data, and WeChat messages",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
+          "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-oscar-health-data-breaches-impact-8-1-million-people",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Oscar Health Data Breaches Impact 8.1 Million People",
+      "category": "breach",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Three separate data breaches at Oscar Health resulted in the theft of contact information, Social Security numbers, and health insurance details for 8.1 million individuals.",
+      "services": "Oscar Health",
+      "duration": "unknown",
+      "impact": "exposure of PII and health data for 8.1 million people",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Oscar Health Data Breaches Impact 8.1 Million People",
+          "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewal",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+      "category": "advisory",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A 12-year-old Linux kernel vulnerability dubbed BunkerBuster allows remote attackers to bypass IPv6 firewall rules to access restricted services like SSH.",
+      "services": "Linux kernel, SSH",
+      "duration": "unknown",
+      "impact": "potential unauthorized access to internal services",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+          "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-leaked-cx-shuts-down-after-massive-data-breach-exposed-325-000-a",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Leaked.cx shuts down after massive data breach exposed 325,000 accounts",
+      "category": "breach",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "The Leaked.cx forum shut down permanently after an attacker breached its servers, exposing 325,000 accounts including passwords, private messages, and payment records.",
+      "services": "Leaked.cx",
+      "duration": "unknown",
+      "impact": "permanent shutdown and exposure of 325,000 user accounts",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Leaked.cx shuts down after massive data breach exposed 325,000 accounts",
+          "url": "https://securityaffairs.com/206862/cyber-crime/leaked-cx-shuts-down-after-massive-data-breach-exposed-325000-accounts.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-eztaxreturn-data-breach-impacts-2-6-million-people",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "ezTaxReturn Data Breach Impacts 2.6 Million People",
+      "category": "breach",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A data breach at tax preparation service ezTaxReturn has impacted 2.6 million individuals.",
+      "services": "ezTaxReturn",
+      "duration": "unknown",
+      "impact": "exposure of personal data for 2.6 million people",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "ezTaxReturn Data Breach Impacts 2.6 Million People",
+          "url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-critical-bytedance-ai-agent-vulnerability-exploited-in-attacks",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+      "category": "zeroday",
+      "actor": "unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The vulnerability affects AI agent source code (UI-TARS).",
+      "summary": "A critical vulnerability in ByteDance's UI-TARS AI agent was exploited in the wild; although a fix was developed, it was not deployed to NPM.",
+      "services": "UI-TARS AI agent",
+      "duration": "unknown",
+      "impact": "active exploitation",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+          "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-30-companies-gave-ai-agents-power-they-re-struggling-to-take-back",
       "date": "2026-12-30",
       "datePrecision": "day",
@@ -22,6 +183,29 @@
         {
           "label": "Companies gave AI agents power they’re struggling to take back",
           "url": "https://www.helpnetsecurity.com/2026/12/30/ai-agents-ai-agent-security-controls-reports/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-coinbase-says-christmas-day-hack-didn-t-affect-customer-funds",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Coinbase says Christmas Day hack didn't affect customer funds",
+      "category": "breach",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Coinbase reported a crypto theft incident occurring on Christmas Day, confirming that no customer funds were compromised.",
+      "services": "Coinbase",
+      "duration": "unknown",
+      "impact": "none",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Coinbase says Christmas Day hack didn't affect customer funds",
+          "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/"
         }
       ]
     },

@@ -3,6 +3,29 @@
   "lastUpdated": "2026-12-30",
   "events": [
     {
+      "id": "2026-12-30-wyoming-declares-cyber-emergency-after-wave-of-attacks-on-state",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Wyoming Declares Cyber Emergency After Wave of Attacks on State Systems",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The summary explicitly mentions AI-assisted intrusions are suspected in the wave of attacks on state systems.",
+      "summary": "Wyoming declares a cyber emergency after repeated attacks on state systems, with AI-assisted intrusions and data theft suspected, making it the fourth state to declare a cyber emergency in a month.",
+      "services": "Wyoming state systems",
+      "duration": "Ongoing",
+      "impact": "Disruption of state systems and suspected data theft leading to a declared cyber emergency.",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Wyoming Declares Cyber Emergency After Wave of Attacks on State Systems",
+          "url": "https://securityaffairs.com/206926/cyber-crime/wyoming-declares-cyber-emergency-after-wave-of-attacks-on-state-systems.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-30-wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-decem",
       "date": "2026-12-30",
       "datePrecision": "day",
@@ -114,6 +137,29 @@
         {
           "label": "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
           "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-princess-cruises-phishing-emails-use-real-customer-booking-data",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Princess Cruises phishing emails use real customer booking data",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information.",
+      "services": "Princess Cruises",
+      "duration": "Unknown",
+      "impact": "Potential financial loss and exposure of credit card information for customers.",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Princess Cruises phishing emails use real customer booking data",
+          "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/"
         }
       ]
     },
@@ -413,6 +459,29 @@
         {
           "label": "Coinbase says Christmas Day hack didn't affect customer funds",
           "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "CISA added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the Known Exploited Vulnerabilities catalog and urged immediate patching.",
+      "services": "GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, Rocket",
+      "duration": "Unknown",
+      "impact": "Active exploitation of vulnerabilities in various software and hardware products.",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+          "url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/"
         }
       ]
     },

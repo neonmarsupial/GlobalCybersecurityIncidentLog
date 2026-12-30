@@ -95,6 +95,29 @@
       ]
     },
     {
+      "id": "2026-12-30-u-s-cisa-adds-validator-pluginsglpi-genericobject-carel-boss-sup",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "U.S. CISA adds Validator, pluginsGLPI GenericObject, CAREL boss supervisors, and Teclib GLPI flaws to its Known Exploited Vulnerabilities catalog",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "U.S. Cybersecurity and Infrastructure Security Agency (CISA) added Validator, pluginsGLPI GenericObject, CAREL boss supervisors, and Teclib GLPI flaws (including CVE-2020-15175) to its Known Exploited Vulnerabilities catalog.",
+      "services": "Validator, pluginsGLPI GenericObject, CAREL boss supervisors, Teclib GLPI",
+      "duration": "Unknown",
+      "impact": "Added to CISA KEV catalog indicating active exploitation in the wild.",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "U.S. CISA adds Validator, pluginsGLPI GenericObject, CAREL boss supervisors, and Teclib GLPI flaws to its Known Exploited Vulnerabilities catalog",
+          "url": "https://securityaffairs.com/206939/security/u-s-cisa-adds-validator-pluginsglpi-genericobject-carel-boss-supervisors-and-teclib-glpi-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-30-two-students-hack-starlink-dishes-without-physical-access",
       "date": "2026-12-30",
       "datePrecision": "day",
@@ -206,6 +229,29 @@
         {
           "label": "Oscar Health Data Breaches Impact 8.1 Million People",
           "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptograp",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Mathematical discoveries made by AI labs put widely used encryption algorithms at risk.",
+      "summary": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins.",
+      "services": "ECC, DSA, Diffie-Hellman",
+      "duration": "Unknown",
+      "impact": "Potential risk to web traffic, software, and remote login security due to weakened encryption algorithms.",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+          "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/"
         }
       ]
     },

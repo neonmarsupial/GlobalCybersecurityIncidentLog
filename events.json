@@ -26,6 +26,29 @@
       ]
     },
     {
+      "id": "2026-12-30-two-students-hack-starlink-dishes-without-physical-access",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "Two Students Hack Starlink Dishes Without Physical Access",
+      "category": "zeroday",
+      "actor": "Georg Felber and Johannes Berndorfer (Researchers)",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Two Austrian students remotely took full control of SpaceX Starlink satellite dishes without physical access by exploiting a vulnerability.",
+      "services": "Starlink",
+      "duration": "Unknown",
+      "impact": "Full remote control over Starlink satellite dishes.",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Two Students Hack Starlink Dishes Without Physical Access",
+          "url": "https://securityaffairs.com/206902/hacking/two-students-hack-starlink-dishes-without-physical-access.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-30-thousands-of-iphones-infected-with-malware-that-reads-c2-address",
       "date": "2026-12-30",
       "datePrecision": "day",
@@ -49,6 +72,29 @@
       ]
     },
     {
+      "id": "2026-12-30-p7-iphone-stealer-hides-c2-servers-inside-nike-facebook-and-tele",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "P7 iPhone Stealer Hides C2 Servers Inside Nike, Facebook and Telegram Logos",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "An iPhone stealer called P7 hides command and control servers inside images of popular logos to steal passwords, crypto wallets, and private messages across more than 90 countries.",
+      "services": "iOS, iPhone",
+      "duration": "Unknown",
+      "impact": "Theft of passwords, crypto wallets, and private messages across 90+ countries.",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "P7 iPhone Stealer Hides C2 Servers Inside Nike, Facebook and Telegram Logos",
+          "url": "https://securityaffairs.com/206879/malware/p7-iphone-stealer-hides-c2-servers-inside-nike-facebook-and-telegram-logos.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-30-oscar-health-data-breaches-impact-8-1-million-people",
       "date": "2026-12-30",
       "datePrecision": "day",
@@ -68,6 +114,29 @@
         {
           "label": "Oscar Health Data Breaches Impact 8.1 Million People",
           "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-new-macos-rpg-stealer-poses-as-chrome-update-to-steal-passwords",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The malware specifically targets credentials for artificial intelligence coding tools, including Claude Code and Codex.",
+      "summary": "Cybersecurity researchers disclosed a new macOS information stealer named RPG Stealer that masquerades as a Google Chrome updater and harvests browser passwords, crypto wallet data, and credentials for AI coding tools.",
+      "services": "macOS, Google Chrome, Claude Code, Codex",
+      "duration": "Unknown",
+      "impact": "Theft of browser passwords, cryptocurrency wallets, and AI coding tool credentials on compromised Macs.",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
+          "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
         }
       ]
     },
@@ -229,6 +298,29 @@
         {
           "label": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
           "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros",
+      "date": "2026-12-30",
+      "datePrecision": "day",
+      "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A 26-year-old local privilege escalation flaw in the GNU C Library (glibc) allows unprivileged local attackers to gain root on default installations of major Linux distributions.",
+      "services": "Linux glibc",
+      "duration": "Unknown",
+      "impact": "Local privilege escalation leading to root access on major Linux distributions.",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "26-year-old Linux glibc flaw gives hackers root on most distros",
+          "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/"
         }
       ]
     },

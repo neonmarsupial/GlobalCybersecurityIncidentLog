@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-29",
+  "lastUpdated": "2026-12-30",
   "events": [
     {
       "id": "2026-12-29-what-happens-when-security-teams-give-ai-a-goal-instead-of-a-tas",
@@ -6754,6 +6754,29 @@
       "addedOn": "2026-12-08",
       "updatedOn": null,
       "links": []
+    },
+    {
+      "id": "2026-12-08-apache-software-foundation-breached-via-public-syncope-demo-expo",
+      "date": "2026-12-08",
+      "datePrecision": "day",
+      "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and credentials via a public demo of Apache Syncope.",
+      "services": "Apache Syncope, Internal Systems",
+      "duration": "Unknown",
+      "impact": "Exposure of internal backups and administrator credentials.",
+      "addedOn": "2026-12-30",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+          "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html"
+        }
+      ]
     },
     {
       "id": "2026-12-07-lg-energy-solution-cyberattack",

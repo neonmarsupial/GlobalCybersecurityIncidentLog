@@ -49,6 +49,29 @@
       ]
     },
     {
+      "id": "2026-12-31-zoho-confirms-data-breach-after-hackers-compromise-employee-acco",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "Zoho confirms data breach after hackers compromise employee accounts",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack.",
+      "services": "Zoho employee accounts",
+      "duration": "unknown",
+      "impact": "Unauthorized access to employee accounts and subsequent data breach.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Zoho confirms data breach after hackers compromise employee accounts",
+          "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-31-your-ai-agent-just-went-rogue-and-there-s-probably-no-incident-p",
       "date": "2026-12-31",
       "datePrecision": "day",
@@ -95,6 +118,29 @@
       ]
     },
     {
+      "id": "2026-12-31-vail-resorts-data-breach-exposed-personal-info-of-8-9-million-gu",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+      "category": "breach",
+      "actor": "Inception extortion gang",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data.",
+      "services": "Vail Resorts systems",
+      "duration": "unknown",
+      "impact": "Exposure of personal information of 8.9 million guests, including email addresses.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+          "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-31-us-warns-of-new-ai-driven-risks-to-encryption-and-urges-faster-p",
       "date": "2026-12-31",
       "datePrecision": "day",
@@ -137,6 +183,29 @@
         {
           "label": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
           "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-u-s-cisa-adds-trellix-papercut-and-vmware-vcenter-flaws-to-its-k",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "U.S. CISA adds Trellix, PaperCut, and VMware vCenter flaws to its Known Exploited Vulnerabilities catalog",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "U.S. Cybersecurity and Infrastructure Security Agency (CISA) added Trellix, PaperCut, and VMware vCenter flaws to its Known Exploited Vulnerabilities (KEV) catalog.",
+      "services": "Trellix HX Console, PaperCut, VMware vCenter",
+      "duration": "unknown",
+      "impact": "Public identification of actively exploited vulnerabilities requiring remediation.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "U.S. CISA adds Trellix, PaperCut, and VMware vCenter flaws to its Known Exploited Vulnerabilities catalog",
+          "url": "https://securityaffairs.com/206961/security/u-s-cisa-adds-trellix-papercut-and-vmware-vcenter-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
         }
       ]
     },

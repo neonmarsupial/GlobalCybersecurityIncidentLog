@@ -49,6 +49,52 @@
       ]
     },
     {
+      "id": "2026-12-31-vim-flaw-lets-a-crafted-text-file-run-commands-when-opened",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "Vim flaw lets a crafted text file run commands when opened",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files.",
+      "services": "Vim text editor",
+      "duration": "Unknown",
+      "impact": "Potential arbitrary operating system command execution.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Vim flaw lets a crafted text file run commands when opened",
+          "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-us-government-names-crypto-algorithms-at-risk-from-ai-discoverie",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
+      "category": "advisory",
+      "actor": "None",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The article discusses cryptographic algorithms at risk specifically from AI discoveries.",
+      "summary": "US government agencies identified algorithms such as DSA, old Diffie-Hellman groups, and pairing-based cryptography that need immediate attention due to risks from AI discoveries.",
+      "services": "Cryptographic algorithms (DSA, Diffie-Hellman, P-256, Ed25519)",
+      "duration": "None",
+      "impact": "Identification of cryptographic vulnerabilities and risks associated with AI advancements.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
+          "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-31-the-identity-security-blind-spots-attackers-are-counting-on",
       "date": "2026-12-31",
       "datePrecision": "day",
@@ -95,6 +141,52 @@
       ]
     },
     {
+      "id": "2026-12-31-google-rolls-out-post-quantum-tls-protection-for-supported-andro",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+      "category": "advisory",
+      "actor": "None",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Google announced upgrades to Android's network stack to be quantum-resistant, rolling out hybrid post-quantum key exchange as the preferred TLS 1.3 mechanism.",
+      "services": "Android network stack, TLS 1.3",
+      "duration": "None",
+      "impact": "Improved security posture against future quantum computing threats.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+          "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-cisa-flags-8-actively-exploited-flaws-in-trellix-hx-vmware-vcent",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "CISA added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities catalog due to active exploitation.",
+      "services": "Trellix HX Console, VMware vCenter, PaperCut NG and MF",
+      "duration": "Unknown",
+      "impact": "Active exploitation in the wild.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-31-chicane-open-source-deception-proxy-for-ai-attackers",
       "date": "2026-12-31",
       "datePrecision": "day",
@@ -114,6 +206,29 @@
         {
           "label": "Chicane: Open-source deception proxy for AI attackers",
           "url": "https://www.helpnetsecurity.com/2026/12/31/chicane-open-source-deception-proxy-ai-attackers/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-anthropic-also-faced-cyberattack-similar-to-one-that-led-to-goog",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The target of the cyberattack is an artificial intelligence (AI) company and the attack is similar to one targeting Google's Gemini.",
+      "summary": "Artificial intelligence company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google. The attacks were successfully blocked with no material impact or data theft.",
+      "services": "Anthropic systems",
+      "duration": "Unknown",
+      "impact": "None (attacks successfully blocked).",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+          "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html"
         }
       ]
     },

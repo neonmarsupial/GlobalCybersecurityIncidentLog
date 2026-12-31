@@ -1,7 +1,76 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2026-12-31",
   "events": [
+    {
+      "id": "2026-12-31-zoho-confirms-hackers-stole-customer-data-after-compromising-two",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+      "category": "breach",
+      "actor": "Hackers",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Attackers took over two Zoho employee accounts via social engineering and stole customer records information.",
+      "services": "Zoho employee accounts, Customer records system",
+      "duration": "Unknown",
+      "impact": "Theft of customer data following the compromise of internal accounts.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+          "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-nsa-cisa-urge-immediate-action-on-3-cryptographic-systems-after",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "AI discoveries prompted the urgency regarding cryptographic systems.",
+      "summary": "The U.S. National Institute of Standards and Technology deprecated P-256 and Ed25519, advising moving off these two algorithms after AI discoveries.",
+      "services": "P-256, Ed25519",
+      "duration": "Ongoing",
+      "impact": "Deprecation of widely used signature and key-exchange algorithms.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+          "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-ai-assisted-hackers-abused-halopsa-ticket-api-weeks-before-halo2",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "category": "zeroday",
+      "actor": "Numa (Russian-speaking operator)",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The operation was AI-assisted and utilized an AI agent harness named Numa.",
+      "summary": "An AI-assisted operation abused the anonymous ticket-creation functionality on HaloPSA using the Numa AI agent harness prior to the Halo2Shell disclosure.",
+      "services": "HaloPSA",
+      "duration": "32 minutes (Dec 3, 2026, 6:59 to 7:31 p.m. UTC)",
+      "impact": "Unauthorized abuse of ticket API and breach attempts ahead of vulnerability disclosure.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+          "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+        }
+      ]
+    },
     {
       "id": "2026-12-30-wyoming-declares-cyber-emergency-after-wave-of-attacks-on-state",
       "date": "2026-12-30",

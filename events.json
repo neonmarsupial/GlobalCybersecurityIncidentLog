@@ -72,6 +72,29 @@
       ]
     },
     {
+      "id": "2026-12-31-zerotier-discloses-breach-linked-to-suspected-zero-day-urges-use",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "category": "zeroday",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "ZeroTier disclosed a breach involving unauthorized access to its systems via a suspected zero-day vulnerability in its Legacy Central platform, affecting internal networks, databases, billing data, and potentially code repositories.",
+      "services": "ZeroTier Legacy Central",
+      "duration": "4 days (December 18 to 22, 2026)",
+      "impact": "Unauthorized access to internal networks, databases, limited billing data, and potential exposure of code repositories.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+          "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-31-your-ai-agent-just-went-rogue-and-there-s-probably-no-incident-p",
       "date": "2026-12-31",
       "datePrecision": "day",
@@ -394,6 +417,29 @@
       ]
     },
     {
+      "id": "2026-12-31-anthropic-confirms-failed-cyberattacks-amid-google-ai-breach",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "category": "breach",
+      "actor": "unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The cyberattacks targeted AI infrastructure and involved the theft of code from Google's Gemini AI models.",
+      "summary": "Anthropic confirmed it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models.",
+      "services": "Anthropic, Google Gemini AI",
+      "duration": "unknown",
+      "impact": "Google suffered data theft including code from Gemini AI models; Anthropic successfully blocked the intrusion.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Anthropic confirms failed cyberattacks amid Google AI breach",
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-31-anthropic-also-faced-cyberattack-similar-to-one-that-led-to-goog",
       "date": "2026-12-31",
       "datePrecision": "day",
@@ -413,6 +459,29 @@
         {
           "label": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
           "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-ai-giants-under-attack-google-suffers-data-theft-anthropic-stops",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "AI Giants Under Attack: Google Suffers Data Theft, Anthropic Stops Intrusion",
+      "category": "breach",
+      "actor": "unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The attacks specifically targeted AI giants to steal valuable AI technology, resulting in data theft from Google's Gemini models.",
+      "summary": "Hackers targeted Google and Anthropic to steal AI technology. Google suffered data theft, while Anthropic successfully stopped the intrusion against its systems.",
+      "services": "Google, Anthropic, Gemini AI",
+      "duration": "unknown",
+      "impact": "Data theft at Google involving AI technology; failed intrusion attempt at Anthropic.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "AI Giants Under Attack: Google Suffers Data Theft, Anthropic Stops Intrusion",
+          "url": "https://securityaffairs.com/206971/ai/ai-giants-under-attack-google-suffers-data-theft-anthropic-stops-intrusion.html"
         }
       ]
     },

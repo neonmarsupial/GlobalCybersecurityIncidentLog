@@ -3,6 +3,29 @@
   "lastUpdated": "2026-12-31",
   "events": [
     {
+      "id": "2026-12-31-zoho-customer-data-exfiltrated-in-social-engineering-attack",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "Zoho Customer Data Exfiltrated in Social Engineering Attack",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Hackers used social engineering to compromise two employee accounts at Zoho, subsequently exfiltrating customer information from company systems.",
+      "services": "Zoho",
+      "duration": "Unknown",
+      "impact": "Exfiltration of customer data following employee account compromise.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Zoho Customer Data Exfiltrated in Social Engineering Attack",
+          "url": "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-31-zoho-confirms-hackers-stole-customer-data-after-compromising-two",
       "date": "2026-12-31",
       "datePrecision": "day",
@@ -72,6 +95,29 @@
       ]
     },
     {
+      "id": "2026-12-31-us-warns-of-new-ai-driven-risks-to-encryption-and-urges-faster-p",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "US Warns of New AI-Driven Risks to Encryption and Urges Faster Post-Quantum Migration",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The advisory highlights AI advances posing risks to existing encryption algorithms.",
+      "summary": "US agencies issued a warning that artificial intelligence advances could weaken current encryption methods, prompting a push for faster post-quantum cryptography migration.",
+      "services": "Encryption systems",
+      "duration": "Ongoing",
+      "impact": "Strategic advisory and urgency for cryptographic migration.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "US Warns of New AI-Driven Risks to Encryption and Urges Faster Post-Quantum Migration",
+          "url": "https://securityaffairs.com/206951/security/us-warns-of-new-ai-driven-risks-to-encryption-and-urges-faster-post-quantum-migration.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-31-us-government-names-crypto-algorithms-at-risk-from-ai-discoverie",
       "date": "2026-12-31",
       "datePrecision": "day",
@@ -91,6 +137,29 @@
         {
           "label": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
           "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "CVE-2026-149566, a high-severity authenticated command injection vulnerability in VMware vCenter's sendmail workflow, was flagged as actively exploited.",
+      "services": "VMware vCenter",
+      "duration": "Ongoing",
+      "impact": "Arbitrary command execution on vulnerable VMware vCenter instances.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+          "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/"
         }
       ]
     },
@@ -141,6 +210,29 @@
       ]
     },
     {
+      "id": "2026-12-31-in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-li",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Anthropic foiled cyberattacks, mentioned in a roundup article involving AI-related defense or targeting.",
+      "summary": "A roundup of notable security stories including Anthropic foiling cyberattacks, a Starlink hack, and a Linux backdoor.",
+      "services": "Anthropic, Starlink, Linux, ZeroTier",
+      "duration": "Unknown",
+      "impact": "Various security incidents and attempted attacks reported in a summary.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+          "url": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-31-google-rolls-out-post-quantum-tls-protection-for-supported-andro",
       "date": "2026-12-31",
       "datePrecision": "day",
@@ -160,6 +252,29 @@
         {
           "label": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
           "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-github-rushes-to-fix-flaw-that-could-compromise-ci-cd-workflows",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "GitHub addressed a potential security issue that could have allowed threat actors to compromise certain Actions workflows, causing temporary disruptions.",
+      "services": "GitHub Actions",
+      "duration": "Temporary",
+      "impact": "Potential compromise of CI/CD workflows and temporary service disruption.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+          "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
         }
       ]
     },

@@ -9,6 +9,7 @@
   "https://arstechnica.com/cars/2026/12/caution-that-typeface-could-be-hazardous-to-your-driving/",
   "https://arstechnica.com/cars/2026/12/divisive-styling-divine-dynamics-the-mercedes-amg-gt-55-4-door-coupe/",
   "https://arstechnica.com/cars/2026/12/slates-sub-25k-electric-truck-goes-into-production/",
+  "https://arstechnica.com/cars/2026/12/the-best-cars-ars-technica-drove-in-2026/",
   "https://arstechnica.com/culture/2026/12/a-majestic-aslan-is-front-and-center-in-new-magicians-nephew-trailer/",
   "https://arstechnica.com/culture/2026/12/avengers-doomsday-doesnt-deserve-the-hate-its-also-not-really-a-great-movie/",
   "https://arstechnica.com/culture/2026/12/film-technica-our-top-picks-for-the-best-films-of-2026/",
@@ -182,6 +183,7 @@
   "https://securityaffairs.com/206911/cyber-crime/cybercrime-in-2026-an-industry-that-keeps-breaking-records.html",
   "https://securityaffairs.com/206926/cyber-crime/wyoming-declares-cyber-emergency-after-wave-of-attacks-on-state-systems.html",
   "https://securityaffairs.com/206939/security/u-s-cisa-adds-validator-pluginsglpi-genericobject-carel-boss-supervisors-and-teclib-glpi-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+  "https://securityaffairs.com/206951/security/us-warns-of-new-ai-driven-risks-to-encryption-and-urges-faster-post-quantum-migration.html",
   "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html",
   "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
   "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html",
@@ -230,6 +232,7 @@
   "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
   "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html",
   "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+  "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
   "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
   "https://thehackernews.com/2026/12/google-agrees-to-record-1-billion-ftc.html",
   "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
@@ -654,6 +657,7 @@
   "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/",
   "https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/",
   "https://www.securityweek.com/ibm-eyes-30-billion-quantum-business-as-pressure-mounts-to-modernize-encryption/",
+  "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
   "https://www.securityweek.com/in-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban/",
   "https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/",
   "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
@@ -691,6 +695,7 @@
   "https://www.securityweek.com/sonicwall-fixes-sma-1000-flaw-after-suspected-attacks/",
   "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/",
   "https://www.securityweek.com/suspected-kazu-ransomware-operator-arrested-in-morocco/",
+  "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
   "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
   "https://www.securityweek.com/trend-micro-hacked-via-nemesiis-vulnerability/",
   "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/",
@@ -703,5 +708,6 @@
   "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/",
   "https://www.securityweek.com/webinar-today-testing-and-verifying-ai-agents/",
   "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
-  "https://www.securityweek.com/your-board-knows-the-cybersecurity-budget-does-it-know-the-recovery-time/"
+  "https://www.securityweek.com/your-board-knows-the-cybersecurity-budget-does-it-know-the-recovery-time/",
+  "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/"
 ]

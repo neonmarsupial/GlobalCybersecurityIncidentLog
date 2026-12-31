@@ -26,6 +26,52 @@
       ]
     },
     {
+      "id": "2026-12-31-your-ai-agent-just-went-rogue-and-there-s-probably-no-incident-p",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "Your AI agent just went rogue, and there’s probably no incident plan",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Focuses on enterprise preparedness for rogue AI systems and lack of incident response plans.",
+      "summary": "An HPE survey of 2,450 IT leaders reveals that while 93% are confident they can catch a misbehaving AI, only 38% have specific incident-response procedures in place for AI failures.",
+      "services": "AI Systems",
+      "duration": "Ongoing",
+      "impact": "Identifies a widespread lack of incident response planning for AI system failures across organizations.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Your AI agent just went rogue, and there’s probably no incident plan",
+          "url": "https://www.helpnetsecurity.com/2026/12/31/ai-incident-response-plan/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-the-identity-security-blind-spots-attackers-are-counting-on",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "The identity security blind spots attackers are counting on",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Discusses risks associated with AI agents having excessive permissions.",
+      "summary": "A review of identity-related security trends highlighting blind spots such as fraudulent job candidates, over-permissioned AI agents, and unnoticed stolen credentials.",
+      "services": "Identity and Access Management",
+      "duration": "Ongoing",
+      "impact": "Highlights industry-wide identity security vulnerabilities and risks.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "The identity security blind spots attackers are counting on",
+          "url": "https://www.helpnetsecurity.com/2026/12/31/identity-security-trends-2026-reports/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-31-nsa-cisa-urge-immediate-action-on-3-cryptographic-systems-after",
       "date": "2026-12-31",
       "datePrecision": "day",
@@ -45,6 +91,29 @@
         {
           "label": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
           "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-chicane-open-source-deception-proxy-for-ai-attackers",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "Chicane: Open-source deception proxy for AI attackers",
+      "category": "advisory",
+      "actor": "Manifold Security (creator)",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The tool is specifically designed to deceive and manage AI attack agents by providing fake credentials and decoy APIs.",
+      "summary": "Manifold Security’s Chicane is an open-source reverse proxy that sits in front of a web application and hands AI attack agents fake credentials, decoy APIs and false confirmations that their edits went through.",
+      "services": "Web applications, Reverse proxy",
+      "duration": "Ongoing",
+      "impact": "Provides a defense mechanism against automated AI attack agents by feeding them false information.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Chicane: Open-source deception proxy for AI attackers",
+          "url": "https://www.helpnetsecurity.com/2026/12/31/chicane-open-source-deception-proxy-ai-attackers/"
         }
       ]
     },

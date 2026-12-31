@@ -118,6 +118,29 @@
       ]
     },
     {
+      "id": "2026-12-31-virginia-declares-state-of-emergency-over-escalating-ai-cyberatt",
+      "date": "2026-12-31",
+      "datePrecision": "day",
+      "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+      "category": "disruption",
+      "actor": "unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The cyberattacks targeting state agencies are explicitly described as being fueled by artificial intelligence.",
+      "summary": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence.",
+      "services": "state agencies",
+      "duration": "ongoing",
+      "impact": "State of emergency declared due to escalating cyber threats and attacks.",
+      "addedOn": "2026-12-31",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Virginia declares state of emergency over escalating AI cyberattacks",
+          "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-31-vim-flaw-lets-a-crafted-text-file-run-commands-when-opened",
       "date": "2026-12-31",
       "datePrecision": "day",

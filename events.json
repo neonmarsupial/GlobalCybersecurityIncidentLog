@@ -72,6 +72,29 @@
       ]
     },
     {
+      "id": "2027-01-01-new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-co",
+      "date": "2027-01-01",
+      "datePrecision": "day",
+      "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A new iOS exploit kit named \"d0wnp0ur\" is being deployed on hacked websites to target vulnerable iPhones, aiming to steal session cookies and hijack online accounts.",
+      "services": "iOS Safari / Web Browsing",
+      "duration": "Ongoing",
+      "impact": "Potential session cookie theft and account hijacking for iPhone users.",
+      "addedOn": "2027-01-01",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+          "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
+        }
+      ]
+    },
+    {
       "id": "2027-01-01-foxit-confirms-admin-console-breach-urges-microsoft-entra-users",
       "date": "2027-01-01",
       "datePrecision": "day",
@@ -137,6 +160,29 @@
         {
           "label": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
           "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-anthropic-admits-sharing-claude-users-chat-titles-and-location-d",
+      "date": "2027-01-01",
+      "datePrecision": "day",
+      "title": "Anthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor",
+      "category": "breach",
+      "actor": "Anthropic (accidental disclosure)",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The incident directly involves Claude, an AI assistant service, and exposes user chat titles, project names, and location data.",
+      "summary": "Anthropic accidentally shared Claude chat titles, project names, and phone location data with fraud detection vendor Sift, raising privacy concerns.",
+      "services": "Claude AI",
+      "duration": "Unknown",
+      "impact": "Exposure of user chat titles, project names, and phone location data to a third-party vendor.",
+      "addedOn": "2027-01-01",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Anthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor",
+          "url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html"
         }
       ]
     },

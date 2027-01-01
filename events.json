@@ -3,6 +3,29 @@
   "lastUpdated": "2027-01-01",
   "events": [
     {
+      "id": "2027-01-01-zoho-confirms-employee-credentials-stolen-in-social-engineering",
+      "date": "2027-01-01",
+      "datePrecision": "day",
+      "title": "Zoho Confirms Employee Credentials Stolen in Social Engineering Attack",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Two Zoho employees were tricked into sharing their credentials via social engineering, exposing customer contact and business records.",
+      "services": "Zoho customer-facing services",
+      "duration": "Unknown",
+      "impact": "Exposed customer contact and business records.",
+      "addedOn": "2027-01-01",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Zoho Confirms Employee Credentials Stolen in Social Engineering Attack",
+          "url": "https://securityaffairs.com/207037/data-breach/zoho-confirms-employee-credentials-stolen-in-social-engineering-attack.html"
+        }
+      ]
+    },
+    {
       "id": "2027-01-01-zapier-breach-exposes-customer-records-and-may-have-compromised",
       "date": "2027-01-01",
       "datePrecision": "day",
@@ -22,6 +45,29 @@
         {
           "label": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
           "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-u-s-cisa-adds-halo-service-solutions-halopsa-flaw-to-its-known-e",
+      "date": "2027-01-01",
+      "datePrecision": "day",
+      "title": "U.S. CISA adds Halo Service Solutions HaloPSA flaw to its Known Exploited Vulnerabilities catalog",
+      "category": "advisory",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "CISA added the Halo Service Solutions HaloPSA vulnerability CVE-2026-160777 to its Known Exploited Vulnerabilities catalog.",
+      "services": "HaloPSA",
+      "duration": "Unknown",
+      "impact": "Active exploitation in the wild leading to CISA KEV catalog addition.",
+      "addedOn": "2027-01-01",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "U.S. CISA adds Halo Service Solutions HaloPSA flaw to its Known Exploited Vulnerabilities catalog",
+          "url": "https://securityaffairs.com/207013/security/u-s-cisa-adds-halo-service-solutions-halopsa-flaw-to-its-known-exploited-vulnerabilities-catalog.html"
         }
       ]
     },
@@ -91,6 +137,29 @@
         {
           "label": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
           "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-linux-vc2-a-new-iot-botnet-combines-ddos-attacks-proxy-abuse-and",
+      "date": "2027-01-01",
+      "datePrecision": "day",
+      "title": "Linux/VC2: A New IoT Botnet Combines DDoS Attacks, Proxy Abuse and Remote Control",
+      "category": "disruption",
+      "actor": "Linux/VC2 operators",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "A new Linux IoT botnet named Linux/VC2 targets routers, IP cameras, DVRs, and small Linux servers to perform DDoS attacks, proxy abuse, and remote control.",
+      "services": "Routers, IP cameras, DVRs, Small Linux servers",
+      "duration": "Unknown",
+      "impact": "Compromised IoT devices turned into infrastructure for DDoS and proxy abuse.",
+      "addedOn": "2027-01-01",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Linux/VC2: A New IoT Botnet Combines DDoS Attacks, Proxy Abuse and Remote Control",
+          "url": "https://securityaffairs.com/207026/malware/linux-vc2-a-new-iot-botnet-combines-ddos-attacks-proxy-abuse-and-remote-control.html"
         }
       ]
     },

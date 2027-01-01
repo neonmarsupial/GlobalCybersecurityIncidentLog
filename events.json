@@ -1,7 +1,30 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-31",
+  "lastUpdated": "2027-01-01",
   "events": [
+    {
+      "id": "2027-01-01-threatsday-fbi-data-breach-record-openssh-fixes-ai-run-ransomwar",
+      "date": "2027-01-01",
+      "datePrecision": "day",
+      "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The summary mentions that AI is being used by criminals (AI-Run Ransomware) and making things messier in cybersecurity operations.",
+      "summary": "A weekly threat roundup covering various incidents including an FBI data breach, record OpenSSH fixes, AI-run ransomware, and software vulnerabilities exploited by threat actors using remote support tools.",
+      "services": "OpenSSH, FBI Networks, Digital Wallets",
+      "duration": "Unknown",
+      "impact": "Financial loss for users, data breach affecting the FBI, and exploitation of remote support tools.",
+      "addedOn": "2027-01-01",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+          "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+        }
+      ]
+    },
     {
       "id": "2026-12-31-zoho-customer-data-exfiltrated-in-social-engineering-attack",
       "date": "2026-12-31",

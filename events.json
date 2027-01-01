@@ -8394,6 +8394,29 @@
       "links": []
     },
     {
+      "id": "2026-10-29-north-korea-where-cybercrime-pays-the-state-s-bills",
+      "date": "2026-10-29",
+      "datePrecision": "day",
+      "title": "North Korea, Where Cybercrime Pays the State’s Bills",
+      "category": "breach",
+      "actor": "North Korea",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "North Korea uses crypto theft, cyberattacks and fake IT workers to generate billions in revenue and help fund its state programs. Approximately $6.4 billion was transferred from Binance wallets.",
+      "services": "Binance",
+      "duration": "unknown",
+      "impact": "Massive financial loss involving approximately $6.4 billion in cryptocurrency.",
+      "addedOn": "2027-01-01",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "North Korea, Where Cybercrime Pays the State’s Bills",
+          "url": "https://securityaffairs.com/207000/cyber-crime/north-korea-where-cybercrime-pays-the-states-bills.html"
+        }
+      ]
+    },
+    {
       "id": "2026-10-29-cursor-vendor-key-intrusion",
       "date": "2026-10-29",
       "datePrecision": "day",

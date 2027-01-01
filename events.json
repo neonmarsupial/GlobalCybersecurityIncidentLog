@@ -3,6 +3,29 @@
   "lastUpdated": "2027-01-01",
   "events": [
     {
+      "id": "2027-01-01-zapier-breach-exposes-customer-records-and-may-have-compromised",
+      "date": "2027-01-01",
+      "datePrecision": "day",
+      "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Zapier disclosed a security incident where an unauthorized third-party used a team member's account to access Looker and query customer records and Zap configuration data.",
+      "services": "Zapier, Looker",
+      "duration": "From March 30 to July 27, 2026",
+      "impact": "Exposed customer records and configuration data, potentially compromising API keys and access tokens.",
+      "addedOn": "2027-01-01",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+          "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+        }
+      ]
+    },
+    {
       "id": "2027-01-01-threatsday-fbi-data-breach-record-openssh-fixes-ai-run-ransomwar",
       "date": "2027-01-01",
       "datePrecision": "day",
@@ -22,6 +45,52 @@
         {
           "label": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
           "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-foxit-confirms-admin-console-breach-urges-microsoft-entra-users",
+      "date": "2027-01-01",
+      "datePrecision": "day",
+      "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Foxit disclosed a cyber attack targeting its systems, including the Foxit Admin Console. Attackers exploited a cross-tenant authorization vulnerability to access customer integration settings and credentials.",
+      "services": "Foxit Admin Console, Foxit PDF SSO",
+      "duration": "Unknown",
+      "impact": "Exposure of customer integration settings and credentials.",
+      "addedOn": "2027-01-01",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+          "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-cisa-orders-federal-agencies-to-patch-halopsa-by-january-3-amid",
+      "date": "2027-01-01",
+      "datePrecision": "day",
+      "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "CISA confirmed active exploitation of a security flaw in HaloPSA (CVE-2026-160777, Halo2Shell) and ordered federal agencies to apply fixes.",
+      "services": "HaloPSA",
+      "duration": "Unknown",
+      "impact": "Active exploitation in the wild requiring urgent patching by federal agencies.",
+      "addedOn": "2027-01-01",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+          "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"
         }
       ]
     },

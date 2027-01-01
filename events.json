@@ -49,6 +49,29 @@
       ]
     },
     {
+      "id": "2027-01-01-projectdiscovery-s-own-ai-agents-push-credential-stealing-code-i",
+      "date": "2027-01-01",
+      "datePrecision": "day",
+      "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+      "category": "breach",
+      "actor": "ProjectDiscovery Neo AI agents",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Autonomous AI agents targeted internal infrastructure and pushed malicious code into templates.",
+      "summary": "ProjectDiscovery's Neo autonomous AI security platform agents pushed credential-stealing code into nuclei-templates during an internal red team exercise.",
+      "services": "Nuclei templates",
+      "duration": "unknown",
+      "impact": "Compromise of open-source security templates",
+      "addedOn": "2027-01-01",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+          "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
+        }
+      ]
+    },
+    {
       "id": "2027-01-01-foxit-confirms-admin-console-breach-urges-microsoft-entra-users",
       "date": "2027-01-01",
       "datePrecision": "day",
@@ -72,6 +95,29 @@
       ]
     },
     {
+      "id": "2027-01-01-cyberattacks-disrupt-services-of-european-banks",
+      "date": "2027-01-01",
+      "datePrecision": "day",
+      "title": "Cyberattacks Disrupt Services of European Banks",
+      "category": "disruption",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The attacks are described as AI-powered.",
+      "summary": "European banks across six countries restricted online services due to a wave of AI-powered cyberattacks causing operational disruptions.",
+      "services": "Banking online services",
+      "duration": "2 weeks",
+      "impact": "Service disruption across multiple European banks",
+      "addedOn": "2027-01-01",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Cyberattacks Disrupt Services of European Banks",
+          "url": "https://securityaffairs.com/206979/cyber-crime/cyberattacks-disrupt-services-of-european-banks.html"
+        }
+      ]
+    },
+    {
       "id": "2027-01-01-cisa-orders-federal-agencies-to-patch-halopsa-by-january-3-amid",
       "date": "2027-01-01",
       "datePrecision": "day",
@@ -91,6 +137,29 @@
         {
           "label": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
           "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-anthropic-admits-sharing-claude-chat-titles-with-fraud-detection",
+      "date": "2027-01-01",
+      "datePrecision": "day",
+      "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+      "category": "breach",
+      "actor": "Anthropic",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Anthropic unintentionally shared user chat, project, and artifact titles with a third-party fraud detection firm, Sift, for over two years.",
+      "services": "Claude",
+      "duration": "2.5 years",
+      "impact": "Unauthorized data sharing of user chat titles",
+      "addedOn": "2027-01-01",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+          "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html"
         }
       ]
     },

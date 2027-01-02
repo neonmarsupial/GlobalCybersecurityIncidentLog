@@ -1,7 +1,30 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2027-01-01",
+  "lastUpdated": "2027-01-02",
   "events": [
+    {
+      "id": "2027-01-02-new-d0wnp0ur-exploit-kit-targets-ios-27-users-through-hacked-web",
+      "date": "2027-01-02",
+      "datePrecision": "day",
+      "title": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+      "category": "zeroday",
+      "actor": "unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "The first known exploit chain targeting iOS 27 has emerged, actively used by threat actors to infect targets via Apple's Safari web browser using a working exploit for CVE-2026-132519.",
+      "services": "Apple Safari, iOS",
+      "duration": "unknown",
+      "impact": "Device infection via compromised websites without user interaction.",
+      "addedOn": "2027-01-02",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+          "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html"
+        }
+      ]
+    },
     {
       "id": "2027-01-01-zoho-confirms-employee-credentials-stolen-in-social-engineering",
       "date": "2027-01-01",

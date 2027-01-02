@@ -3,6 +3,29 @@
   "lastUpdated": "2027-01-02",
   "events": [
     {
+      "id": "2027-01-02-one-in-three-iphones-exposed-as-d0wnp0ur-exploit-kit-goes-live",
+      "date": "2027-01-02",
+      "datePrecision": "day",
+      "title": "One in Three iPhones Exposed as d0wnp0ur Exploit Kit Goes Live",
+      "category": "zeroday",
+      "actor": "d0wnp0ur group",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "An iOS exploit kit named d0wnp0ur went live on real websites 14 hours after exploit code was published, exposing iPhones.",
+      "services": "iOS",
+      "duration": "Ongoing",
+      "impact": "Exposure of iPhones to the active d0wnp0ur exploit kit on real websites.",
+      "addedOn": "2027-01-02",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "One in Three iPhones Exposed as d0wnp0ur Exploit Kit Goes Live",
+          "url": "https://securityaffairs.com/207043/security/one-in-three-iphones-exposed-as-d0wnp0ur-exploit-kit-goes-live.html"
+        }
+      ]
+    },
+    {
       "id": "2027-01-02-new-d0wnp0ur-exploit-kit-targets-ios-27-users-through-hacked-web",
       "date": "2027-01-02",
       "datePrecision": "day",
@@ -22,6 +45,75 @@
         {
           "label": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
           "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-hackers-harvest-23-900-whatsapp-business-tokens-to-text-customer",
+      "date": "2027-01-02",
+      "datePrecision": "day",
+      "title": "Hackers Harvest 23,900+ WhatsApp Business Tokens to Text Customers as Real Businesses",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Attackers harvested over 23,900 WhatsApp Business tokens from messaging providers to impersonate banks, stores, and government agencies.",
+      "services": "WhatsApp Business",
+      "duration": "Ongoing",
+      "impact": "Harvesting of 23,900+ business tokens enabling fraudulent messaging to customers.",
+      "addedOn": "2027-01-02",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Harvest 23,900+ WhatsApp Business Tokens to Text Customers as Real Businesses",
+          "url": "https://thehackernews.com/2027/01/hackers-harvest-23900-whatsapp-business.html"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-hackers-breach-almalinux-bug-tracker-via-suspected-zero-day-in-m",
+      "date": "2027-01-02",
+      "datePrecision": "day",
+      "title": "Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software",
+      "category": "zeroday",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "AlmaLinux bug tracker compromised via a suspected zero-day flaw in MantisBT software, leading to a forced password reset for all user accounts.",
+      "services": "AlmaLinux Bug Tracker, MantisBT",
+      "duration": "Unknown",
+      "impact": "Compromise of public bug tracker and mandatory password resets for all accounts.",
+      "addedOn": "2027-01-02",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software",
+          "url": "https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-alby-confirms-bitcoin-theft-from-cloud-wallets-tells-linked-self",
+      "date": "2027-01-02",
+      "datePrecision": "day",
+      "title": "Alby Confirms Bitcoin Theft From Cloud Wallets, Tells Linked Self-Hosted Hubs to Shut Down",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Attackers breached Alby systems and drained funds from Alby Cloud hosting service customers, prompting warnings for self-hosted hubs to shut down.",
+      "services": "Alby Cloud, Alby Hub",
+      "duration": "Unknown",
+      "impact": "Bitcoin theft from cloud wallets and service disruption.",
+      "addedOn": "2027-01-02",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Alby Confirms Bitcoin Theft From Cloud Wallets, Tells Linked Self-Hosted Hubs to Shut Down",
+          "url": "https://thehackernews.com/2027/01/alby-confirms-bitcoin-theft-from-cloud.html"
         }
       ]
     },
@@ -3886,6 +3978,29 @@
         {
           "label": "KFC Japan Data Breach May Expose Personal Information of 17.45 Million Users",
           "url": "https://securityaffairs.com/206366/uncategorized/kfc-japan-data-breach-may-expose-personal-information-of-17-45-million-users.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-italian-utility-a2a-confirms-data-theft-after-ai-assisted-cybera",
+      "date": "2026-12-24",
+      "datePrecision": "day",
+      "title": "Italian Utility A2A Confirms Data Theft After AI-Assisted Cyberattack, Italian Customers Face Fraud Risks",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The incident involved an AI-assisted cyberattack as explicitly mentioned in the title and summary.",
+      "summary": "Italian multi-utility company A2A confirmed an AI-assisted cyberattack detected on December 24, 2026, which stole personal and banking details of customers.",
+      "services": "A2A website, Customer portal servers",
+      "duration": "Unknown",
+      "impact": "Theft of customer personal and banking details, creating fraud risks.",
+      "addedOn": "2027-01-02",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Italian Utility A2A Confirms Data Theft After AI-Assisted Cyberattack, Italian Customers Face Fraud Risks",
+          "url": "https://securityaffairs.com/207064/data-breach/italian-utility-a2a-confirms-data-theft-after-ai-assisted-cyberattack-italian-customers-face-fraud-risks.html"
         }
       ]
     },

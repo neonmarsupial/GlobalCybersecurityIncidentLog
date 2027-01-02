@@ -95,6 +95,29 @@
       ]
     },
     {
+      "id": "2027-01-02-anubis-leak-exposes-part-of-the-french-criminal-file-against-tel",
+      "date": "2027-01-02",
+      "datePrecision": "day",
+      "title": "Anubis Leak Exposes Part of the French Criminal File Against Telegram Founder Pavel Durov",
+      "category": "breach",
+      "actor": "Anubis ransomware group",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "The Anubis ransomware group leaked documents purporting to be part of the French criminal case file against Telegram founder Pavel Durov.",
+      "services": "Telegram, French judicial systems",
+      "duration": "unknown",
+      "impact": "Exposure of sensitive, unverified, and partly redacted French criminal case files related to Pavel Durov.",
+      "addedOn": "2027-01-02",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Anubis Leak Exposes Part of the French Criminal File Against Telegram Founder Pavel Durov",
+          "url": "https://securityaffairs.com/207082/cyber-crime/anubis-leak-exposes-part-of-the-french-criminal-file-against-telegram-founder-pavel-durov.html"
+        }
+      ]
+    },
+    {
       "id": "2027-01-02-alby-confirms-bitcoin-theft-from-cloud-wallets-tells-linked-self",
       "date": "2027-01-02",
       "datePrecision": "day",

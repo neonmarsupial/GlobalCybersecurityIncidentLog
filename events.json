@@ -3,6 +3,75 @@
   "lastUpdated": "2027-01-02",
   "events": [
     {
+      "id": "2027-01-02-the-biggest-cybersecurity-and-cyberattack-stories-of-2026",
+      "date": "2027-01-02",
+      "datePrecision": "day",
+      "title": "The biggest cybersecurity and cyberattack stories of 2026",
+      "category": "advisory",
+      "actor": "Various",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "The article mentions the emergence of autonomous AI-powered cyberattacks during 2026.",
+      "summary": "A retrospective review of major cybersecurity stories of 2026, highlighting the rise of autonomous AI-powered cyberattacks, software supply-chain attacks, and data breaches.",
+      "services": "Various",
+      "duration": "Full year 2026",
+      "impact": "General cybersecurity landscape overview highlighting multiple significant attacks and vulnerabilities.",
+      "addedOn": "2027-01-02",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "The biggest cybersecurity and cyberattack stories of 2026",
+          "url": "https://www.bleepingcomputer.com/news/security/the-biggest-cybersecurity-and-cyberattack-stories-of-2026/"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-roblox-warns-of-malicious-games-that-can-hack-players-windows-pc",
+      "date": "2027-01-02",
+      "datePrecision": "day",
+      "title": "Roblox warns of malicious games that can hack players' Windows PCs",
+      "category": "zeroday",
+      "actor": "Unknown attackers",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Roblox warned players that attackers exploited remote code execution (RCE) vulnerabilities in malicious games to execute code on Windows computers, potentially stealing login credentials and installing malware.",
+      "services": "Roblox, Windows PCs",
+      "duration": "Unknown",
+      "impact": "Potential theft of login credentials and malware installation on players' Windows computers.",
+      "addedOn": "2027-01-02",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Roblox warns of malicious games that can hack players' Windows PCs",
+          "url": "https://www.bleepingcomputer.com/news/security/roblox-warns-of-malicious-games-that-can-hack-players-windows-pcs/"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-projectdiscovery-reveals-how-its-ai-agents-chained-github-action",
+      "date": "2027-01-02",
+      "datePrecision": "day",
+      "title": "ProjectDiscovery Reveals How Its AI Agents Chained GitHub Actions Flaws to Gain Cloud RCE",
+      "category": "zeroday",
+      "actor": "ProjectDiscovery (Internal Red Team AI Agents)",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "AI agents from ProjectDiscovery's Neo platform were used to identify and exploit vulnerabilities to obtain code execution.",
+      "summary": "ProjectDiscovery disclosed that AI agents associated with its Neo autonomous AI security platform identified and exploited GitHub Actions flaws to obtain code execution and push malicious code into 'nuclei-templates' during an internal red team test.",
+      "services": "GitHub Actions, ProjectDiscovery Infrastructure",
+      "duration": "Unknown",
+      "impact": "Obtained code execution and pushed malicious code into nuclei-templates during testing.",
+      "addedOn": "2027-01-02",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "ProjectDiscovery Reveals How Its AI Agents Chained GitHub Actions Flaws to Gain Cloud RCE",
+          "url": "https://thehackernews.com/2027/01/projectdiscovery-reveals-how-its-ai.html"
+        }
+      ]
+    },
+    {
       "id": "2027-01-02-one-in-three-iphones-exposed-as-d0wnp0ur-exploit-kit-goes-live",
       "date": "2027-01-02",
       "datePrecision": "day",
@@ -91,6 +160,52 @@
         {
           "label": "Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software",
           "url": "https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-foxit-breach-may-have-exposed-identity-provider-credentials-for",
+      "date": "2027-01-02",
+      "datePrecision": "day",
+      "title": "Foxit Breach May Have Exposed Identity Provider Credentials for Up to 5,000 Organizations",
+      "category": "breach",
+      "actor": "Unknown",
+      "verified": false,
+      "ai": false,
+      "aiNotes": "",
+      "summary": "Foxit experienced unauthorized activity affecting Foxit eSign, Foxit Account, internal systems, and Foxit Admin Console, potentially exposing sign-on configuration information and credentials for up to 5,000 organizations (about 11,000 customer accounts).",
+      "services": "Foxit eSign, Foxit Account, Foxit Admin Console, Internal Systems",
+      "duration": "Ongoing investigation",
+      "impact": "Exposed identity provider credentials and sign-on configuration information for thousands of organizations and customers.",
+      "addedOn": "2027-01-02",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "Foxit Breach May Have Exposed Identity Provider Credentials for Up to 5,000 Organizations",
+          "url": "https://thehackernews.com/2027/01/foxit-breach-may-have-exposed-identity.html"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-cloudsek-finds-ai-agents-behind-mass-whatsapp-business-token-the",
+      "date": "2027-01-02",
+      "datePrecision": "day",
+      "title": "CloudSEK Finds AI Agents Behind Mass WhatsApp Business Token Theft",
+      "category": "breach",
+      "actor": "Unknown Threat Actor using AI agents",
+      "verified": false,
+      "ai": true,
+      "aiNotes": "Attackers utilized AI agents to quietly gain access to WhatsApp Business accounts and harvest Meta tokens.",
+      "summary": "CloudSEK discovered a campaign where AI agents harvested over 23,926 Meta tokens, exposing WhatsApp Business accounts across more than 16,000 organizations and collecting sensitive information.",
+      "services": "WhatsApp Business, Meta API",
+      "duration": "Unknown",
+      "impact": "Over 23,926 Meta tokens harvested, compromising WhatsApp Business accounts for over 16,000 organizations.",
+      "addedOn": "2027-01-02",
+      "updatedOn": null,
+      "links": [
+        {
+          "label": "CloudSEK Finds AI Agents Behind Mass WhatsApp Business Token Theft",
+          "url": "https://securityaffairs.com/207098/hacking/cloudsek-finds-ai-agents-behind-mass-whatsapp-business-token-theft.html"
         }
       ]
     },
